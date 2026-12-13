@@ -1,0 +1,6 @@
+# local scratch
+Temp/
+*.tmp
+# raw chain data (large; regenerate with scripts/utxo-exposure)
+*.dat
+utxo-*.dat
