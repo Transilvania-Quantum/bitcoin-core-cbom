@@ -1,6 +1,8 @@
-# Scope: Bitcoin Core v32.1 CBOM
+# Provenance: Bitcoin Core v32.1
 
-Status: draft, 2026-12-13. Author: Sorin Boloș, Transilvania Quantum.
+Verified 2026-12-13 by Sorin Boloș, Transilvania Quantum. The release collector
+(`v32.1/findings/release.json`) reads the outputs in `evidence/`; what the CBOM covers is in
+[scope.yaml](scope.yaml), and the plan in [../PLAN.md](../PLAN.md).
 
 ## 1. Target
 
@@ -20,7 +22,7 @@ because of last-minute issues, so it is excluded.
 ### 2.1 Tag signature
 
 - Verified with `git tag -v v32.1`: good signature from "Michael Ford (bitcoin-otc) <fanquake@gmail.com>".
-- Signature (from `gpg --list-packets`, see `v32.1/evidence/tag-v32.1.list-packets.txt`):
+- Signature (from `gpg --list-packets`, see `evidence/tag-v32.1.list-packets.txt`):
   - OpenPGP v4 signature, sigclass 0x00
   - Public-key algorithm 1 = RSA (PKCS#1 v1.5), signing subkey RSA-4096
   - Digest algorithm 8 = SHA-256
@@ -48,7 +50,7 @@ line to signed merges and tags, so the signature also covers a SHA-512 hash of t
 
 ### 2.4 Release source tarball
 
-Verified 2026-12-13. Files: `v32.1/evidence/SHA256SUMS`, `SHA256SUMS.asc`, `SHA256SUMS.verify.txt`.
+Verified 2026-12-13. Files: `evidence/SHA256SUMS`, `SHA256SUMS.asc`, `SHA256SUMS.verify.txt`.
 
 | Check | Result |
 |---|---|
@@ -58,7 +60,7 @@ Verified 2026-12-13. Files: `v32.1/evidence/SHA256SUMS`, `SHA256SUMS.asc`, `SHA2
 | Signatures on `SHA256SUMS` | 8 in `SHA256SUMS.asc`, 8 good, 0 failed or unchecked |
 | Matches the signed tag | Yes: byte-identical to `git archive --format=tar.gz --prefix=bitcoin-32.1/ v32.1` (same SHA-256, `cmp` reports no difference) |
 
-Builders who signed. Evidence: `v32.1/evidence/SHA256SUMS.asc.list-packets.txt` and `v32.1/evidence/builder-keys.txt`.
+Builders who signed. Evidence: `evidence/SHA256SUMS.asc.list-packets.txt` and `evidence/builder-keys.txt`.
 Every signature is OpenPGP v4, RSA (PKCS#1 v1.5) with SHA-256, created 2026-10-27.
 
 | Builder | Primary fingerprint | Signing key (size) | In `trusted-keys` | GitHub account key matches | Keyserver |
@@ -74,7 +76,7 @@ Every signature is OpenPGP v4, RSA (PKCS#1 v1.5) with SHA-256, created 2026-10-2
 
 Notes:
 - All 8 primary fingerprints match on keys.openpgp.org, retrieved by fingerprint into a separate
-  keyring on a separate machine (`v32.1/evidence/builder-keys-keyserver.txt`). The keyserver is the
+  keyring on a separate machine (`evidence/builder-keys-keyserver.txt`). The keyserver is the
   only source here not hosted on GitHub.
 - Every builder's key is also confirmed by a GitHub-hosted source besides guix.sigs: the maintainers'
   `trusted-keys` list or the key on the builder's own GitHub account.
@@ -102,7 +104,7 @@ every artifact is covered by the 8 builder signatures of section 2.4. Debug arch
 `SHA256SUMS` and the builders' OpenPGP signatures.
 
 **Windows installer** `bitcoin-32.1-win64-setup.exe`: Authenticode signature, status Valid
-(`Get-AuthenticodeSignature`). Evidence: `v32.1/evidence/win64-setup.authenticode.txt` and `.p7`.
+(`Get-AuthenticodeSignature`). Evidence: `evidence/win64-setup.authenticode.txt` and `.p7`.
 
 | Element | Value |
 |---|---|
@@ -128,7 +130,7 @@ Notes:
 
 **Executables in `bitcoin-32.1-win64.zip`.** Windows binaries are not released as separate files, only
 inside the installer and this zip (each with an `-unsigned` twin). The zip itself has no signature;
-each executable inside it is signed individually. Evidence: `v32.1/evidence/win64-zip-executables.txt`.
+each executable inside it is signed individually. Evidence: `evidence/win64-zip-executables.txt`.
 
 - All 8 executables (`bitcoin.exe`, `bitcoind.exe`, `bitcoin-qt.exe`, `bitcoin-cli.exe`,
   `bitcoin-wallet.exe`, `bitcoin-tx.exe`, `bitcoin-util.exe`, `libexec/test_bitcoin.exe`) carry an
@@ -144,129 +146,3 @@ Open question: the installer was signed at 12:40:27 UTC, before every executable
 executables packed inside the installer may therefore be the unsigned builds. To check by extracting
 the installer (e.g. with 7-Zip) or installing it, then running `Get-AuthenticodeSignature` on the
 installed `bitcoind.exe`.
-
-## 3. Build configuration
-
-To be recorded before the review starts, because build options decide which code is compiled.
-
-| Item | Value |
-|---|---|
-| Platform | To do (e.g. Linux x86_64) |
-| Compiler | To do |
-| CMake configure command | To do (e.g. `cmake -B build -DBUILD_GUI=OFF`; check option names with `cmake -LH`) |
-| Wallet | To do (expected: enabled, default) |
-| Tests run | To do (`ctest`) |
-
-## 4. In scope
-
-Paths confirmed to exist at commit `f0de87f`. "Expected" means what the review should confirm or correct.
-
-### 4.1 Consensus and script
-
-| Area | Paths | Expected cryptography |
-|---|---|---|
-| Signature verification | `src/script/interpreter.cpp`, `src/pubkey.cpp` | ECDSA and BIP340 Schnorr on secp256k1; signature hashes (legacy, BIP143, BIP341) |
-| Script hash opcodes | `src/script/interpreter.cpp` | OP_RIPEMD160, OP_SHA1, OP_SHA256, OP_HASH160, OP_HASH256 |
-| Block and transaction hashing, PoW | `src/hash.cpp`, `src/pow.cpp`, `src/crypto/sha256*.cpp` | SHA-256d, tagged hashes, Merkle trees |
-| Signet | `src/signet.cpp` | Block signatures for signet challenges |
-
-### 4.2 Keys and signing
-
-| Area | Paths | Expected cryptography |
-|---|---|---|
-| Key generation and signing | `src/key.cpp`, `src/pubkey.cpp` | secp256k1 ECDSA/Schnorr, key tweaking (Taproot) |
-| MuSig2 | `src/musig.cpp` | Multi-party Schnorr (to confirm how it is used) |
-| HD derivation | `src/key.cpp`, `src/crypto/hmac_sha512.cpp` | BIP32 with HMAC-SHA512 |
-| External signer | `src/external_signer.cpp` | Delegates signing to an external device (boundary: record, don't analyse the device) |
-
-### 4.3 Wallet
-
-| Area | Paths | Expected cryptography |
-|---|---|---|
-| Wallet encryption | `src/wallet/crypter.cpp`, `src/crypto/aes.cpp`, `src/crypto/ctaes/` | AES-256-CBC; key derived with iterated SHA-512 |
-| Wallet storage, PSBT, descriptors | `src/wallet/`, `src/psbt.cpp` | To be mapped |
-
-### 4.4 P2P network
-
-| Area | Paths | Expected cryptography |
-|---|---|---|
-| v2 transport (BIP324) | `src/bip324.cpp`, `src/net.cpp`, `src/crypto/chacha20*.cpp`, `src/crypto/poly1305.cpp`, `src/crypto/hkdf_sha256_32.cpp` | ElligatorSwift ECDH on secp256k1, HKDF-SHA256, ChaCha20-Poly1305, rekeying |
-| Compact blocks (BIP152) | `src/blockencodings.cpp` | SipHash short transaction IDs |
-| Block filters (BIP158) | `src/blockfilter.cpp` | SipHash in Golomb-coded sets |
-| Tor | `src/torcontrol.cpp`, `src/netaddress.cpp` | Onion v3 service keys (Ed25519); SHA3-256 checksum in onion addresses; control-port authentication |
-| I2P | `src/i2p.cpp` | I2P destination keys via SAM |
-| Private broadcast (new in 32.x) | `src/private_broadcast.cpp` | To be mapped (expected: relies on Tor/I2P) |
-
-### 4.5 Node services and integrity
-
-| Area | Paths | Expected cryptography |
-|---|---|---|
-| RPC and REST | `src/httpserver.cpp`, `src/httprpc.cpp`, `src/rest.cpp` | libevent HTTP, no native TLS; `rpcauth` salted HMAC-SHA256; cookie authentication |
-| Random number generation | `src/random.cpp`, `src/randomenv.cpp` | ChaCha20-based RNG seeded from OS and hardware entropy |
-| UTXO set hash | `src/crypto/muhash.cpp`, `src/index/` | MuHash3072 |
-| Hash tables | `src/crypto/siphash.cpp`, `src/util/` | Salted SipHash (DoS resistance) |
-
-### 4.6 Cryptographic libraries in the tree
-
-| Library | Path | Notes |
-|---|---|---|
-| libsecp256k1 | `src/secp256k1/` | Subtree. Record which modules are enabled in the build (ECDH, recovery, extrakeys, schnorrsig, ellswift, musig) |
-| Bitcoin Core's own primitives | `src/crypto/` | AES (ctaes), ChaCha20, ChaCha20-Poly1305, Poly1305, HKDF-SHA256, HMAC-SHA256/512, MuHash, RIPEMD-160, SHA-1, SHA-256 (with SSE4/AVX2/SHA-NI/ARM variants), SHA3, SHA-512, SipHash |
-
-### 4.7 Release and supply chain
-
-| Area | Where | Expected cryptography |
-|---|---|---|
-| Release tag signatures | Git tags | OpenPGP RSA-4096 + SHA-256 (see 2.1) |
-| Merge commit signatures | `contrib/verify-commits/` | OpenPGP, maintainer keys listed in `trusted-keys` |
-| Reproducible builds and attestations | `contrib/guix/`, `bitcoin-core/guix.sigs` | Builders' OpenPGP signatures on `SHA256SUMS` |
-| Git object identity | Repository | SHA-1 object IDs, compensated by `Tree-SHA512` |
-
-## 5. Out of scope for v32.1
-
-- GUI (`src/qt/`). Revisit if the GUI adds cryptography the daemon does not have.
-- Tests and benchmarks (`src/test/`, `src/bench/`), except as a source of test vectors.
-- Multiprocess IPC (`src/ipc/`): local process communication. To confirm it uses no cryptography.
-- ZMQ notifications (`src/zmq/`). To confirm no encryption is used.
-- Non-cryptographic checksums: `src/crc32c/`, LevelDB (`src/leveldb/`), Minisketch (`src/minisketch/`).
-- Third-party libraries outside the tree (libevent, SQLite, Boost…), except to confirm they provide no cryptography that Bitcoin Core relies on.
-- The wider ecosystem: other node implementations, third-party wallets, hardware wallets, Lightning, mining pools and Stratum, exchanges and custodians.
-
-## 6. Method
-
-Four sources of evidence, recorded separately so they can be compared:
-
-1. **Manual review** of the paths in section 4, checked against the relevant BIPs.
-2. **Scanners** (e.g. SCANOSS, IBM CBOMkit / sonar-cryptography). Raw output goes to `v32.1/scans/`.
-   Differences between scanner results and the manual review are reported as a finding.
-3. **Runtime observation** of a node running v32.1: negotiated P2P transport (`getpeerinfo`
-   `transport_protocol_type`), Tor onion service, RPC authentication.
-4. **Release process**: tag and merge signatures, Guix attestations, tarball hashes.
-
-## 7. Classification
-
-Each cryptographic asset is classified by its exposure to a cryptographically relevant quantum computer:
-
-| Class | Meaning | Examples |
-|---|---|---|
-| Broken (Shor) | Public-key schemes based on factoring or discrete logarithms | secp256k1 ECDSA/Schnorr, ECDH, Ed25519, RSA |
-| Weakened (Grover) | Symmetric primitives and hashes; at most a quadratic speed-up | SHA-256, RIPEMD-160, ChaCha20, AES-256 |
-| Not affected | No security dependence on the hard problems above | Non-cryptographic checksums |
-| Classical weakness | Weak regardless of quantum computers | SHA-1 (collisions) |
-
-For each asset the report also records: where it is used, what it protects (funds, privacy,
-availability, supply chain), and who can change it (consensus change, Bitcoin Core release,
-node configuration, or outside the project).
-
-## 8. Deliverables
-
-- `v32.1/cbom.cdx.json`: CycloneDX CBOM. Schema version 1.6 or 1.7, to be decided before publication.
-- `v32.1/REPORT.md`: findings and recommendations.
-- `scripts/utxo-exposure/`: reproducible measurement of exposed public keys in the UTXO set.
-- `CHANGES.md`: cryptographic changes between analysed releases.
-
-## 9. Review
-
-Before publication, the draft will be posted on Delving Bitcoin for corrections. Accepted
-corrections are recorded in the report. Any security issue found is reported privately to the
-Bitcoin Core project first, under its security policy.

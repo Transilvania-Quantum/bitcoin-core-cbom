@@ -4,3 +4,7 @@ Temp/
 # raw chain data (large; regenerate with scripts/utxo-exposure)
 *.dat
 utxo-*.dat
+# what the collectors found: regenerated, and not committed (see cbom-tools' README)
+findings/
+# the CycloneDX 1.6 copy build.py writes for tools that don't read 1.7 yet
+cbom-1.6.cdx.json
