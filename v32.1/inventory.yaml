@@ -1458,10 +1458,12 @@ assets:
     category: supply-chain
     builds: [x86_64-w64-mingw32]
     purpose: >-
-      Authenticode signatures on every Windows executable and the
-      installer: a SHA-256 digest of the file, signed with RSA-4096 by
-      the Bitcoin Core Code Signing LLC certificate, countersigned by a
-      Sectigo RFC 3161 timestamp (SHA-384). Windows verifies them at
+      Authenticode signatures on the installer and on every executable in
+      bitcoin-32.1-win64.zip: a SHA-256 digest of the file, signed with
+      RSA-4096 by the Bitcoin Core Code Signing LLC certificate, with a
+      Sectigo timestamp as a PKCS#9 countersignature (SHA-384, RSA).
+      Whether the executables packed inside the installer are signed too
+      is open (provenance.md). Windows verifies the signatures at
       download and launch. osslsigncode attaches the detached signatures
       in the Guix build (contrib/guix/libexec/codesign.sh).
     cyclonedx: {primitive: signature, cryptoFunctions: [sign, verify]}
@@ -1606,7 +1608,7 @@ libraries:
       silentpayments are on by default. Constant-time signing, with
       context randomization against side channels; assembly on x86_64.
     provides: [ecdsa-verify, schnorr-verify, ecdsa-sign, schnorr-sign, musig2, message-signing, ellswift-ecdh,
-               secp256k1-private-keys, secp256k1-public-keys, bip32-derivation]
+               secp256k1-private-keys, secp256k1-public-keys]
     match:
       - {rule: c-secp256k1-api, fn~: "secp256k1_(?!silentpayments|ecdh).*"}
       - {rule: c-crypto-include, path: src/secp256k1/, header~: "(?!.*(silentpayments|ecdh)).*"}

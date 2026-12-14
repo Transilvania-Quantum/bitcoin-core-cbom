@@ -116,8 +116,15 @@ anonymity-networks:
     and SAFECOOKIE or HASHEDPASSWORD control-port authentication
     (tor-control-auth). I2P: a SAM session (i2p-sam-session) with an
     Ed25519 destination the node stores (i2p-destination-key) and
-    ECIES-X25519 lease sets, ElGamal accepted. Tor and the I2P router do
-    the cryptography, so its migration is theirs.
+    ECIES-X25519 lease sets, ElGamal accepted. Private broadcast
+    (-privatebroadcast, experimental, off by default) sends transactions
+    given to sendrawtransaction over short-lived Tor or I2P connections,
+    using a fresh transient I2P session for each and warning when
+    -proxyrandomize is off; it adds no cryptography of its own. CJDNS
+    connections (fc00::/8) are encrypted by the cjdns router, whose
+    addresses derive from a hash of its Curve25519 key; Bitcoin Core adds
+    none. Tor, the I2P router and cjdns do the cryptography, so its
+    migration is theirs.
   later: >-
     No Tor or I2P router was run; the strings in the binaries and the
     code show what the node asks for.

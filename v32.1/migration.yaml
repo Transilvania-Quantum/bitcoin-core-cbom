@@ -127,10 +127,17 @@ items:
       asks for as type 7, EdDSA-SHA512-Ed25519. The router's transports
       agree on keys with X25519. Both fall to a quantum computer: recorded
       traffic can be decrypted later, and a destination impersonated. No
-      I2P router ran for this CBOM.
+      I2P router ran for this CBOM. Private broadcast (-privatebroadcast,
+      experimental and off by default) sends transactions given to
+      sendrawtransaction over short-lived Tor or I2P connections, with a
+      fresh transient I2P session for each; it adds no cryptography, so it
+      is exactly as exposed as the Tor and I2P connections it uses. CJDNS
+      connections are encrypted by the cjdns router, with Curve25519 keys,
+      and are exposed the same way.
     owner: >-
       The I2P project, for its transports and destination types; Bitcoin
-      Core chooses the destination's signature type.
+      Core chooses the destination's signature type. The cjdns project,
+      for CJDNS.
     target: >-
       Post-quantum transports and a post-quantum destination type when
       I2P offers them; then Bitcoin Core asks for that type.
@@ -205,11 +212,15 @@ items:
       computer, one xpub gives every key below it.
     owner: Bitcoin Core's developers, in the wallet.
     target: >-
-      Until a post-quantum output type exists: keep change in a
-      hash-based output type unless the user asks otherwise, warn before
-      signmessage reveals the key of an address that holds coins, and
-      say in the documentation that an xpub is as sensitive as the coins
-      under it once quantum computers come.
+      Until a post-quantum output type exists: warn before signmessage
+      reveals the key of an address that holds coins, and say in the
+      documentation that an xpub is as sensitive as the coins under it
+      once quantum computers come. Change is harder: it matches the
+      payment's output type on purpose, so that it doesn't stand out on
+      the chain, and a hash-based change output after a Taproot payment
+      would mark which output is the change. Trading that privacy for
+      quantum exposure is for the wallet's developers to weigh, for
+      instance as an option (-changetype already sets it by hand).
   - id: signet-challenge
     group: signatures
     status: later
@@ -255,11 +266,13 @@ items:
     title: Windows code signing
     assets: [authenticode-signature, cert-bitcoin-core-llc, cert-digicert-g4-cs-ca, cert-digicert-g4-root, cert-sectigo-timestamping, win-codesign-cert-file]
     state: >-
-      Every Windows executable and the installer carry an Authenticode
-      signature: a SHA-256 digest signed with RSA-4096 by Bitcoin Core
-      Code Signing LLC's certificate, which DigiCert's G4 code-signing CA
-      issued under DigiCert Trusted Root G4, and a timestamp through
-      Sectigo's RSA-4096 chain. A quantum computer could forge such
+      The installer and every executable in the release's zip archive
+      carry an Authenticode signature: a SHA-256 digest signed with
+      RSA-4096 by Bitcoin Core Code Signing LLC's certificate, which
+      DigiCert's G4 code-signing CA issued under DigiCert Trusted Root G4,
+      and a timestamp, a countersignature through Sectigo's RSA-4096
+      chain. Whether the executables packed inside the installer are
+      signed as well is still to check (provenance.md). A quantum computer could forge such
       signatures, and Windows would accept them for as long as it trusts
       RSA.
     owner: Microsoft, for what Windows verifies; DigiCert and Sectigo, for the certificates they issue.

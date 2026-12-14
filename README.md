@@ -1,7 +1,10 @@
 # Bitcoin Core CBOM
 
 A Cryptography Bill of Materials (CBOM) for [Bitcoin Core](https://github.com/bitcoin/bitcoin),
-with a post-quantum readiness report, by Transilvania Quantum.
+with a post-quantum readiness report.
+
+**Author:** Sorin Boloș, [Transilvania Quantum](https://transilvania-quantum.com), Cluj-Napoca, Romania
+**Contact:** sorin.bolos@transilvania-quantum.com
 
 Each analysed release has its own folder, pinned to a signed tag and commit hash. A CBOM lists
 every algorithm, protocol, key and certificate the release uses, where each is used, what it
@@ -9,43 +12,46 @@ protects and which builds contain it, in [CycloneDX 1.7](https://cyclonedx.org/c
 The report says what a quantum computer would break, what is weak already, and who can change
 each part.
 
-| Release | Commit | CBOM | Report | Status |
+| Release | Commit | Start here | Details | Status |
 |---|---|---|---|---|
-| [v32.1](v32.1/) | `f0de87f040621468b956f01f526a43a010310501` | [cbom.cdx.json](v32.1/cbom.cdx.json), and [one per build](v32.1/builds/) | [report.md](v32.1/report.md) | Drafted, for review |
+| [v32.1](v32.1/) | `f0de87f040621468b956f01f526a43a010310501` | [Summary](v32.1/summary.md) | [Report](v32.1/report.md), [CBOM](v32.1/cbom.cdx.json), [one CBOM per build](v32.1/builds/) | Draft, for review (14 December 2026) |
 
 ## How it is made
 
-With [cbom-tools](https://github.com/Transilvania-Quantum/cbom-tools): tools find, the agent
-drafts, people decide. Collectors scan the source at the tagged commit, the eight release builds'
-executables (and their debug symbols), the release's checksums and signatures, and the binaries
-at work on regtest. Reviewed decision files bind every finding to an asset, or dismiss it with a
-reason; `build.py` generates the CBOMs, `check.py` fails when anything is unaccounted for, and
-`report.py` writes the report. Nobody edits a CBOM by hand. [PLAN.md](PLAN.md) has the plan and
-its progress; cbom-tools' README has the commands.
+Static analysis of the source and build configuration, analysis of each release build's binaries,
+runtime measurements of the release binaries on a private test network, analysis of the bundled
+dependencies, and verification of the release's signatures and hashes. Reviewed decision files
+bind every finding to an asset or dismiss it with a reason; the CBOMs and the report are generated
+from them, and nobody edits them by hand. [METHOD.md](METHOD.md) describes the method in full;
+[PLAN.md](PLAN.md) records the plan and progress for v32.1.
 
 ## Layout
 
 ```
+METHOD.md               How the CBOM and the report are built
 PLAN.md                 The plan for v32.1, its decisions and progress
 CHANGES.md              Cryptographic changes between analysed releases
 v32.1/
+  summary.md            The findings in brief, for people (start here)
+  report.md             The PQC readiness report (generated)
+  cbom.cdx.json         The CBOM, CycloneDX 1.7 (generated)
+  builds/<host>.cdx.json  One CBOM per build (generated)
   scope.yaml            What the CBOM covers, the builds, and why anything is left out
   provenance.md         How the tag, the source and the release files were verified
   evidence/             Tag object, signatures and verification outputs
+  findings/             What each collector found: the evidence the CBOM cites
   inventory.yaml        Decisions: assets, libraries, false positives, unused cryptography
   checklist.yaml        Each of the 15 categories answered
   levels.yaml           Each algorithm's classical and quantum security level, with sources
   migration.yaml        The report's items: exposure, who can change it, what to move to
-  cbom.cdx.json         The CBOM, CycloneDX 1.7 (generated)
-  builds/<host>.cdx.json  One CBOM per build (generated)
-  report.md             The PQC readiness report (generated)
 scripts/utxo-exposure/  Planned: public-key exposure in the UTXO set
 ```
 
-`findings/` (the collectors' output) and `cbom-1.6.cdx.json` (a copy for CBOMkit) are
-regenerated and not committed.
+`cbom-1.6.cdx.json` (a CycloneDX 1.6 copy for tools that don't read 1.7 yet) is regenerated and not
+committed.
 
 ## Status
 
-Drafted by an agent and not yet reviewed by people, nor by Bitcoin Core developers.
-Corrections are welcome as issues.
+A draft, not yet reviewed by Bitcoin Core's developers. Corrections are welcome as issues.
+Anything that looks like a security problem in Bitcoin Core goes to the project privately first,
+as its `SECURITY.md` asks, not here.

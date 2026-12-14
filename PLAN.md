@@ -7,8 +7,7 @@ change it. It comes with a report for people: what a quantum computer
 would break, what is weak already, and who controls each fix.
 
 The CBOM is made with the tools in
-[cbom-tools](https://github.com/Transilvania-Quantum/cbom-tools) (locally
-`C:\Repositories\cbom-tools`), which built the CBOMs of two earlier
+[cbom-tools](https://github.com/Transilvania-Quantum/cbom-tools), which built the CBOMs of two earlier
 projects. The method is theirs: **tools find, the agent drafts, people
 decide.** Detectors write findings; reviewed decision files (YAML) bind the
 findings to assets; `build.py` generates the CBOM; `check.py` fails when
@@ -35,8 +34,8 @@ the report wait for the maintainer's review.
 Made on 2026-12-13.
 
 - **Target:** Bitcoin Core v32.1, tag `v32.1`, commit
-  `f0de87f040621468b956f01f526a43a010310501`, the source in
-  `C:\Repositories\bitcoin`. The tag, the source tarball and every release
+  `f0de87f040621468b956f01f526a43a010310501`, read from a local checkout of
+  the Bitcoin Core repository. The tag, the source tarball and every release
   artifact were verified by the maintainer before this plan
   ([v32.1/provenance.md](v32.1/provenance.md)).
 - **What the CBOM covers:** what the release ships and what makes it.
@@ -89,7 +88,8 @@ detectors (automatic) ─► v32.1/findings/*.json         decisions (YAML, revi
 ```
 
 Each run of the tools is
-`python C:\Repositories\cbom-tools\cbom.py --project v32.1 <step>`.
+`python ../cbom-tools/cbom.py --project v32.1 <step>`, from this
+repository's root, with cbom-tools checked out beside it.
 
 ## 3 · Tools: use or build
 
@@ -231,8 +231,8 @@ existing tests still passing:
 
 ## 6 · Guardrails
 
-- **The source is read only.** The collectors never change
-  `C:\Repositories\bitcoin`; they check it is at the pinned commit.
+- **The source is read only.** The collectors never change the Bitcoin
+  Core checkout; they check it is at the pinned commit.
 - **Nothing is sent anywhere.** Detectors run locally or in Docker without
   network; the only downloads are the release's own files, checked against
   the signed `SHA256SUMS`.
