@@ -106,7 +106,7 @@ the reason no run showed it).
 1.7) and one per build (`builds/<host>.cdx.json`). `check.py --strict` fails when a finding is
 bound to no asset, an asset lacks evidence or levels, a build's binaries show an asset its decision
 leaves out, or the report is out of date. `report.py` writes `report.md` from the CBOM and
-`migration.yaml`, after the hand-written `summary.md`.
+`migration.yaml`; it opens with a link to `summary.md`, the summary written by people.
 
 ## 5. Limits
 

@@ -50,6 +50,14 @@ scripts/utxo-exposure/  Planned: public-key exposure in the UTXO set
 `cbom-1.6.cdx.json` (a CycloneDX 1.6 copy for tools that don't read 1.7 yet) is regenerated and not
 committed.
 
+## Licence
+
+The reports, summaries, CBOMs and decision files in this repository are licensed under
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/):
+you may share and adapt them, with credit to Sorin Boloș, Transilvania Quantum. Bitcoin Core itself
+is MIT-licensed by its developers; the evidence files quote its release signatures and checksums
+as published.
+
 ## Status
 
 A draft, not yet reviewed by Bitcoin Core's developers. Corrections are welcome as issues.

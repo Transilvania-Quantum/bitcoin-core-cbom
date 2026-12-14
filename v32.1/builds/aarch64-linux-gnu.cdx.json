@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:63996d1c-6abe-5e94-a74b-c9a30848fa49",
+  "serialNumber": "urn:uuid:348d9de3-17b1-5408-85b1-4d207273e8d3",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-10-26T17:57:47Z",
+    "timestamp": "2026-12-14T00:00:00Z",
     "lifecycles": [
       {
         "phase": "operations"
@@ -23,7 +23,7 @@
           "type": "application",
           "bom-ref": "tool:build",
           "name": "cbom-tools/build.py",
-          "version": "sha256:42e3ad074f6da3db"
+          "version": "sha256:5a554975bf28606b"
         },
         {
           "type": "application",
@@ -54,7 +54,7 @@
           "description": "Run by cbom-tools/collectors/code.py.",
           "properties": [
             {
-              "name": "internal:cbom:image",
+              "name": "tq:cbom:image",
               "value": "semgrep/semgrep:1.182.1@sha256:451b3d875c00dac7ed5db5293e584a07de11449a409c10b3c2d2652f429630b6"
             }
           ]
@@ -105,6 +105,18 @@
         }
       ]
     },
+    "manufacturer": {
+      "name": "Transilvania Quantum SRL",
+      "url": [
+        "https://transilvania-quantum.com"
+      ]
+    },
+    "authors": [
+      {
+        "name": "Sorin Boloș",
+        "email": "sorin.bolos@transilvania-quantum.com"
+      }
+    ],
     "component": {
       "type": "application",
       "bom-ref": "system",
@@ -115,599 +127,599 @@
     },
     "properties": [
       {
-        "name": "internal:cbom:build",
+        "name": "tq:cbom:build",
         "value": "aarch64-linux-gnu"
       },
       {
-        "name": "internal:cbom:build:os",
+        "name": "tq:cbom:build:os",
         "value": "linux"
       },
       {
-        "name": "internal:cbom:build:arch",
+        "name": "tq:cbom:build:arch",
         "value": "aarch64"
       },
       {
-        "name": "internal:cbom:build:artifact",
+        "name": "tq:cbom:build:artifact",
         "value": "bitcoin-32.1-aarch64-linux-gnu.tar.gz"
       },
       {
-        "name": "internal:cbom:build:debug",
+        "name": "tq:cbom:build:debug",
         "value": "bitcoin-32.1-aarch64-linux-gnu-debug.tar.gz"
       },
       {
-        "name": "internal:cbom:build:runtime",
+        "name": "tq:cbom:build:runtime",
         "value": "docker linux/arm64 (emulated)"
       },
       {
-        "name": "internal:cbom:surface",
+        "name": "tq:cbom:surface",
         "value": "binaries"
       },
       {
-        "name": "internal:cbom:binaries:artifact",
+        "name": "tq:cbom:binaries:artifact",
         "value": "bitcoin-32.1-aarch64-linux-gnu-debug.tar.gz sha256:16f64d6b179e3988756e0808f8a7877040d2f649036fdd98289537a7b345e07e"
       },
       {
-        "name": "internal:cbom:binaries:artifact",
+        "name": "tq:cbom:binaries:artifact",
         "value": "bitcoin-32.1-aarch64-linux-gnu.tar.gz sha256:7ed37c7373eb6aa3e3f72842596a1afeba1b223717033cade9842b25773e1922"
       },
       {
-        "name": "internal:cbom:surface",
+        "name": "tq:cbom:surface",
         "value": "code"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "CMakeLists.txt"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "cmake/**"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "src/**/CMakeLists.txt"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "src/**/*.cmake"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "src/**/*.c"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "src/**/*.cc"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "src/**/*.cpp"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "src/**/*.h"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "src/**/*.mm"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "src/**/*.s"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "depends/Makefile"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "depends/*.mk"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "depends/packages/*.mk"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "depends/hosts/*.mk"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "depends/builders/*.mk"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "contrib/guix/**"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "contrib/macdeploy/**"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "contrib/windeploy/**"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "contrib/verify-binaries/**"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "contrib/verify-commits/**"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "contrib/signet/**"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "contrib/devtools/**"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "contrib/asmap/**"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "contrib/seeds/**"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "contrib/linearize/**"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "contrib/utxo-tools/**"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "contrib/message-capture/**"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "contrib/tracing/**"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "contrib/zmq/**"
       },
       {
-        "name": "internal:cbom:scope:code:include",
+        "name": "tq:cbom:scope:code:include",
         "value": "share/**"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/test/** (unit, functional-helper and fuzz tests; test_bitcoin is covered as a binary)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/wallet/test/** (wallet unit tests)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/qt/test/** (GUI tests)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/ipc/test/** (IPC tests)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/univalue/test/** (UniValue tests)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/bench/** (benchmarks, not shipped)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/crypto/ctaes/test.c (ctaes tests)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/crypto/ctaes/bench.c (ctaes benchmarks)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/secp256k1/src/tests.c (libsecp256k1 tests)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/secp256k1/src/tests_exhaustive.c (libsecp256k1 tests)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/secp256k1/src/ctime_tests.c (libsecp256k1 constant-time tests)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/secp256k1/src/bench*.c (libsecp256k1 benchmarks)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/secp256k1/src/bench.h (libsecp256k1 benchmarks)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/secp256k1/src/modules/*/tests_impl.h (libsecp256k1 module tests)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/secp256k1/src/modules/*/tests_exhaustive_impl.h (libsecp256k1 module tests)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/secp256k1/src/modules/*/bench_impl.h (libsecp256k1 module benchmarks)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/secp256k1/src/modules/*/*vectors*.h (libsecp256k1 test vectors)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/secp256k1/src/testrand*.h (libsecp256k1 test randomness)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/secp256k1/src/testutil.h (libsecp256k1 test helpers)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/secp256k1/src/wycheproof/** (libsecp256k1 test vectors)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/secp256k1/src/precompute_*.c (generators the library's developers run to make the precomputed tables, which are in scope)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/secp256k1/examples/** (libsecp256k1 examples, not built (SECP256K1_BUILD_EXAMPLES OFF))"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/secp256k1/contrib/** (libsecp256k1 contrib code, not built)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/secp256k1/tools/** (libsecp256k1 developer tools)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/secp256k1/sage/** (libsecp256k1 proofs and derivations)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/secp256k1/ci/** (libsecp256k1 CI)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/secp256k1/.github/** (libsecp256k1 CI)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/leveldb/**/*_test.cc (LevelDB tests)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/leveldb/util/testutil.* (LevelDB test helpers)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/leveldb/benchmarks/** (LevelDB benchmarks)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/leveldb/issues/** (LevelDB regression tests)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/crc32c/src/*_unittest.cc (CRC32C tests)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/crc32c/src/crc32c_test_main.cc (CRC32C tests)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/crc32c/src/crc32c_benchmark.cc (CRC32C benchmarks)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/minisketch/src/test.cpp (minisketch tests)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/minisketch/src/bench.cpp (minisketch benchmarks)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/minisketch/tests/** (minisketch tests)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/minisketch/ci/** (minisketch CI)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/ipc/libmultiprocess/example/** (libmultiprocess examples)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/ipc/libmultiprocess/test/** (libmultiprocess tests)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "src/ipc/libmultiprocess/ci/** (libmultiprocess CI)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "contrib/devtools/bitcoin-tidy/** (a clang-tidy plugin for developers)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "contrib/devtools/deterministic-fuzz-coverage/** (a coverage tool for developers)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "contrib/devtools/deterministic-unittest-coverage/** (a coverage tool for developers)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "contrib/devtools/iwyu/** (include-what-you-use mappings)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "contrib/devtools/split-debug.sh.in (template of the script that splits debug symbols off; no cryptography)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "contrib/verify-binaries/test.py (tests of verify.py)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "share/pixmaps/** (icons)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "share/qt/Info.plist.in (macOS bundle metadata, no cryptography)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "cmake/*.in (templates the build fills in; the checks behind them are in cmake/*.cmake, in scope)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "cmake/script/*.in (templates the build fills in)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "**/*.md (documentation)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "**/LICENSE (licence text)"
       },
       {
-        "name": "internal:cbom:scope:code:exclude",
+        "name": "tq:cbom:scope:code:exclude",
         "value": "**/.gitignore (git settings)"
       },
       {
-        "name": "internal:cbom:code:files-in-scope",
+        "name": "tq:cbom:code:files-in-scope",
         "value": "1182"
       },
       {
-        "name": "internal:cbom:code:files-scanned",
+        "name": "tq:cbom:code:files-scanned",
         "value": "1170"
       },
       {
-        "name": "internal:cbom:surface",
+        "name": "tq:cbom:surface",
         "value": "release"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-aarch64-linux-gnu-debug.tar.gz sha256:16f64d6b179e3988756e0808f8a7877040d2f649036fdd98289537a7b345e07e"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-aarch64-linux-gnu.tar.gz sha256:7ed37c7373eb6aa3e3f72842596a1afeba1b223717033cade9842b25773e1922"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-arm-linux-gnueabihf-debug.tar.gz sha256:a1599a2b4718b12b83dd586e98a5bea22da78bc276f813ab4266b7d89affec91"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-arm-linux-gnueabihf.tar.gz sha256:d3eb66edc34be230667d925a30e2b590c0671cd65e0302bfc5c6aa57fd3eb9a6"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-arm64-apple-darwin-codesigning.tar.gz sha256:ae176c10be5bd5a93c241c25b6bd0e61a449cc199b31714cb31e3e882454c856"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-arm64-apple-darwin-unsigned.tar.gz sha256:0bb7c016533d78e39f239636a624b383b6d29f72eae0a2f3d4e6ee8ba774ba41"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-arm64-apple-darwin-unsigned.zip sha256:4d18a36efe2fb04ccf64d0208d63c4a582491ee9c2da9dfe782b02ed5afec653"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-arm64-apple-darwin.tar.gz sha256:cd3dcdacb4ff861e862b2d7df4786ecef66472e2468dca1673a70dd761e064e7"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-arm64-apple-darwin.zip sha256:6fb94e4d2254bf45f0f58a6679c10f16206c5e885be8541fd974d395fe49d46c"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-codesignatures-32.1.tar.gz sha256:4c4dfdbea1e099bf36338a56c33e7441f8b3e618a17bf0a7b4258ecc3b9b9c2d"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-powerpc64-linux-gnu-debug.tar.gz sha256:03ba7ad6fafb055a402c7ff47a057f756abaf8b0b0ca5098f924844c16695f52"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-powerpc64-linux-gnu.tar.gz sha256:8e53a009e08d82c71b07f2464895fd1b04a960f51ff5239bd86c03d5d256c707"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-riscv64-linux-gnu-debug.tar.gz sha256:58f0244f2a579c24cce1a5db4964077efb723ed77a79a0e70782cc3ee9327770"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-riscv64-linux-gnu.tar.gz sha256:bb2baffb815972e4ec8f188fa32bd76aec19a3b2c798c1f4093ad619de2d1388"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-win64-codesigning.tar.gz sha256:30bc5c536b7023b8b14208ca7fd38be63b48e6f3e6ab507fc0e8fea0b9c4b035"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-win64-debug.zip sha256:613fa642aa54ea2164e3baa4736785911c621a3bf12793313610e39349dae1b9"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-win64-setup-unsigned.exe sha256:63f315a0766e3cf2b150f528b02da028530a771162220b67879098fa6084c3f1"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-win64-setup.exe sha256:d4cc64d500fa7713b5e2f3b9d46a215def3c4ed91aa46bf13e4de1a042bf9aa2"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-win64-unsigned.zip sha256:4ed46c5791bff47d0dea55bb4034db63574a70211cb59c413cb0b58565c5063d"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-win64.zip sha256:b5b0c2cd007d69e96880907c79f9ae19ae82728f95fc8c923b4a07dab795b45d"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-x86_64-apple-darwin-codesigning.tar.gz sha256:ada2d2c6c4acb3ba6647212f67acb5011b4e2b6f3aa9f975e3a7ef9f9fc13443"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-x86_64-apple-darwin-unsigned.tar.gz sha256:1902cf2d6fc3da5e3dbd6572ec0acd7d1a3a7596695f860dce6ea2397eb90836"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-x86_64-apple-darwin-unsigned.zip sha256:96727131d3bfe169513470452be1326392f9a6ab8b419567601b01709dc4a0ae"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-x86_64-apple-darwin.tar.gz sha256:53b1e6ffd92843ca82ef4a737d7a53cb0a9fab15816a417a41f12fc954071447"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-x86_64-apple-darwin.zip sha256:c23e112cfce25918789cfb639b49d896c2d6ab450c226b55f981222ef9744d52"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-x86_64-linux-gnu-debug.tar.gz sha256:21c2c22c5a871f9e1076f371c58b99cc9bb0489785f6e519e5c8197c782e371b"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1-x86_64-linux-gnu.tar.gz sha256:61545c17c3120fb7412f896d248b11993af04ec8817aad3649c55b2afb044963"
       },
       {
-        "name": "internal:cbom:release:artifact",
+        "name": "tq:cbom:release:artifact",
         "value": "bitcoin-32.1.tar.gz sha256:a5f2f61e32cf7f790641c9ec306a3c88ca7b5a556946956b1f35ffd7e27813f9"
       },
       {
-        "name": "internal:cbom:surface",
+        "name": "tq:cbom:surface",
         "value": "runtime"
       },
       {
-        "name": "internal:cbom:runtime:run",
+        "name": "tq:cbom:runtime:run",
         "value": "aarch64-linux-gnu: runner=docker linux/arm64 (emulated); image=debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0; version=v32.1.0; sha256_implementation=arm_shani(1way;2way); cpu_entropy=none; wallet_iterations=78603"
       },
       {
-        "name": "internal:cbom:checklist:consensus-signatures",
+        "name": "tq:cbom:checklist:consensus-signatures",
         "value": "Two schemes over secp256k1, both verified with libsecp256k1: ECDSA for legacy and SegWit v0 spends (ecdsa-verify), and BIP340 Schnorr for Taproot key-path and tapscript spends (schnorr-verify), with the schnorrsig and extrakeys modules. Regtest nodes of five builds verified both kinds in blocks they mined. Both fall to Shor's algorithm: every public key a spend or a Taproot output reveals is a target."
       },
       {
-        "name": "internal:cbom:checklist:consensus-signatures:later",
+        "name": "tq:cbom:checklist:consensus-signatures:later",
         "value": "The macOS and POWER builds weren't run; their binaries' constants show the same libsecp256k1."
       },
       {
-        "name": "internal:cbom:checklist:consensus-hashing",
+        "name": "tq:cbom:checklist:consensus-hashing",
         "value": "SHA-256 everywhere: the portable code (sha256) and the CPU-specific implementations SHA256AutoDetect picks at start, which differ by build (sha256-x86-sse4, sha256-x86-avx2 and sha256-x86-shani in the three x86_64 builds, sha256-arm-shani in the two 64-bit ARM ones; 32-bit ARM, RISC-V and POWER have only the portable code). The stripped macOS executables show theirs by the instructions: 224 SHA256RNDS2 in each x86_64 executable that has the code, 58 SHA256SU0 in each arm64 one. Double SHA-256 for ids and signature hashes (sha256d), proof of work (proof-of-work), Merkle roots (merkle-root) and Taproot's tagged hashes (taproot-tagged-hashes). RIPEMD-160 in HASH160 addresses (ripemd160), and SHA-1 only for OP_SHA1 (sha1). The runs logged x86_shani on x86_64, arm_shani on aarch64 (emulated by QEMU) and the standard code on arm and RISC-V."
       },
       {
-        "name": "internal:cbom:checklist:key-management",
+        "name": "tq:cbom:checklist:key-management",
         "value": "secp256k1 private keys from the strong RNG (secp256k1-private-keys) and their public keys (secp256k1-public-keys); BIP32 derivation with HMAC-SHA512 (bip32-derivation); Base58Check for WIF, xpubs and legacy addresses (base58check); and memory_cleanse with locked, zeroed memory for secrets (memory-cleanse). Wallets keep keys in SQLite, encrypted when the wallet is (wallet-encryption)."
       },
       {
-        "name": "internal:cbom:checklist:signing",
+        "name": "tq:cbom:checklist:signing",
         "value": "ECDSA with RFC 6979 nonces, extra entropy and low-R grinding (ecdsa-sign); BIP340 Schnorr with fresh aux randomness (schnorr-sign); MuSig2 (musig2); compact recoverable signatures for signmessage (message-signing); and PSBTs between signers (psbt). The regtest runs signed P2WPKH and P2TR spends, a message and accepted a musig() descriptor on five builds."
       },
       {
-        "name": "internal:cbom:checklist:wallet-encryption",
+        "name": "tq:cbom:checklist:wallet-encryption",
         "value": "AES-256-CBC (ctaes) encrypts each private key under a random master key (wallet-aes, wallet-master-key); the master key is encrypted under a key from the passphrase by iterated SHA-512 with an 8-byte salt, at least 25000 rounds calibrated to 100 ms (wallet-passphrase-kdf). The runs read the master key record back from the wallet file: method 0, 8-byte salt, 48-byte encrypted key, 16 encrypted and no plaintext key records; a wrong passphrase was refused. Addresses, public keys and transactions stay in the clear."
       },
       {
-        "name": "internal:cbom:checklist:password-storage",
+        "name": "tq:cbom:checklist:password-storage",
         "value": "The cookie file, 32 random bytes per start (rpc-cookie), and rpcauth lines, HMAC-SHA256 of the password under a 16-byte salt, compared in constant time (rpcauth-hmac). The runs checked that the right rpcauth password works and a wrong one is refused. -rpcpassword, stored in the clear in the config file, remains possible."
       },
       {
-        "name": "internal:cbom:checklist:p2p-transport",
+        "name": "tq:cbom:checklist:p2p-transport",
         "value": "BIP324 v2, on by default (bip324-transport): ElligatorSwift ECDH on secp256k1 (ellswift-ecdh), HKDF-SHA256 (hkdf-sha256), ChaCha20-Poly1305 for packets (chacha20-poly1305) and FSChaCha20 for lengths (chacha20). It falls back to the plaintext v1 protocol (v1-transport) with peers that don't offer v2 or when -v2transport=0; the runs saw both. The key exchange is the part a quantum computer breaks, and recorded traffic can be decrypted later."
       },
       {
-        "name": "internal:cbom:checklist:anonymity-networks",
-        "value": "Tor: an onion service made through the control port (tor-onion-service) with an Ed25519 key Tor generates and the node stores (onion-service-key), SHA3-256 address checksums (sha3-256), and SAFECOOKIE or HASHEDPASSWORD control-port authentication (tor-control-auth). I2P: a SAM session (i2p-sam-session) with an Ed25519 destination the node stores (i2p-destination-key) and ECIES-X25519 lease sets, ElGamal accepted. Tor and the I2P router do the cryptography, so its migration is theirs."
+        "name": "tq:cbom:checklist:anonymity-networks",
+        "value": "Tor: an onion service made through the control port (tor-onion-service) with an Ed25519 key Tor generates and the node stores (onion-service-key), SHA3-256 address checksums (sha3-256), and SAFECOOKIE or HASHEDPASSWORD control-port authentication (tor-control-auth). I2P: a SAM session (i2p-sam-session) with an Ed25519 destination the node stores (i2p-destination-key) and ECIES-X25519 lease sets, ElGamal accepted. Private broadcast (-privatebroadcast, experimental, off by default) sends transactions given to sendrawtransaction over short-lived Tor or I2P connections, using a fresh transient I2P session for each and warning when -proxyrandomize is off; it adds no cryptography of its own. CJDNS connections (fc00::/8) are encrypted by the cjdns router, whose addresses derive from a hash of its Curve25519 key; Bitcoin Core adds none. Tor, the I2P router and cjdns do the cryptography, so its migration is theirs."
       },
       {
-        "name": "internal:cbom:checklist:anonymity-networks:later",
+        "name": "tq:cbom:checklist:anonymity-networks:later",
         "value": "No Tor or I2P router was run; the strings in the binaries and the code show what the node asks for."
       },
       {
-        "name": "internal:cbom:checklist:local-interfaces",
+        "name": "tq:cbom:checklist:local-interfaces",
         "value": "ZMQ notifications use the NULL mechanism, with CURVE not built (zmq-null); the external signer runs a local program (HWI) that holds the keys (external-signer). JSON-RPC and REST are plain HTTP on the loopback interface by default, authenticated by the cookie or rpcauth (password-storage) and not encrypted; IPC between the multiprocess binaries is Cap'n Proto over Unix sockets, without TLS."
       },
       {
-        "name": "internal:cbom:checklist:tls",
+        "name": "tq:cbom:checklist:tls",
         "value": "none, because No part of the release speaks TLS. Qt is built with -no-openssl, -no-schannel and -no-securetransport, Cap'n Proto with -DWITH_OPENSSL=OFF and ZeroMQ without CURVE (see the libraries); no binary links a TLS library or holds OpenSSL's or KJ's TLS symbols. RPC, REST and ZMQ are plain, meant for localhost or trusted networks."
       },
       {
-        "name": "internal:cbom:checklist:non-consensus-hashing",
+        "name": "tq:cbom:checklist:non-consensus-hashing",
         "value": "Keyed SipHash-2-4 for hash tables, compact block ids and the deterministic randomizer (siphash-2-4), and SipHash-1-3 with jumbo blocks for the UTXO cache and txindex (siphash-1-3-uj); salted SHA-256 for the signature and script caches (signature-cache-hash) and keyed double SHA-256 for address buckets (addrman-bucketing); MuHash3072 for the UTXO set statistics (muhash3072), whose collision resistance falls to Shor's algorithm; BIP158 filters (block-filter-gcs); MurmurHash3 for Bloom filters (murmurhash3); CRC-32C for LevelDB (crc32c); and an XOR obfuscation key for the chainstate and block files (obfuscation-key), which is no protection and isn't taken for one. Erlay's salted short ids are compiled in but off (unused)."
       },
       {
-        "name": "internal:cbom:checklist:randomness",
+        "name": "tq:cbom:checklist:randomness",
         "value": "Bitcoin Core's own generator (rng-strong) mixes the OS generator (os-entropy), RDSEED and RDRAND on x86 (hardware-rng; the x86_64 runs used both, the ARM and RISC-V runs none) and the environment into a SHA-512 pool (sha512). FastRandomContext (fast-random) and InsecureRandomContext (insecure-random) serve non-secret uses. The Windows toolchain seeds its stack canary from CryptGenRandom (stack-canary-seed). minisketch's std::random_device is unused with Erlay."
       },
       {
-        "name": "internal:cbom:checklist:trust-anchors",
+        "name": "tq:cbom:checklist:trust-anchors",
         "value": "Built in: the genesis, BIP34 and assumevalid block hashes (chain-anchor-hashes), assumeutxo's UTXO set hashes (assumeutxo-hashes), the default signet's 1-of-2 secp256k1 challenge (signet-challenge), and fixed seeds including Tor, I2P and CJDNS addresses (seed-addresses). For verification: the maintainers' PGP keys and root commits of contrib/verify-commits (maintainer-pgp-keys); the Windows signing chain in the repository (win-codesign-cert-file) and in the executables (cert-bitcoin-core-llc, cert-digicert-g4-cs-ca, cert-digicert-g4-root, with Sectigo's timestamping chain, cert-sectigo-timestamping); and the macOS chain (cert-apple-developer-id, cert-apple-developer-id-ca, cert-apple-root, with Apple's timestamping chain, cert-apple-timestamping). Every certificate key is RSA."
       },
       {
-        "name": "internal:cbom:checklist:supply-chain",
+        "name": "tq:cbom:checklist:supply-chain",
         "value": "Sources: dependencies pinned by SHA-256 and fetched over HTTPS (depends-source-hashes), Guix and git sources pinned by SHA-1 commit (git-sha1), and the release's source in a signed tag and merge commit with Tree-SHA512 (commit-signatures). Artifacts: SHA256SUMS (release-sha256sums), signed by eight builders with OpenPGP RSA keys (release-pgp-signatures, builder-pgp-keys); Authenticode on Windows (authenticode-signature), Apple code signatures on macOS (apple-code-signature), and the installer's CRC-32 self-check (nsis-crc32). Linux binaries are unsigned; SHA256SUMS covers them. All 28 artifacts matched SHA256SUMS, and all 8 signatures are RSA, which Shor's algorithm breaks."
       },
       {
-        "name": "internal:cbom:checklist:third-party",
+        "name": "tq:cbom:checklist:third-party",
         "value": "Vendored: libsecp256k1 0.8.1 (ecdh off, silentpayments compiled in but unused), ctaes, LevelDB with Google's crc32c, and minisketch (Erlay only). From depends: Qt 6.8.4 without TLS, whose QRandomGenerator (qt-random) and, on Windows only, QCryptographicHash with MD4, MD5, SHA-2 and BLAKE2 (qt-cryptographic-hash) are compiled in; ZeroMQ 4.3.5 without CURVE; Cap'n Proto 1.5.0 without OpenSSL; and SQLite 3.50.4, with its own generator (sqlite-randomness) and no encryption. The libraries are components of the CBOM, each with the assets it provides."
       },
       {
-        "name": "internal:cbom:unused",
+        "name": "tq:cbom:unused",
         "value": "libsecp256k1's ecdh module: in its source, but Bitcoin Core's build switches it off (cmake/secp256k1.cmake). BIP324's ECDH uses the ellswift module's own XDH."
       },
       {
-        "name": "internal:cbom:unused",
+        "name": "tq:cbom:unused",
         "value": "libsecp256k1's silentpayments module (BIP352): on by default, so compiled into every build, but Bitcoin Core v32.1 calls none of its functions."
       },
       {
-        "name": "internal:cbom:unused",
+        "name": "tq:cbom:unused",
         "value": "ZeroMQ's PLAIN mechanism (a clear-text user name and password) is in libzmq, but Bitcoin Core never configures it; its sockets use NULL."
       },
       {
-        "name": "internal:cbom:unused",
+        "name": "tq:cbom:unused",
         "value": "Erlay (BIP330) transaction reconciliation: salted short ids (tagged hash \"Tx Relay Salting\", then SipHash) and minisketch, whose sketches draw their basis from std::random_device (getentropy on Linux) and expand it with SipHash. It runs only with -txreconciliation, a debug-only option that is off by default."
       },
       {
-        "name": "internal:cbom:source-commit",
+        "name": "tq:cbom:source-commit",
         "value": "f0de87f040621468b956f01f526a43a010310501"
       }
     ],
@@ -736,27 +748,27 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "consensus-signatures"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "measured"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
-          "value": "SECG, SEC 2 Recommended Elliptic Curve Domain Parameters, version 2.0 (2010), section 2.4.1, secp256k1 at 128 bits of strength, https://www.secg.org/sec2-v2.pdf; NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST IR 8547 (initial public draft, 2024), Transition to Post-Quantum Cryptography Standards, sections 4.1 and 4.2, https://doi.org/10.6028/NIST.IR.8547.ipd"
+          "name": "tq:cbom:levels:sources",
+          "value": "SECG, SEC 2 Recommended Elliptic Curve Domain Parameters, version 2.0 (2010), section 2.4.1, secp256k1 at 128 bits of strength, https://www.secg.org/sec2-v2.pdf; NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026), sections 4.1.1 to 4.1.3, Tables 2, 4 and 8; quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035 at every strength, https://doi.org/10.6028/NIST.IR.8547"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "A 256-bit curve: SP 800-57 rates elliptic curve keys of 256 to 383 bits at 128, as SEC 2 does secp256k1. Shor's algorithm recovers a private key from its public key, which every spent output, and every Taproot output, reveals."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "8"
         }
       ],
@@ -944,27 +956,27 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "consensus-signatures"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "measured"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
-          "value": "SECG, SEC 2 Recommended Elliptic Curve Domain Parameters, version 2.0 (2010), section 2.4.1, secp256k1 at 128 bits of strength, https://www.secg.org/sec2-v2.pdf; NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST IR 8547 (initial public draft, 2024), Transition to Post-Quantum Cryptography Standards, sections 4.1 and 4.2, https://doi.org/10.6028/NIST.IR.8547.ipd"
+          "name": "tq:cbom:levels:sources",
+          "value": "SECG, SEC 2 Recommended Elliptic Curve Domain Parameters, version 2.0 (2010), section 2.4.1, secp256k1 at 128 bits of strength, https://www.secg.org/sec2-v2.pdf; NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026), sections 4.1.1 to 4.1.3, Tables 2, 4 and 8; quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035 at every strength, https://doi.org/10.6028/NIST.IR.8547"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "The same curve and the same discrete logarithm as ECDSA."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "8"
         }
       ],
@@ -1193,27 +1205,27 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "consensus-hashing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
+          "name": "tq:cbom:levels:sources",
           "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST, Post-Quantum Cryptography, security evaluation criteria, section 4.A.5 (the five categories), https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "SHA-256's collision resistance, 128 bits, which defines category 2; its preimage resistance is 256 bits."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "53"
         }
       ],
@@ -1735,27 +1747,27 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "consensus-hashing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "measured"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
+          "name": "tq:cbom:levels:sources",
           "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST, Post-Quantum Cryptography, security evaluation criteria, section 4.A.5 (the five categories), https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "An implementation of SHA-256, as strong as SHA-256."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "5"
         }
       ],
@@ -1937,27 +1949,27 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "consensus-hashing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "measured"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
+          "name": "tq:cbom:levels:sources",
           "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST, Post-Quantum Cryptography, security evaluation criteria, section 4.A.5 (the five categories), https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "Hashing twice doesn't add collision resistance; ids need collision resistance."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "38"
         }
       ],
@@ -2507,23 +2519,23 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "consensus-hashing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:unrated",
+          "name": "tq:cbom:levels:unrated",
           "value": "Proof of work isn't a security level: it is a cost per block, set by the difficulty. Grover's algorithm would at most speed up a quantum miner quadratically, at a scale far from today's machines."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "10"
         }
       ],
@@ -2649,27 +2661,27 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "consensus-hashing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
+          "name": "tq:cbom:levels:sources",
           "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST, Post-Quantum Cryptography, security evaluation criteria, section 4.A.5 (the five categories), https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "Double SHA-256's collision resistance; the duplicate-leaf ambiguity is a weakness of the tree, handled by validation."
         },
         {
-          "name": "internal:cbom:weakness",
+          "name": "tq:cbom:weakness",
           "value": "duplicate-leaf: The tree duplicates the last hash on an odd level, so two different lists of transactions can have the same root (CVE-2012-2459). Validation detects the mutation and doesn't mark such a block invalid for good. (CWE-345)"
         }
       ],
@@ -2928,19 +2940,19 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "consensus-hashing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
+          "name": "tq:cbom:levels:sources",
           "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST, Post-Quantum Cryptography, security evaluation criteria, section 4.A.5 (the five categories), https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)"
         }
       ],
@@ -3317,31 +3329,31 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "consensus-hashing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
+          "name": "tq:cbom:levels:sources",
           "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST, Post-Quantum Cryptography, security evaluation criteria, section 4.A.5 (the five categories), https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "A 160-bit hash gives 80-bit collision resistance, below every category; addresses of a single owner rely on preimage resistance, 160 bits, which Grover's algorithm halves to about 80 (above AES-128's 64)."
         },
         {
-          "name": "internal:cbom:weakness",
+          "name": "tq:cbom:weakness",
           "value": "hash160-collisions: 160 bits give 80-bit collision resistance. Where several parties build one P2SH script together, including P2SH-wrapped SegWit, one of them can search for a collision with about 2^80 work; P2WSH and P2TR commit with 256-bit hashes instead. (CWE-328)"
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "24"
         }
       ],
@@ -3626,31 +3638,31 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "consensus-hashing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
+          "name": "tq:cbom:levels:sources",
           "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; Stevens et al., The first collision for full SHA-1, CRYPTO 2017, about 2^63 SHA-1 computations, https://shattered.io"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "SHA-1's collisions cost about 2^63 (SP 800-57 says under 80 bits)."
         },
         {
-          "name": "internal:cbom:weakness",
+          "name": "tq:cbom:weakness",
           "value": "sha1-collisions: SHA-1 collisions are practical (SHAttered, 2017). A script that relies on OP_SHA1 for collision resistance can be defeated; the opcode stays for consensus compatibility. (CWE-328)"
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "19"
         }
       ],
@@ -3799,23 +3811,23 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "non-consensus-hashing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:unrated",
+          "name": "tq:cbom:levels:unrated",
           "value": "SipHash isn't in NIST's tables. A 128-bit secret key and 64-bit outputs keep peers from predicting hash-table collisions, which is all it is for."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "49"
         }
       ],
@@ -4547,19 +4559,19 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "non-consensus-hashing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:unrated",
+          "name": "tq:cbom:levels:unrated",
           "value": "SipHash-1-3, with fewer rounds, isn't in NIST's tables; its inputs are already cryptographic hashes, so it only spreads them over hash buckets under a secret key."
         }
       ],
@@ -4697,23 +4709,23 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "non-consensus-hashing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "none"
         },
         {
-          "name": "internal:cbom:levels:sources",
+          "name": "tq:cbom:levels:sources",
           "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST, Post-Quantum Cryptography, security evaluation criteria, section 4.A.5 (the five categories), https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "SHA-256 with a random salt; collisions would only evict cache entries."
         }
       ],
@@ -4786,23 +4798,23 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "non-consensus-hashing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "none"
         },
         {
-          "name": "internal:cbom:levels:sources",
+          "name": "tq:cbom:levels:sources",
           "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST, Post-Quantum Cryptography, security evaluation criteria, section 4.A.5 (the five categories), https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "Double SHA-256 keyed by a 256-bit secret; predicting buckets needs the key."
         }
       ],
@@ -4879,31 +4891,31 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "non-consensus-hashing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "measured"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
-          "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST IR 8547 (initial public draft, 2024), Transition to Post-Quantum Cryptography Standards, sections 4.1 and 4.2, https://doi.org/10.6028/NIST.IR.8547.ipd"
+          "name": "tq:cbom:levels:sources",
+          "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026), sections 4.1.1 to 4.1.3, Tables 2, 4 and 8; quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035 at every strength, https://doi.org/10.6028/NIST.IR.8547"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "Collision resistance reduces to discrete logarithms modulo a 3072-bit prime, which SP 800-57 rates at 128 bits and Shor's algorithm breaks."
         },
         {
-          "name": "internal:cbom:weakness",
+          "name": "tq:cbom:weakness",
           "value": "muhash-discrete-log: MuHash's collision resistance rests on the discrete logarithm problem in its multiplicative group, which Shor's algorithm solves. It is used for statistics and an index, not consensus. (CWE-327)"
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "4"
         }
       ],
@@ -5313,19 +5325,19 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "non-consensus-hashing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "measured"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:unrated",
+          "name": "tq:cbom:levels:unrated",
           "value": "A filter's false-positive rate (1 in 784931) is its design parameter, not a security level; SipHash keys it by the block hash."
         }
       ],
@@ -5394,27 +5406,27 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "non-consensus-hashing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:unrated",
+          "name": "tq:cbom:levels:unrated",
           "value": "MurmurHash3 isn't cryptographic; Bloom filters need only its spread."
         },
         {
-          "name": "internal:cbom:weakness",
+          "name": "tq:cbom:weakness",
           "value": "bip37-privacy: BIP37 filters leak which addresses a client watches, and a peer can make a node do costly filtering; serving them is off by default (-peerbloomfilters=0). (CWE-359)"
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "10"
         }
       ],
@@ -5554,23 +5566,23 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "non-consensus-hashing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:unrated",
+          "name": "tq:cbom:levels:unrated",
           "value": "A checksum against corruption, not a cryptographic hash."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "7"
         }
       ],
@@ -5636,23 +5648,23 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "non-consensus-hashing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:unrated",
+          "name": "tq:cbom:levels:unrated",
           "value": "An XOR with a key stored beside the data, against antivirus false positives; it isn't encryption."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "7"
         }
       ],
@@ -5796,23 +5808,23 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "randomness"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "measured"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:unrated",
+          "name": "tq:cbom:levels:unrated",
           "value": "Bitcoin Core's own generator, a SHA-512 pool over several sources, isn't a NIST DRBG; Grover's algorithm is the only quantum help against it."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "43"
         }
       ],
@@ -6544,27 +6556,27 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "randomness"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
+          "name": "tq:cbom:levels:sources",
           "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST, Post-Quantum Cryptography, security evaluation criteria, section 4.A.5 (the five categories), https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "SHA-512's collision resistance, 256 bits, at least as hard as the SHA-384 collision that defines category 4."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "20"
         }
       ],
@@ -6889,23 +6901,23 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "randomness"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:unrated",
+          "name": "tq:cbom:levels:unrated",
           "value": "The operating system's generator, which the CBOM can't see into; Grover's algorithm is the only quantum help against it."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "12"
         }
       ],
@@ -7050,19 +7062,19 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "randomness"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:unrated",
+          "name": "tq:cbom:levels:unrated",
           "value": "ChaCha20 as a generator with a 256-bit seed from the strong RNG; for unpredictable but not secret values."
         }
       ],
@@ -7617,19 +7629,19 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "randomness"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "none"
         },
         {
-          "name": "internal:cbom:levels:unrated",
+          "name": "tq:cbom:levels:unrated",
           "value": "Not cryptographic, by design."
         }
       ],
@@ -7682,19 +7694,19 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "key-management"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "69"
         }
       ],
@@ -8384,19 +8396,19 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "key-management"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "25"
         }
       ],
@@ -8708,27 +8720,27 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "key-management"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
+          "name": "tq:cbom:levels:sources",
           "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST, Post-Quantum Cryptography, security evaluation criteria, section 4.A.5 (the five categories), https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "HMAC-SHA512 keyed by a 256-bit chain code. The keys it derives are secp256k1 keys, broken by Shor's algorithm; and a leaked xpub with one child private key reveals the parent private key."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "12"
         }
       ],
@@ -9255,23 +9267,23 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "key-management"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:unrated",
+          "name": "tq:cbom:levels:unrated",
           "value": "A 4-byte checksum against typing errors; nothing relies on it for security."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "4"
         }
       ],
@@ -9408,23 +9420,23 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "key-management"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:unrated",
+          "name": "tq:cbom:levels:unrated",
           "value": "Memory hygiene, not an algorithm with a strength."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "31"
         }
       ],
@@ -9658,20 +9670,20 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "signing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "measured"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
-          "value": "SECG, SEC 2 Recommended Elliptic Curve Domain Parameters, version 2.0 (2010), section 2.4.1, secp256k1 at 128 bits of strength, https://www.secg.org/sec2-v2.pdf; NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST IR 8547 (initial public draft, 2024), Transition to Post-Quantum Cryptography Standards, sections 4.1 and 4.2, https://doi.org/10.6028/NIST.IR.8547.ipd"
+          "name": "tq:cbom:levels:sources",
+          "value": "SECG, SEC 2 Recommended Elliptic Curve Domain Parameters, version 2.0 (2010), section 2.4.1, secp256k1 at 128 bits of strength, https://www.secg.org/sec2-v2.pdf; NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026), sections 4.1.1 to 4.1.3, Tables 2, 4 and 8; quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035 at every strength, https://doi.org/10.6028/NIST.IR.8547"
         }
       ],
       "evidence": {
@@ -9812,20 +9824,20 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "signing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "measured"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
-          "value": "SECG, SEC 2 Recommended Elliptic Curve Domain Parameters, version 2.0 (2010), section 2.4.1, secp256k1 at 128 bits of strength, https://www.secg.org/sec2-v2.pdf; NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST IR 8547 (initial public draft, 2024), Transition to Post-Quantum Cryptography Standards, sections 4.1 and 4.2, https://doi.org/10.6028/NIST.IR.8547.ipd"
+          "name": "tq:cbom:levels:sources",
+          "value": "SECG, SEC 2 Recommended Elliptic Curve Domain Parameters, version 2.0 (2010), section 2.4.1, secp256k1 at 128 bits of strength, https://www.secg.org/sec2-v2.pdf; NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026), sections 4.1.1 to 4.1.3, Tables 2, 4 and 8; quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035 at every strength, https://doi.org/10.6028/NIST.IR.8547"
         }
       ],
       "evidence": {
@@ -10011,27 +10023,27 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "signing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "measured"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
-          "value": "SECG, SEC 2 Recommended Elliptic Curve Domain Parameters, version 2.0 (2010), section 2.4.1, secp256k1 at 128 bits of strength, https://www.secg.org/sec2-v2.pdf; NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST IR 8547 (initial public draft, 2024), Transition to Post-Quantum Cryptography Standards, sections 4.1 and 4.2, https://doi.org/10.6028/NIST.IR.8547.ipd"
+          "name": "tq:cbom:levels:sources",
+          "value": "SECG, SEC 2 Recommended Elliptic Curve Domain Parameters, version 2.0 (2010), section 2.4.1, secp256k1 at 128 bits of strength, https://www.secg.org/sec2-v2.pdf; NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026), sections 4.1.1 to 4.1.3, Tables 2, 4 and 8; quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035 at every strength, https://doi.org/10.6028/NIST.IR.8547"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "The aggregate key is an ordinary secp256k1 key, as weak against Shor's algorithm as any other."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "15"
         }
       ],
@@ -10584,23 +10596,23 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "signing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "measured"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
-          "value": "SECG, SEC 2 Recommended Elliptic Curve Domain Parameters, version 2.0 (2010), section 2.4.1, secp256k1 at 128 bits of strength, https://www.secg.org/sec2-v2.pdf; NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST IR 8547 (initial public draft, 2024), Transition to Post-Quantum Cryptography Standards, sections 4.1 and 4.2, https://doi.org/10.6028/NIST.IR.8547.ipd"
+          "name": "tq:cbom:levels:sources",
+          "value": "SECG, SEC 2 Recommended Elliptic Curve Domain Parameters, version 2.0 (2010), section 2.4.1, secp256k1 at 128 bits of strength, https://www.secg.org/sec2-v2.pdf; NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026), sections 4.1.1 to 4.1.3, Tables 2, 4 and 8; quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035 at every strength, https://doi.org/10.6028/NIST.IR.8547"
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "9"
         }
       ],
@@ -10879,15 +10891,15 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "signing"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "measured"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         }
       ],
@@ -10952,27 +10964,27 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "wallet-encryption"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "measured"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
+          "name": "tq:cbom:levels:sources",
           "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST, Post-Quantum Cryptography, security evaluation criteria, section 4.A.5 (the five categories), https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "AES-256's key, which defines category 5; in practice as strong as the passphrase that protects the master key."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "15"
         }
       ],
@@ -11606,15 +11618,15 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "wallet-encryption"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "measured"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         }
       ],
@@ -11780,23 +11792,23 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "wallet-encryption"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "measured"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:unrated",
+          "name": "tq:cbom:levels:unrated",
           "value": "As strong as the passphrase, slowed by tens of thousands of SHA-512 rounds (at least 25000); NIST doesn't rate EVP_BytesToKey, and a quantum guesser gets at most Grover's square-root speed-up."
         },
         {
-          "name": "internal:cbom:weakness",
+          "name": "tq:cbom:weakness",
           "value": "kdf-not-memory-hard: Iterated SHA-512 isn't memory-hard, so guessing passphrases parallelizes well on GPUs and ASICs, and a wallet encrypted on a slow machine gets fewer rounds. A strong passphrase is the defence. (CWE-916)"
         }
       ],
@@ -11848,15 +11860,15 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "password-storage"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "measured"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         }
       ],
@@ -11988,31 +12000,31 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "password-storage"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "measured"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
+          "name": "tq:cbom:levels:sources",
           "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST, Post-Quantum Cryptography, security evaluation criteria, section 4.A.5 (the five categories), https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "With rpcauth.py's 256-bit random passwords. A password the user chooses is only as strong as itself: one HMAC per guess."
         },
         {
-          "name": "internal:cbom:weakness",
+          "name": "tq:cbom:weakness",
           "value": "rpcauth-fast-hash: One HMAC per guess makes a stolen rpcauth line cheap to attack offline; it is safe only with random passwords such as the 256-bit ones rpcauth.py makes. (CWE-916)"
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "19"
         }
       ],
@@ -12152,23 +12164,23 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "p2p-transport"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "measured"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:weakness",
+          "name": "tq:cbom:weakness",
           "value": "bip324-unauthenticated: Connections are encrypted but peers aren't authenticated, so an active man in the middle can still relay (and read) traffic; BIP324 defeats passive observers and cheap tampering. (CWE-306)"
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "7"
         }
       ],
@@ -12540,19 +12552,19 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "p2p-transport"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "measured"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:weakness",
+          "name": "tq:cbom:weakness",
           "value": "v1-plaintext: Anyone on the path can read and alter v1 traffic, and see which transactions a node relays first. (CWE-319)"
         }
       ],
@@ -12586,27 +12598,27 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "p2p-transport"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
-          "value": "SECG, SEC 2 Recommended Elliptic Curve Domain Parameters, version 2.0 (2010), section 2.4.1, secp256k1 at 128 bits of strength, https://www.secg.org/sec2-v2.pdf; NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST IR 8547 (initial public draft, 2024), Transition to Post-Quantum Cryptography Standards, sections 4.1 and 4.2, https://doi.org/10.6028/NIST.IR.8547.ipd"
+          "name": "tq:cbom:levels:sources",
+          "value": "SECG, SEC 2 Recommended Elliptic Curve Domain Parameters, version 2.0 (2010), section 2.4.1, secp256k1 at 128 bits of strength, https://www.secg.org/sec2-v2.pdf; NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026), sections 4.1.1 to 4.1.3, Tables 2, 4 and 8; quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035 at every strength, https://doi.org/10.6028/NIST.IR.8547"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "Ephemeral keys give forward secrecy against classical attackers only: traffic recorded today can be decrypted once Shor's algorithm can solve secp256k1 discrete logarithms."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "18"
         }
       ],
@@ -12738,27 +12750,27 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "p2p-transport"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
+          "name": "tq:cbom:levels:sources",
           "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST, Post-Quantum Cryptography, security evaluation criteria, section 4.A.5 (the five categories), https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "The key derivation isn't the weak link; its input, the ECDH secret, is (ellswift-ecdh)."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "7"
         }
       ],
@@ -12843,27 +12855,27 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "p2p-transport"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
+          "name": "tq:cbom:levels:sources",
           "value": "IETF RFC 8439, ChaCha20 and Poly1305 for IETF Protocols (2018), section 4 (security considerations), https://www.rfc-editor.org/rfc/rfc8439; NIST, Post-Quantum Cryptography, security evaluation criteria, section 4.A.5 (the five categories), https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "A 256-bit key; a quantum key search is as hard as for AES-256. Poly1305's forgery bound is per message."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "11"
         }
       ],
@@ -13141,27 +13153,27 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "p2p-transport"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
+          "name": "tq:cbom:levels:sources",
           "value": "IETF RFC 8439, ChaCha20 and Poly1305 for IETF Protocols (2018), section 4 (security considerations), https://www.rfc-editor.org/rfc/rfc8439; NIST, Post-Quantum Cryptography, security evaluation criteria, section 4.A.5 (the five categories), https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "A 256-bit key; a quantum key search is as hard as for AES-256."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "34"
         }
       ],
@@ -13603,19 +13615,19 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "anonymity-networks"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "3"
         }
       ],
@@ -13704,15 +13716,15 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "anonymity-networks"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         }
       ],
@@ -13760,27 +13772,27 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "anonymity-networks"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
+          "name": "tq:cbom:levels:sources",
           "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST, Post-Quantum Cryptography, security evaluation criteria, section 4.A.5 (the five categories), https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "A checksum in onion addresses; the address's security is Tor's Ed25519 key."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "19"
         }
       ],
@@ -13971,23 +13983,23 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "anonymity-networks"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
+          "name": "tq:cbom:levels:sources",
           "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST, Post-Quantum Cryptography, security evaluation criteria, section 4.A.5 (the five categories), https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "HMAC-SHA256 keyed by Tor's 32-byte random cookie."
         }
       ],
@@ -14130,19 +14142,19 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "anonymity-networks"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "3"
         }
       ],
@@ -14240,15 +14252,15 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "anonymity-networks"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         }
       ],
@@ -14297,15 +14309,15 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "trust-anchors"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "none"
         }
       ],
@@ -14389,15 +14401,15 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "trust-anchors"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "none"
         }
       ],
@@ -14510,19 +14522,19 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "trust-anchors"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "none"
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "2"
         }
       ],
@@ -14549,15 +14561,15 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "trust-anchors"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "none"
         }
       ],
@@ -14700,33 +14712,33 @@
           ],
           "primitive": "hash",
           "algorithmFamily": "SHA-2",
-          "classicalSecurityLevel": 256,
+          "classicalSecurityLevel": 128,
           "nistQuantumSecurityLevel": 2
         }
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "supply-chain"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "observed"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:sources",
-          "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST, Post-Quantum Cryptography, security evaluation criteria, section 4.A.5 (the five categories), https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)"
+          "name": "tq:cbom:levels:sources",
+          "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST, Post-Quantum Cryptography, security evaluation criteria, section 4.A.5 (the five categories), https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria); NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026), sections 4.1.1 to 4.1.3, Tables 2, 4 and 8; quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035 at every strength, https://doi.org/10.6028/NIST.IR.8547"
         },
         {
-          "name": "internal:cbom:levels:note",
-          "value": "SHA-256's second-preimage resistance, which a pinned download needs."
+          "name": "tq:cbom:levels:note",
+          "value": "Rated by collision resistance, as every SHA-256 use here: whoever makes a file could try to make a second one with the same hash. Against anyone else, second-preimage resistance applies: 256 bits, category 5 (IR 8547, Table 8)."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "10"
         }
       ],
@@ -14923,12 +14935,13 @@
     {
       "type": "cryptographic-asset",
       "bom-ref": "release-pgp-signatures",
-      "name": "RSA-PKCS1-1.5",
+      "name": "RSA-PKCS1-1.5-SHA256",
       "description": "Detached OpenPGP v4 signatures over SHA256SUMS by the builders who reproduced the release with Guix (8 for v32.1: seven RSA-4096 keys, one RSA-3072), each with a SHA-256 digest. guix-attest makes them, guix-verify and verify-binaries check them.",
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "signature",
+          "parameterSetIdentifier": "RSA-4096 and RSA-3072 keys",
           "cryptoFunctions": [
             "sign",
             "verify"
@@ -14940,27 +14953,27 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "supply-chain"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "observed"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "none"
         },
         {
-          "name": "internal:cbom:levels:sources",
-          "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST IR 8547 (initial public draft, 2024), Transition to Post-Quantum Cryptography Standards, sections 4.1 and 4.2, https://doi.org/10.6028/NIST.IR.8547.ipd"
+          "name": "tq:cbom:levels:sources",
+          "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026), sections 4.1.1 to 4.1.3, Tables 2, 4 and 8; quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035 at every strength, https://doi.org/10.6028/NIST.IR.8547"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "The weakest builder key is RSA-3072 (128 bits); the RSA-4096 keys are somewhat stronger, but SP 800-57 has no row between 3072 (128) and 7680 (192). Shor's algorithm breaks all of them."
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "3"
         }
       ],
@@ -15049,15 +15062,15 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "supply-chain"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "observed"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "none"
         }
       ],
@@ -15117,27 +15130,27 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "supply-chain"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "observed"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "none"
         },
         {
-          "name": "internal:cbom:levels:sources",
+          "name": "tq:cbom:levels:sources",
           "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; Stevens et al., The first collision for full SHA-1, CRYPTO 2017, about 2^63 SHA-1 computations, https://shattered.io"
         },
         {
-          "name": "internal:cbom:levels:note",
+          "name": "tq:cbom:levels:note",
           "value": "SHA-1's collisions cost about 2^63. Git detects the known collision attack; the release's Tree-SHA512 lines and signed commits don't depend on SHA-1."
         },
         {
-          "name": "internal:cbom:weakness",
+          "name": "tq:cbom:weakness",
           "value": "git-sha1-collisions: SHA-1 collisions are practical. Tree-SHA512 lines and signed commits protect the release's source; git commits pinned elsewhere rest on SHA-1 with collision detection. (CWE-328)"
         }
       ],
@@ -15189,30 +15202,30 @@
           ],
           "primitive": "hash",
           "algorithmFamily": "SHA-2",
-          "classicalSecurityLevel": 256,
+          "classicalSecurityLevel": 128,
           "nistQuantumSecurityLevel": 2
         }
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "supply-chain"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "none"
         },
         {
-          "name": "internal:cbom:levels:sources",
-          "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST, Post-Quantum Cryptography, security evaluation criteria, section 4.A.5 (the five categories), https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)"
+          "name": "tq:cbom:levels:sources",
+          "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST, Post-Quantum Cryptography, security evaluation criteria, section 4.A.5 (the five categories), https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria); NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026), sections 4.1.1 to 4.1.3, Tables 2, 4 and 8; quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035 at every strength, https://doi.org/10.6028/NIST.IR.8547"
         },
         {
-          "name": "internal:cbom:levels:note",
-          "value": "SHA-256's second-preimage resistance, which a pinned download needs."
+          "name": "tq:cbom:levels:note",
+          "value": "Rated by collision resistance, as every SHA-256 use here: an upstream author could try to publish two archives with the same hash. Against anyone else, second-preimage resistance applies: 256 bits, category 5 (IR 8547, Table 8)."
         }
       ],
       "evidence": {
@@ -15509,19 +15522,19 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "local-interfaces"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:weakness",
+          "name": "tq:cbom:weakness",
           "value": "zmq-cleartext: Anyone who can reach a ZMQ endpoint can subscribe; bind it to localhost or a trusted network. (CWE-306)"
         }
       ],
@@ -15569,19 +15582,19 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "local-interfaces"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:catch-all-hits",
+          "name": "tq:cbom:catch-all-hits",
           "value": "2"
         }
       ],
@@ -15630,19 +15643,19 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "third-party"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:unrated",
+          "name": "tq:cbom:levels:unrated",
           "value": "Qt's generator, seeded by the operating system; Bitcoin Core doesn't use it."
         }
       ],
@@ -15683,19 +15696,19 @@
       },
       "properties": [
         {
-          "name": "internal:cbom:category",
+          "name": "tq:cbom:category",
           "value": "third-party"
         },
         {
-          "name": "internal:cbom:basis",
+          "name": "tq:cbom:basis",
           "value": "inferred"
         },
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         },
         {
-          "name": "internal:cbom:levels:unrated",
+          "name": "tq:cbom:levels:unrated",
           "value": "SQLite's internal generator for temporary names; nothing secret depends on it."
         }
       ],
@@ -15761,7 +15774,7 @@
       "description": "Bitcoin Core's elliptic curve library, vendored in src/secp256k1 and built statically with the ecdh module off and recovery and musig on (cmake/secp256k1.cmake); extrakeys, schnorrsig, ellswift and silentpayments are on by default. Constant-time signing, with context randomization against side channels; assembly on x86_64.",
       "properties": [
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         }
       ],
@@ -16251,7 +16264,7 @@
       "description": "Pieter Wuille's constant-time AES (src/crypto/ctaes), behind Bitcoin Core's AES-256 for wallet encryption. Its functions are named AES_*, like OpenSSL's, but it has no OpenSSL code.",
       "properties": [
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "none"
         }
       ],
@@ -16328,7 +16341,7 @@
       "description": "The key-value store of the block index, the chainstate and the indexes, vendored in src/leveldb; checksums every block with CRC-32C. Its own hash (util/hash.cc) and Random are not cryptographic.",
       "properties": [
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "none"
         }
       ]
@@ -16342,7 +16355,7 @@
       "description": "Google's CRC-32C library, vendored in src/crc32c, with SSE4.2 and ARMv8 CRC code paths, for LevelDB.",
       "properties": [
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "none"
         }
       ],
@@ -16370,7 +16383,7 @@
       "description": "BCH-based set reconciliation for Erlay (BIP330), vendored in src/minisketch. It randomizes each sketch's field basis with std::random_device and SipHash; Erlay is off by default and debug-only in this release.",
       "properties": [
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "none"
         }
       ],
@@ -16398,7 +16411,7 @@
       "description": "The GUI toolkit (bitcoin-qt, bitcoin-gui), built from source by depends without OpenSSL, Schannel, Secure Transport, GSSAPI, HTTP, network proxies and SOCKS5, so it has no TLS. Its zlib's CRC-32 table is in the GUI executables.",
       "properties": [
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         }
       ],
@@ -16485,7 +16498,7 @@
       "description": "libzmq for -zmqpub notifications, built by depends without libsodium and without the CURVE mechanism.",
       "properties": [
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         }
       ],
@@ -16533,7 +16546,7 @@
       "description": "Serialization and RPC for the multiprocess binaries (bitcoin-node, bitcoin-gui) over local Unix sockets, built without OpenSSL, so KJ's TLS is absent.",
       "properties": [
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "none"
         }
       ],
@@ -16561,7 +16574,7 @@
       "description": "The wallet database. It has no encryption; the wallet encrypts its private keys itself.",
       "properties": [
         {
-          "name": "internal:cbom:builds:shown",
+          "name": "tq:cbom:builds:shown",
           "value": "aarch64-linux-gnu"
         }
       ],
@@ -16645,8 +16658,7 @@
         "message-signing",
         "ellswift-ecdh",
         "secp256k1-private-keys",
-        "secp256k1-public-keys",
-        "bip32-derivation"
+        "secp256k1-public-keys"
       ]
     },
     {
@@ -16716,7 +16728,7 @@
         "/metadata/properties/142",
         "/metadata/properties/143"
       ],
-      "timestamp": "2026-10-26T17:57:47Z",
+      "timestamp": "2026-12-14T00:00:00Z",
       "attributedTo": "data:checklist",
       "note": "Answered in v32.1/checklist.yaml, which the agent drafts and people review in pull requests."
     },
@@ -16782,7 +16794,7 @@
         "/components/59/cryptoProperties/algorithmProperties/primitive",
         "/components/59/cryptoProperties/algorithmProperties/algorithmFamily"
       ],
-      "timestamp": "2026-10-26T17:57:47Z",
+      "timestamp": "2026-12-14T00:00:00Z",
       "attributedTo": "data:cryptography-registry",
       "note": "Filled in from the asset's name, which fits a naming pattern in the registry."
     },
@@ -17133,6 +17145,7 @@
         "/components/56/name",
         "/components/56/description",
         "/components/56/cryptoProperties/algorithmProperties/primitive",
+        "/components/56/cryptoProperties/algorithmProperties/parameterSetIdentifier",
         "/components/56/cryptoProperties/algorithmProperties/cryptoFunctions",
         "/components/56/cryptoProperties/assetType",
         "/components/56/properties/0",
@@ -17216,7 +17229,7 @@
         "/metadata/properties/146",
         "/metadata/properties/147"
       ],
-      "timestamp": "2026-10-26T17:57:47Z",
+      "timestamp": "2026-12-14T00:00:00Z",
       "attributedTo": "data:inventory",
       "note": "Decided in v32.1/inventory.yaml, which the agent drafts and people review in pull requests."
     },
@@ -17356,7 +17369,7 @@
         "/components/62/properties/3",
         "/components/63/properties/3"
       ],
-      "timestamp": "2026-10-26T17:57:47Z",
+      "timestamp": "2026-12-14T00:00:00Z",
       "attributedTo": "data:levels",
       "note": "Rated in v32.1/levels.yaml, each level with its source, which the agent drafts and PQC reviewers approve."
     },
@@ -17454,7 +17467,7 @@
         "/metadata/properties/92",
         "/metadata/properties/93"
       ],
-      "timestamp": "2026-10-26T17:57:47Z",
+      "timestamp": "2026-12-14T00:00:00Z",
       "attributedTo": "data:scope",
       "note": "Decided in v32.1/scope.yaml, which people change by pull request."
     },
@@ -18619,7 +18632,7 @@
         "/components/72/evidence/occurrences/10",
         "/components/72/evidence/occurrences/11"
       ],
-      "timestamp": "2026-10-26T17:57:47Z",
+      "timestamp": "2026-12-14T00:00:00Z",
       "attributedTo": "tool:lief",
       "note": "Found by the binaries collector, cbom-tools/collectors/binaries.py."
     },
@@ -18647,7 +18660,7 @@
         "/components/39/evidence/occurrences/17",
         "/components/40/evidence/occurrences/0"
       ],
-      "timestamp": "2026-10-26T17:57:47Z",
+      "timestamp": "2026-12-14T00:00:00Z",
       "attributedTo": "tool:regtest",
       "note": "Found by the runtime collector, cbom-tools/collectors/runtime.py."
     },
@@ -18703,7 +18716,7 @@
         "/components/57/evidence/occurrences/7",
         "/components/58/evidence/occurrences/5"
       ],
-      "timestamp": "2026-10-26T17:57:47Z",
+      "timestamp": "2026-12-14T00:00:00Z",
       "attributedTo": "tool:release-signatures",
       "note": "Found by the release collector, cbom-tools/collectors/release.py."
     },
@@ -20322,7 +20335,7 @@
         "/components/71/evidence/occurrences/0",
         "/components/71/evidence/occurrences/1"
       ],
-      "timestamp": "2026-10-26T17:57:47Z",
+      "timestamp": "2026-12-14T00:00:00Z",
       "attributedTo": "tool:semgrep",
       "note": "Found by the code collector, cbom-tools/collectors/code.py."
     }

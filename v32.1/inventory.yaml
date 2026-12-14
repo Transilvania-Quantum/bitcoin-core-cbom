@@ -1363,14 +1363,14 @@ assets:
 
   - id: release-pgp-signatures
     kind: algorithm
-    name: RSA-PKCS1-1.5
+    name: RSA-PKCS1-1.5-SHA256
     category: supply-chain
     purpose: >-
       Detached OpenPGP v4 signatures over SHA256SUMS by the builders who
       reproduced the release with Guix (8 for v32.1: seven RSA-4096 keys,
       one RSA-3072), each with a SHA-256 digest. guix-attest makes them,
       guix-verify and verify-binaries check them.
-    cyclonedx: {primitive: signature, cryptoFunctions: [sign, verify]}
+    cyclonedx: {primitive: signature, parameterSetIdentifier: "RSA-4096 and RSA-3072 keys", cryptoFunctions: [sign, verify]}
     match:
       - {rule: rel-openpgp-signature, subject: SHA256SUMS}
       - {rule: rel-signature-count}
@@ -1393,7 +1393,7 @@ assets:
 
   - id: commit-signatures
     kind: algorithm
-    name: RSA-PKCS1-1.5
+    name: RSA-PKCS1-1.5-SHA256-4096
     category: supply-chain
     builds: none
     purpose: >-
@@ -1454,7 +1454,7 @@ assets:
 
   - id: authenticode-signature
     kind: algorithm
-    name: RSA-PKCS1-1.5
+    name: RSA-PKCS1-1.5-SHA256-4096
     category: supply-chain
     builds: [x86_64-w64-mingw32]
     purpose: >-
@@ -1475,7 +1475,7 @@ assets:
 
   - id: apple-code-signature
     kind: algorithm
-    name: RSA-PKCS1-1.5
+    name: RSA-PKCS1-1.5-SHA256-2048
     category: supply-chain
     builds: [x86_64-apple-darwin, arm64-apple-darwin]
     purpose: >-

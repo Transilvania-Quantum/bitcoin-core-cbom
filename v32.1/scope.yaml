@@ -30,6 +30,19 @@ component:
   purl: pkg:github/bitcoin/bitcoin@v32.1
   description: Bitcoin Core, the reference implementation of the Bitcoin protocol (node, wallet, GUI and tools)
 
+# Who made the analysis, and when: the CBOM's authors, manufacturer and
+# timestamp. Its own properties use the tq:cbom namespace, as CycloneDX's
+# "internal" namespace is for properties that don't leave an organization.
+analysis:
+  date: 2026-12-14
+  authors:
+    - name: Sorin Boloș
+      email: sorin.bolos@transilvania-quantum.com
+  organization:
+    name: Transilvania Quantum SRL
+    url: [https://transilvania-quantum.com]
+  properties_namespace: tq:cbom
+
 # Who may read the CBOM and the report. Bitcoin Core is public software and
 # the findings describe public code; anything that looks like a security
 # issue goes to the project privately first (SECURITY.md), not into these
