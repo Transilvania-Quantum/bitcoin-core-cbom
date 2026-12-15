@@ -2,7 +2,7 @@
  "surface": "binaries",
  "commit": "f0de87f040621468b956f01f526a43a010310501",
  "dirty": false,
- "tools_version": "sha256:42e3ad074f6da3db",
+ "tools_version": "sha256:922fccc2ed60e887",
  "tools": [
   {
    "name": "lief",

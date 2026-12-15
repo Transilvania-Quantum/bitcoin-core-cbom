@@ -2,7 +2,7 @@
   "surface": "code",
   "commit": "f0de87f040621468b956f01f526a43a010310501",
   "dirty": false,
-  "tools_version": "sha256:42e3ad074f6da3db",
+  "tools_version": "sha256:922fccc2ed60e887",
   "tool": {
     "name": "semgrep",
     "version": "1.182.1",
@@ -15,16 +15,10 @@
     "config"
   ],
   "files": {
-    "in_scope": 1182,
-    "scanned": 1170,
+    "in_scope": 1216,
+    "scanned": 1210,
     "not_scanned": [
       "contrib/devtools/shell-win64-cross.nix",
-      "contrib/guix/patches/binutils-unaligned-default.patch",
-      "contrib/guix/patches/gcc-remap-guix-store.patch",
-      "contrib/guix/patches/gcc-ssa-generation.patch",
-      "contrib/guix/patches/glibc-guix-prefix.patch",
-      "contrib/guix/patches/glibc-riscv-jumptarget.patch",
-      "contrib/guix/patches/winpthreads-remap-guix-store.patch",
       "contrib/linearize/example-linearize.cfg",
       "contrib/tracing/connectblock_benchmark.bt",
       "contrib/tracing/log_p2p_connections.bt",
@@ -2609,6 +2603,105 @@
       "end_line": 18,
       "params": {
         "opt": "-DENABLE_CURVE=OFF"
+      }
+    },
+    {
+      "rule": "config-crypto-words",
+      "kind": "catch-all",
+      "category": "unclassified",
+      "path": "depends/patches/capnp/macos_accept_dead_socket.patch",
+      "line": 24,
+      "end_line": 24,
+      "params": {
+        "word": "signatures"
+      }
+    },
+    {
+      "rule": "config-crypto-words",
+      "kind": "catch-all",
+      "category": "unclassified",
+      "path": "depends/patches/zeromq/builtin_sha1.patch",
+      "line": 1,
+      "end_line": 1,
+      "params": {
+        "word": "sha1"
+      }
+    },
+    {
+      "rule": "config-crypto-words",
+      "kind": "catch-all",
+      "category": "unclassified",
+      "path": "depends/patches/zeromq/builtin_sha1.patch",
+      "line": 3,
+      "end_line": 3,
+      "params": {
+        "word": "SHA1"
+      }
+    },
+    {
+      "rule": "config-crypto-words",
+      "kind": "catch-all",
+      "category": "unclassified",
+      "path": "depends/patches/zeromq/builtin_sha1.patch",
+      "line": 3,
+      "end_line": 3,
+      "params": {
+        "word": "SHA1"
+      }
+    },
+    {
+      "rule": "config-crypto-words",
+      "kind": "catch-all",
+      "category": "unclassified",
+      "path": "depends/patches/zeromq/builtin_sha1.patch",
+      "line": 15,
+      "end_line": 15,
+      "params": {
+        "word": "sha1"
+      }
+    },
+    {
+      "rule": "config-crypto-words",
+      "kind": "catch-all",
+      "category": "unclassified",
+      "path": "depends/patches/zeromq/builtin_sha1.patch",
+      "line": 15,
+      "end_line": 15,
+      "params": {
+        "word": "sha1"
+      }
+    },
+    {
+      "rule": "config-crypto-words",
+      "kind": "catch-all",
+      "category": "unclassified",
+      "path": "depends/patches/zeromq/builtin_sha1.patch",
+      "line": 16,
+      "end_line": 16,
+      "params": {
+        "word": "sha1"
+      }
+    },
+    {
+      "rule": "config-crypto-words",
+      "kind": "catch-all",
+      "category": "unclassified",
+      "path": "depends/patches/zeromq/builtin_sha1.patch",
+      "line": 16,
+      "end_line": 16,
+      "params": {
+        "word": "sha1"
+      }
+    },
+    {
+      "rule": "config-crypto-words",
+      "kind": "catch-all",
+      "category": "unclassified",
+      "path": "depends/patches/zeromq/builtin_sha1.patch",
+      "line": 17,
+      "end_line": 17,
+      "params": {
+        "word": "sha1"
       }
     },
     {

@@ -84,7 +84,13 @@ Notes:
   no expiry (a newer self-signature). Verifying with the keyserver copy alone would report an expired
   key, although the release was signed on 2026-10-27. The guix.sigs copy is the current one.
 - Oliver Gugger's key in guix.sigs also contains RSA-2048 signing and authentication subkeys; they
-  expired in 2021. This release was signed with his RSA-4096 primary.
+  expired in 2021. This release was signed with his RSA-4096 primary. The expired signing subkey
+  still matters: GnuPG accepts a signature from an expired subkey if the signature is dated before
+  the expiry (status `EXPKEYSIG`, "Good signature", with a note), and `verify-binaries` counts it as
+  good, with a warning. So whoever recovers that RSA-2048 private key can forge his signature on any
+  release, dated 2019–2021, and the weakest key verification accepts is RSA-2048 (112 bits), not
+  RSA-3072. Tested 2026-12-15 with a throwaway key: `evidence/expired-subkey-test.txt`, made by
+  `evidence/expired-subkey-test.sh`.
 - Expiry dates of the signing keys range from none (fanquake, pinheadmz, Ben Carman) to 2034. Expiry
   limits how long a stolen key is useful classically; it does not reduce quantum exposure, because a
   forged signature can be dated inside the validity window.
@@ -137,12 +143,22 @@ each executable inside it is signed individually. Evidence: `evidence/win64-zip-
   Authenticode signature from the same certificate as the installer (thumbprint `3A31CC95…B63F766F`),
   each with its own Sectigo timestamp, signed between 12:40:28 and 12:40:49 UTC on 2026-10-27.
 - Each signed executable equals its unsigned twin plus the appended signature (same check as for the installer).
-- The signatures were parsed here, not cryptographically validated; to do on Windows with
-  `Get-AuthenticodeSignature`.
+- On 2026-12-13 the signatures were parsed here, not cryptographically validated. Since then, the
+  binaries collector's LIEF check found each signature consistent with its file, and on 2026-12-15
+  Windows (`Get-AuthenticodeSignature`) found all 8 Valid, chains and timestamps included
+  (`evidence/win64-authenticode-windows.txt`).
 - The zip also ships `share/rpcauth/rpcauth.py`, the helper that generates salted HMAC-SHA256 RPC
   credentials (belongs with the RPC row in 4.5).
 
-Open question: the installer was signed at 12:40:27 UTC, before every executable in the zip. The
-executables packed inside the installer may therefore be the unsigned builds. To check by extracting
-the installer (e.g. with 7-Zip) or installing it, then running `Get-AuthenticodeSignature` on the
-installed `bitcoind.exe`.
+**Executables inside the installer** (resolved 2026-12-15; it was an open question). The installer
+was signed at 12:40:27 UTC, before every executable in the zip, which suggested that the executables
+it packs are the unsigned builds. They are. Unpacked with 7-Zip (not run), none of the installer's 7
+executables, nor NSIS's 3 plugin DLLs, has a signature (`Get-AuthenticodeSignature`: NotSigned),
+and each executable is byte for byte identical to its twin in `bitcoin-32.1-win64-unsigned.zip`.
+`contrib/guix/libexec/codesign.sh` signs only the installer and the zip's executables. So a user who
+installs with the installer gets unsigned programs: the installer's signature, checked when it runs,
+is what vouches for them, and Windows can't check them once installed. The installer and all
+8 executables of the zip are Valid. Evidence: `evidence/win64-authenticode-windows.txt`, made by
+`evidence/win64-authenticode-windows.ps1`. On that machine Windows built the timestamp chain to the
+self-signed Sectigo Public Time Stamping Root R46 in its own store (valid to 2046-03-22), not
+through the USERTrust cross-certificate the signature carries.

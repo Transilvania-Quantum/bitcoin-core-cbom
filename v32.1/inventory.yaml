@@ -12,6 +12,19 @@
 # so a new one needs a decision too. Binary findings carry the build's
 # host; a matcher without `host` takes every build's.
 #
+# One algorithm component per use. SHA-256, for instance, is several
+# components (sha256, sha256d, proof-of-work, merkle-root, base58check,
+# release-sha256sums and others), because each use has its own purpose,
+# evidence, builds and item in migration.yaml: what a quantum computer
+# changes, and who can change it, differs by use. Each carries the
+# algorithm's name and the algorithm's levels (levels.yaml), so an importer
+# that groups by name sees one SHA-256 with all its uses; and each finding is
+# evidence for one algorithm only (check.py --strict), so evidence counts
+# don't overlap. Keys, protocols and certificates point at the algorithms
+# they use (`related`), including those that Tor, I2P, cjdns and the
+# certificate authorities run for Bitcoin Core, so every algorithm a quantum
+# computer breaks is an algorithm component, with a level and `shor: true`.
+#
 # An entry is in every build unless `builds` lists the ones it is in, or
 # says `none` for what concerns the source or the release process alone.
 # That is a decision, checked against the evidence: build.py fails when a
@@ -42,9 +55,12 @@ assets:
     purpose: >-
       Verifies the ECDSA signatures of legacy and SegWit v0 spends
       (OP_CHECKSIG, OP_CHECKMULTISIG and their VERIFY forms) over
-      secp256k1, with libsecp256k1. Signatures are DER-encoded; consensus
-      parses them laxly (BIP66 made strict DER a consensus rule) and
-      policy demands low S. Every node runs it for every input of every
+      secp256k1, with libsecp256k1. Signatures are DER-encoded: since
+      BIP66, consensus rejects any that isn't strict DER
+      (IsValidSignatureEncoding) before it reaches the parser, which
+      stays lax for the signatures of blocks from before BIP66. Policy
+      demands low S, and the verifier normalizes S, as libsecp256k1
+      accepts only low S. Every node runs it for every input of every
       block it validates.
     cyclonedx: {ellipticCurve: secg/secp256k1, cryptoFunctions: [verify]}
     match:
@@ -52,10 +68,12 @@ assets:
       - {rule: cpp-btc-key-operation, api: Verify, path: src/script/interpreter.cpp}
       - {rule: cpp-btc-hash-function, api: SignatureHash}
       - {rule: bin-btc-function, api: CheckSignatureEncoding}
+      # The script interpreter's entry point, which runs both schemes; its
+      # symbol counts here, and schnorr-verify has its modules' symbols.
       - {rule: bin-btc-function, api: VerifyScript}
       - {rule: bin-secp256k1-core}
       - {rule: bin-crypto-word, word: ecdsa}
-      - {rule: rt-transaction-signature, scheme: ECDSA (DER)}
+      - {rule: rt-spend-verified, scheme: ECDSA (DER)}
 
   - id: schnorr-verify
     kind: algorithm
@@ -72,14 +90,13 @@ assets:
       - {rule: c-secp256k1-call, fn~: "secp256k1_(schnorrsig_verify|xonly_pubkey_parse|xonly_pubkey_tweak_add_check)"}
       - {rule: cpp-btc-key-operation, api~: "VerifySchnorr|CheckTapTweak"}
       - {rule: cpp-btc-hash-function, api: SignatureHashSchnorr}
-      - {rule: bin-btc-function, api: VerifyScript}
       - {rule: bin-secp256k1-module, module: schnorrsig}
       - {rule: bin-secp256k1-extrakeys}
       - {rule: c-secp256k1-module, module~: "SCHNORRSIG|EXTRAKEYS"}
       - {rule: cmake-crypto-option-set, opt~: "SECP256K1_ENABLE_MODULE_(SCHNORRSIG|EXTRAKEYS)"}
       - {rule: cmake-crypto-option-default, opt~: "SECP256K1_ENABLE_MODULE_(SCHNORRSIG|EXTRAKEYS)"}
       - {rule: bin-crypto-word, word: schnorr}
-      - {rule: rt-transaction-signature, scheme: BIP340 Schnorr}
+      - {rule: rt-spend-verified, scheme: BIP340 Schnorr}
 
   # ── Consensus: hashing ───────────────────────────────────────────────────
   - id: sha256
@@ -96,7 +113,8 @@ assets:
       libsecp256k1 has its own SHA-256 for BIP340 and RFC 6979.
     cyclonedx: {implementationPlatform: generic, cryptoFunctions: [digest]}
     match:
-      - {rule: cpp-btc-primitive, api: CSHA256}
+      # The signature and script caches' salted hashes are signature-cache-hash's.
+      - {rule: cpp-btc-primitive, api: CSHA256, path~: "(?!src/script/sigcache\\.(cpp|h)$|src/validation\\.(cpp|h)$).*"}
       - {rule: cpp-btc-implementation, api: CSHA256}
       - {rule: cpp-btc-hash-function, api~: "SHA256Uint256|SHA256AutoDetect"}
       - {rule: cpp-btc-sha256-variant, variant: sha256_implementation}
@@ -197,7 +215,9 @@ assets:
       of work and Merkle roots are listed separately.
     cyclonedx: {cryptoFunctions: [digest]}
     match:
-      - {rule: cpp-btc-primitive, api~: "CHash256|HashWriter|HashVerifier|HashedSourceWriter"}
+      - {rule: cpp-btc-primitive, api~: "CHash256|HashVerifier|HashedSourceWriter"}
+      # The address manager's keyed hashes are addrman-bucketing's.
+      - {rule: cpp-btc-primitive, api: HashWriter, path~: "(?!src/addrman\\.cpp$).*"}
       - {rule: cpp-btc-implementation, api~: "CHash256|HashWriter"}
       - {rule: cpp-btc-hash-function, api: Hash, path~: "src/(?!leveldb/|common/bloom\\.|crypto/siphash\\.h|kernel/bitcoinkernel_wrapper\\.h|script/miniscript\\.h).*"}
       - {rule: c-crypto-include, header~: "hash\\.h|\\.\\./\\.\\./hash\\.h", path~: "src/(?!secp256k1/|leveldb/).*"}
@@ -287,7 +307,8 @@ assets:
       - {rule: c-crypto-include, header: crypto/ripemd160.h}
       - {rule: bin-btc-class, api: CRIPEMD160}
       - {rule: bin-const-ripemd160-k}
-      - {rule: bin-const-md-iv}
+      # The initial values RIPEMD-160 shares with SHA-1 (and MD4, MD5)
+      # count for sha1; RIPEMD-160's own round constants are above.
       - {rule: bin-crypto-word, word: ripemd}
 
   - id: sha1
@@ -503,7 +524,8 @@ assets:
       and the wallet's passphrase key derivation.
     cyclonedx: {cryptoFunctions: [digest]}
     match:
-      - {rule: cpp-btc-primitive, api: CSHA512}
+      # The RNG's and the wallet passphrase derivation's own uses are theirs.
+      - {rule: cpp-btc-primitive, api: CSHA512, path~: "(?!src/random(env)?\\.(cpp|h)$|src/wallet/crypter\\.cpp$).*"}
       - {rule: cpp-btc-implementation, api: CSHA512}
       - {rule: c-const-sha512}
       - {rule: c-crypto-include, header: crypto/sha512.h}
@@ -633,9 +655,13 @@ assets:
       x-only (32) for BIP340, and ElligatorSwift-encoded (64) for BIP324;
       parsed, validated, serialized, compared and tweaked with
       libsecp256k1. Every output script commits to one or more of them,
-      directly or through a hash.
+      directly or through a hash. The wallet's default output type is
+      P2WPKH (-addresstype=bech32), which shows only a hash of the key
+      until the coin is spent, as the runs' first addresses confirmed.
     cyclonedx: {type: public-key, size: 256}
+    related: [ecdsa-verify, schnorr-verify, ellswift-ecdh, bip32-derivation]
     match:
+      - {rule: rt-default-address}
       - {rule: cpp-btc-implementation, api~: "CPubKey|XOnlyPubKey"}
       - {rule: cpp-btc-key-operation, api~: "IsFullyValid|Decompress"}
       - {rule: c-secp256k1-call, fn~: "secp256k1_(ec_pubkey_(parse|serialize|cmp)|xonly_pubkey_(serialize|from_pubkey|tweak_add))"}
@@ -644,25 +670,45 @@ assets:
 
   - id: bip32-derivation
     kind: algorithm
-    name: HMAC-SHA-512
+    name: BIP32 (secp256k1)
     category: key-management
     purpose: >-
-      BIP32 hierarchical deterministic keys: HMAC-SHA512 makes the master
-      key from the seed (key "Bitcoin seed") and derives each child key
-      and chain code; private and public derivation tweak keys on
-      secp256k1. Extended keys are exchanged as xprv/xpub (Base58Check).
-    cyclonedx: {cryptoFunctions: [keyderive]}
+      BIP32 hierarchical deterministic keys: the master key comes from the
+      seed (HMAC-SHA512 keyed "Bitcoin seed"), and each child key is its
+      parent plus a tweak that HMAC-SHA512 (hmac-sha512) derives from the
+      chain code: a scalar addition for private keys, a point addition on
+      secp256k1 for public ones. So an extended public key (xpub) gives
+      the public key of every non-hardened child below it, and its
+      security is secp256k1's: with Shor's algorithm, one xpub gives
+      every private key below it. Extended keys are exchanged as
+      xprv/xpub (Base58Check).
+    cyclonedx: {primitive: other, ellipticCurve: secg/secp256k1, cryptoFunctions: [keyderive]}
     match:
-      - {rule: cpp-btc-primitive, api: CHMAC_SHA512}
-      - {rule: cpp-btc-implementation, api~: "CHMAC_SHA512|CExtKey|CExtPubKey"}
+      - {rule: cpp-btc-implementation, api~: "CExtKey|CExtPubKey"}
       - {rule: cpp-btc-hash-function, api~: "BIP32Hash|DeriveExtKey|EncodeExtKey|DecodeExtKey|EncodeExtPubKey|DecodeExtPubKey"}
       - {rule: cpp-btc-key-operation, api~: "Derive|Neuter"}
       - {rule: cpp-btc-key-operation, api: SetSeed, path~: "src/wallet/.*"}
       - {rule: c-secp256k1-call, fn~: "secp256k1_ec_(seckey|pubkey)_tweak_add"}
-      - {rule: c-crypto-include, header~: "util/bip32\\.h|crypto/hmac_sha512\\.h"}
-      - {rule: bin-btc-class, api~: "CExtKey|CExtPubKey|CHMAC_SHA512"}
+      - {rule: c-crypto-include, header: util/bip32.h}
+      - {rule: bin-btc-class, api~: "CExtKey|CExtPubKey"}
       - {rule: bin-btc-function, api: BIP32Hash}
       - {rule: bin-str-bip32-seed}
+
+  - id: hmac-sha512
+    kind: algorithm
+    name: HMAC-SHA-512
+    category: key-management
+    purpose: >-
+      HMAC with SHA-512 (CHMAC_SHA512), the function inside BIP32: it
+      makes the master key and chain code from the seed, and each child's
+      tweak and chain code from its parent's chain code. A 256-bit chain
+      code keys it.
+    cyclonedx: {cryptoFunctions: [keyderive, tag]}
+    match:
+      - {rule: cpp-btc-primitive, api: CHMAC_SHA512}
+      - {rule: cpp-btc-implementation, api: CHMAC_SHA512}
+      - {rule: c-crypto-include, header: crypto/hmac_sha512.h}
+      - {rule: bin-btc-class, api: CHMAC_SHA512}
 
   - id: base58check
     kind: algorithm
@@ -710,6 +756,9 @@ assets:
       - {rule: c-secp256k1-call, fn~: "secp256k1_ecdsa_(sign|signature_serialize_(der|compact))"}
       - {rule: cpp-btc-key-operation, api: Verify, path: src/key.cpp}
       - {rule: cpp-btc-key-operation, api: Sign}
+      # The signing entry points, which make Schnorr signatures too; their
+      # symbols count here, and schnorr-sign has its own (KeyPair, the
+      # BIP340 nonce tag).
       - {rule: bin-btc-function, api~: "ProduceSignature|SignTransaction|SignSignature"}
       - {rule: rt-transaction-signature, scheme: ECDSA (DER)}
 
@@ -727,7 +776,6 @@ assets:
       - {rule: c-secp256k1-call, fn~: "secp256k1_(schnorrsig_sign32|keypair_xonly_pub|keypair_xonly_tweak_add)"}
       - {rule: cpp-btc-key-operation, api: SignSchnorr}
       - {rule: bin-btc-class, api: KeyPair}
-      - {rule: bin-btc-function, api~: "ProduceSignature|SignTransaction|SignSignature"}
       - {rule: bin-str-tagged-hash, tag: BIP0340/nonce}
       - {rule: rt-transaction-signature, scheme: BIP340 Schnorr}
 
@@ -786,11 +834,14 @@ assets:
       Partially signed transactions (BIP174, version 2 per BIP370):
       unsigned transactions with the keys, scripts, hash preimages and
       partial signatures signers need, passed between wallets, hardware
-      signers and coordinators. Their contents aren't encrypted.
+      signers and coordinators. Their contents aren't encrypted, and by
+      default (bip32derivs) the wallet adds the public key and
+      derivation path of each of its inputs and change outputs, as the
+      runs' PSBTs showed; PSBT_GLOBAL_XPUB can carry whole xpubs, which
+      Bitcoin Core passes on but doesn't add.
     cyclonedx: {type: other, version: "2"}
     related: [ecdsa-sign, schnorr-sign, musig2]
     match:
-      - {rule: cpp-btc-primitive, path: src/psbt.h}
       - {rule: rt-psbt}
 
   # ── Wallet encryption ────────────────────────────────────────────────────
@@ -1026,7 +1077,8 @@ assets:
       a hash to a 3072-bit number.
     cyclonedx: {algorithmFamily: ChaCha20, cryptoFunctions: [encrypt, decrypt]}
     match:
-      - {rule: cpp-btc-primitive, api~: "ChaCha20|ChaCha20Aligned|FSChaCha20"}
+      # FastRandomContext's ChaCha20 in random.cpp is fast-random's.
+      - {rule: cpp-btc-primitive, api~: "ChaCha20|ChaCha20Aligned|FSChaCha20", path~: "(?!src/random\\.(cpp|h)$).*"}
       - {rule: cpp-btc-implementation, api~: "ChaCha20|ChaCha20Aligned|FSChaCha20"}
       - {rule: c-const-chacha}
       - {rule: c-crypto-include, header: crypto/chacha20.h}
@@ -1046,7 +1098,7 @@ assets:
       reaches .onion peers through Tor's SOCKS5 proxy. Tor does the
       cryptography; the node checks v3 addresses' SHA3-256 checksums.
     cyclonedx: {type: other, version: "3"}
-    related: [onion-service-key, sha3-256, tor-control-auth]
+    related: [onion-service-key, ed25519, x25519, sha3-256, tor-control-auth]
     match:
       - {rule: c-crypto-include, header: torcontrol.h}
       - {rule: bin-btc-class, api: TorController}
@@ -1062,7 +1114,7 @@ assets:
       the data directory, so the .onion address stays the same across
       restarts.
     cyclonedx: {type: private-key, size: 256}
-    related: [tor-onion-service]
+    related: [ed25519, tor-onion-service]
     match:
       - {rule: bin-str-tor-control, what: "NEW:ED25519-V3"}
 
@@ -1099,7 +1151,6 @@ assets:
     cyclonedx: {cryptoFunctions: [tag, verify]}
     match:
       - {rule: cpp-btc-primitive, api: CHMAC_SHA256, path: src/torcontrol.cpp}
-      - {rule: bin-btc-class, api: CHMAC_SHA256}
       - {rule: bin-str-tor-control, what~: "SAFECOOKIE|HASHEDPASSWORD|Tor safe cookie authentication .*"}
 
   - id: i2p-sam-session
@@ -1111,10 +1162,11 @@ assets:
       a session with a persistent destination (or a transient one for
       outbound connections) whose b32 address is the SHA-256 of the
       destination. The router does the I2P cryptography; the node asks
-      for EdDSA-SHA512-Ed25519 destinations and ECIES-X25519 lease sets,
-      ElGamal accepted.
+      for EdDSA-SHA512-Ed25519 destinations (ed25519) and for lease sets
+      encrypted with ECIES-X25519 or ElGamal (i2p-lease-set-encryption).
+      The router's transports, NTCP2 and SSU2, agree on keys with X25519.
     cyclonedx: {type: other, version: "3.1"}
-    related: [i2p-destination-key, sha256]
+    related: [i2p-destination-key, ed25519, i2p-lease-set-encryption, x25519, sha256]
     match:
       - {rule: c-crypto-include, header: i2p.h}
       - {rule: cpp-btc-primitive, api: CSHA256, path: src/i2p.cpp}
@@ -1130,9 +1182,72 @@ assets:
       which the router makes and the node stores in i2p_private_key in
       the data directory.
     cyclonedx: {type: private-key}
-    related: [i2p-sam-session]
+    related: [ed25519, i2p-sam-session]
     match:
       - {rule: bin-str-i2p, setting: SIGNATURE_TYPE=7}
+
+  - id: ed25519
+    kind: algorithm
+    name: Ed25519
+    category: anonymity-networks
+    purpose: >-
+      EdDSA over edwards25519, the signature scheme of the node's Tor v3
+      onion service key (ADD_ONION NEW:ED25519-V3) and of its I2P
+      destination (SIGNATURE_TYPE=7, EdDSA-SHA512-Ed25519). Bitcoin Core
+      chooses the type; Tor and the I2P router make the keys and sign
+      with them. An onion address is its Ed25519 public key, so it gives
+      the key away to anyone who knows the address.
+    cyclonedx: {primitive: signature, parameterSetIdentifier: Ed25519, cryptoFunctions: [sign, verify]}
+    match:
+      - {rule: bin-str-tor-control, what: "NEW:ED25519-V3"}
+      - {rule: bin-str-i2p, setting: SIGNATURE_TYPE=7}
+
+  - id: x25519
+    kind: algorithm
+    name: X25519
+    category: anonymity-networks
+    purpose: >-
+      Diffie-Hellman over Curve25519, the key agreement of Tor's circuits
+      (ntor) and onion service connections (hs-ntor), which the node uses
+      through Tor's SOCKS5 proxy and asks for with ADD_ONION; of the I2P
+      router's transports (NTCP2, SSU2); and of the cjdns router's
+      sessions. Those routers do the key agreement; Bitcoin Core neither
+      computes it nor chooses it.
+    cyclonedx: {primitive: key-agree, parameterSetIdentifier: X25519, cryptoFunctions: [keygen, keyderive]}
+    match:
+      - {rule: bin-str-tor-control, what: ADD_ONION}
+
+  - id: i2p-lease-set-encryption
+    kind: algorithm
+    name: ECIES-X25519 and ElGamal-2048
+    category: anonymity-networks
+    purpose: >-
+      How peers encrypt to the node's I2P destination: the node asks the
+      router for lease sets of encryption types 4 and 0
+      (i2cp.leaseSetEncType=4,0), ECIES-X25519 and ElGamal over a
+      2048-bit group, so routers that offer only ElGamal can still reach
+      it. Accepting ElGamal is Bitcoin Core's choice, in src/i2p.cpp; the
+      router does the encryption.
+    cyclonedx: {primitive: pke, parameterSetIdentifier: "I2P encryption types 4 and 0",
+                cryptoFunctions: [encapsulate, decapsulate]}
+    match:
+      - {rule: bin-str-i2p, setting: "i2cp.leaseSetEncType=4,0"}
+
+  - id: cjdns
+    kind: protocol
+    name: cjdns
+    category: anonymity-networks
+    purpose: >-
+      Connections to peers on the cjdns network (fc00::/8), which the
+      fixed seeds include and -cjdnsreachable enables: the node opens
+      ordinary IPv6 connections, and the cjdns router encrypts them
+      between nodes whose addresses derive from a double SHA-512 of
+      their Curve25519 public keys. Bitcoin Core adds no cryptography of
+      its own.
+    cyclonedx: {type: other}
+    related: [x25519]
+    match:
+      - {rule: trust-seed-cjdns}
 
   # ── Trust anchors ────────────────────────────────────────────────────────
   - id: chain-anchor-hashes
@@ -1184,11 +1299,14 @@ assets:
     category: trust-anchors
     purpose: >-
       Peers to try when nothing else is known, built into
-      chainparamsseeds.h from contrib/seeds: Tor v3 addresses (Ed25519
-      public keys), I2P b32 addresses (SHA-256 of a destination) and
-      CJDNS addresses (from a hash of a Curve25519 key), which
-      authenticate the peer they name, besides IPv4 and IPv6.
+      chainparamsseeds.h from contrib/seeds. Besides IPv4 and IPv6
+      addresses, which carry no cryptography, they include Tor v3
+      addresses (Ed25519 public keys), I2P b32 addresses (SHA-256 of a
+      destination, which holds Ed25519 and encryption keys) and CJDNS
+      addresses (from a hash of a Curve25519 key): each of these names a
+      key, and only that key's holder can answer at the address.
     cyclonedx: {type: public-key}
+    related: [ed25519]
     match:
       - {rule: trust-compiled-seeds}
       - {rule: trust-seed-onion-v3}
@@ -1236,7 +1354,9 @@ assets:
     cyclonedx: {subjectName: Bitcoin Core Code Signing LLC,
                 issuerName: DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1,
                 notValidAfter: "2027-05-31T00:00:00Z", certificateFormat: X.509}
-    related: [cert-digicert-g4-cs-ca, authenticode-signature]
+    # The issuer's signature on it, then its own key, which makes the
+    # Authenticode signatures (codesign-key-windows).
+    related: [x509-rsa-sha256-4096, codesign-key-windows, cert-digicert-g4-cs-ca]
     match:
       - {rule: bin-signing-certificate, subject: Bitcoin Core Code Signing LLC}
 
@@ -1251,7 +1371,7 @@ assets:
     cyclonedx: {subjectName: DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1,
                 issuerName: DigiCert Trusted Root G4, notValidAfter: "2036-04-28T00:00:00Z",
                 certificateFormat: X.509}
-    related: [cert-digicert-g4-root]
+    related: [x509-rsa-sha384-4096, ca-keys-windows, cert-digicert-g4-root]
     match:
       - {rule: bin-signing-certificate, subject: DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1}
 
@@ -1265,6 +1385,7 @@ assets:
       2038-01-15, in Windows' trusted root store.
     cyclonedx: {subjectName: DigiCert Trusted Root G4, issuerName: DigiCert Trusted Root G4,
                 notValidAfter: "2038-01-15T00:00:00Z", certificateFormat: X.509}
+    related: [x509-rsa-sha384-4096, ca-keys-windows]
     match:
       - {rule: bin-signing-certificate, subject: DigiCert Trusted Root G4}
 
@@ -1275,12 +1396,20 @@ assets:
     builds: [x86_64-w64-mingw32]
     purpose: >-
       The chain of the timestamp countersigning the Windows signatures:
-      Sectigo Public Time Stamping Signer R37, CA R41 and Root R46
-      (cross-signed by USERTrust RSA Certification Authority), all
-      RSA-4096 signed with SHA-384. The timestamp keeps signatures valid
-      after the signing certificate expires.
+      Sectigo Public Time Stamping Signer R37 (valid to 2037-06-24), CA
+      R41 (to 2041-03-24) and Root R46 (to 2038-01-18), all RSA-4096
+      signed with SHA-384. The R46 in the files is the one cross-signed
+      by USERTrust RSA Certification Authority, valid to 2038-01-18, for
+      Windows installations whose store lacks the self-signed R46; the
+      Windows 11 that checked the signatures built the chain to its own
+      self-signed R46, valid to 2046-03-22
+      (evidence/win64-authenticode-windows.txt). Neither root is in the
+      release's files. The timestamp keeps signatures valid after the
+      signing certificate expires.
     cyclonedx: {subjectName: Sectigo Public Time Stamping Signer R37,
-                issuerName: Sectigo Public Time Stamping CA R41, certificateFormat: X.509}
+                issuerName: Sectigo Public Time Stamping CA R41, notValidAfter: "2037-06-24T00:00:00Z",
+                certificateFormat: X.509}
+    related: [x509-rsa-sha384-4096, ca-keys-windows]
     match:
       - {rule: bin-signing-certificate, subject~: "Sectigo Public Time Stamping .*"}
 
@@ -1295,7 +1424,7 @@ assets:
     cyclonedx: {subjectName: "Developer ID Application: Bitcoin Core Code Signing Association (YZC7WH3MRU)",
                 issuerName: Developer ID Certification Authority, notValidAfter: "2027-02-01T00:00:00Z",
                 certificateFormat: X.509}
-    related: [cert-apple-developer-id-ca, apple-code-signature]
+    related: [x509-rsa-sha256-2048, codesign-key-apple, cert-apple-developer-id-ca]
     match:
       - {rule: bin-signing-certificate, subject: "Developer ID Application: Bitcoin Core Code Signing Association (YZC7WH3MRU)"}
 
@@ -1304,10 +1433,14 @@ assets:
     name: Developer ID Certification Authority
     category: trust-anchors
     builds: [x86_64-apple-darwin, arm64-apple-darwin]
-    purpose: Apple's intermediate CA for Developer ID, RSA-2048, valid to 2027-02-01.
+    purpose: >-
+      Apple's intermediate CA for Developer ID (the first generation),
+      RSA-2048, valid to 2027-02-01, the same day as the certificate it
+      issued to Bitcoin Core: releases signed after that need a
+      certificate from a newer chain.
     cyclonedx: {subjectName: Developer ID Certification Authority, issuerName: Apple Root CA,
                 notValidAfter: "2027-02-01T00:00:00Z", certificateFormat: X.509}
-    related: [cert-apple-root]
+    related: [x509-rsa-sha256-2048, ca-keys-apple, cert-apple-root]
     match:
       - {rule: bin-signing-certificate, subject: Developer ID Certification Authority}
 
@@ -1321,6 +1454,7 @@ assets:
       signature isn't relied on), valid to 2035-02-09.
     cyclonedx: {subjectName: Apple Root CA, issuerName: Apple Root CA, notValidAfter: "2035-02-09T00:00:00Z",
                 certificateFormat: X.509}
+    related: [x509-rsa-sha1-2048, ca-keys-apple]
     match:
       - {rule: bin-signing-certificate, subject: Apple Root CA}
 
@@ -1336,8 +1470,121 @@ assets:
       to 2027-04-05).
     cyclonedx: {subjectName: Apple Timestamp Certification Authority, issuerName: Apple Root CA,
                 notValidAfter: "2027-04-05T00:00:00Z", certificateFormat: X.509}
+    related: [x509-rsa-sha256-2048, ca-keys-apple, cert-apple-root]
     match:
       - {rule: bin-signing-certificate, subject~: "Apple Timestamp Certification Authority|Timestamp Signer ST0[12]"}
+
+  # The certificates' signature algorithms (an issuer's signature on each)
+  # and their subjects' public keys, which the certificates above point at.
+  - id: x509-rsa-sha384-4096
+    kind: algorithm
+    name: RSA-PKCS1-1.5-SHA384-4096
+    category: trust-anchors
+    builds: [x86_64-w64-mingw32]
+    purpose: >-
+      The CAs' signatures on the Windows chains' certificates
+      (sha384WithRSAEncryption with RSA-4096 keys): DigiCert Trusted Root
+      G4 on itself and on its code-signing CA, and Sectigo's root, CA and
+      timestamp signer, including USERTrust's cross-signature on Sectigo's
+      root.
+    cyclonedx: {primitive: signature, parameterSetIdentifier: "4096", padding: pkcs1v15, cryptoFunctions: [sign, verify]}
+    match:
+      - {rule: bin-signing-certificate, sigalg: sha384WithRSAEncryption}
+
+  - id: x509-rsa-sha256-4096
+    kind: algorithm
+    name: RSA-PKCS1-1.5-SHA256-4096
+    category: trust-anchors
+    builds: [x86_64-w64-mingw32]
+    purpose: >-
+      DigiCert's code-signing CA's signature on Bitcoin Core Code Signing
+      LLC's certificate (sha256WithRSAEncryption, by the CA's RSA-4096
+      key).
+    cyclonedx: {primitive: signature, parameterSetIdentifier: "4096", padding: pkcs1v15, cryptoFunctions: [sign, verify]}
+    match:
+      - {rule: bin-signing-certificate, sigalg: sha256WithRSAEncryption, key: RSA-4096}
+
+  - id: x509-rsa-sha256-2048
+    kind: algorithm
+    name: RSA-PKCS1-1.5-SHA256-2048
+    category: trust-anchors
+    builds: [x86_64-apple-darwin, arm64-apple-darwin]
+    purpose: >-
+      Apple's CAs' signatures on the macOS chains' certificates
+      (sha256WithRSAEncryption with RSA-2048 keys): Apple Root CA on the
+      Developer ID and Timestamp CAs, which sign the Developer ID
+      certificate and the timestamp signers.
+    cyclonedx: {primitive: signature, parameterSetIdentifier: "2048", padding: pkcs1v15, cryptoFunctions: [sign, verify]}
+    match:
+      - {rule: bin-signing-certificate, sigalg: sha256WithRSAEncryption, key: RSA-2048}
+
+  - id: x509-rsa-sha1-2048
+    kind: algorithm
+    name: RSA-PKCS1-1.5-SHA1-2048
+    category: trust-anchors
+    builds: [x86_64-apple-darwin, arm64-apple-darwin]
+    purpose: >-
+      Apple Root CA's signature on itself (sha1WithRSAEncryption,
+      RSA-2048). macOS trusts the root because it is in its store, not
+      because of this signature.
+    cyclonedx: {primitive: signature, parameterSetIdentifier: "2048", padding: pkcs1v15, cryptoFunctions: [sign, verify]}
+    match:
+      - {rule: bin-signing-certificate, sigalg: sha1WithRSAEncryption}
+
+  - id: codesign-key-windows
+    kind: material
+    name: Bitcoin Core Code Signing LLC's public key
+    category: trust-anchors
+    builds: [x86_64-w64-mingw32]
+    purpose: >-
+      The RSA-4096 public key in Bitcoin Core Code Signing LLC's
+      certificate, which verifies the Authenticode signatures.
+    cyclonedx: {type: public-key, size: 4096}
+    related: [authenticode-signature]
+    match:
+      - {rule: bin-signing-certificate, subject: Bitcoin Core Code Signing LLC}
+
+  - id: ca-keys-windows
+    kind: material
+    name: Windows chains' CA and timestamping keys
+    category: trust-anchors
+    builds: [x86_64-w64-mingw32]
+    purpose: >-
+      The RSA-4096 public keys of DigiCert's root and code-signing CA and
+      of Sectigo's timestamping root, CA and signer, as their
+      certificates in the signed files hold them.
+    cyclonedx: {type: public-key, size: 4096}
+    related: [x509-rsa-sha384-4096]
+    match:
+      - {rule: bin-signing-certificate, subject~: "DigiCert Trusted .*|Sectigo Public Time Stamping .*"}
+
+  - id: codesign-key-apple
+    kind: material
+    name: Developer ID Application public key
+    category: trust-anchors
+    builds: [x86_64-apple-darwin, arm64-apple-darwin]
+    purpose: >-
+      The RSA-2048 public key in the Bitcoin Core Code Signing
+      Association's Developer ID certificate, which verifies the macOS
+      code signatures.
+    cyclonedx: {type: public-key, size: 2048}
+    related: [apple-code-signature]
+    match:
+      - {rule: bin-signing-certificate, subject: "Developer ID Application: Bitcoin Core Code Signing Association (YZC7WH3MRU)"}
+
+  - id: ca-keys-apple
+    kind: material
+    name: macOS chains' CA and timestamping keys
+    category: trust-anchors
+    builds: [x86_64-apple-darwin, arm64-apple-darwin]
+    purpose: >-
+      The RSA-2048 public keys of Apple Root CA, the Developer ID and
+      Timestamp CAs and the timestamp signers ST01 and ST02, as their
+      certificates in the signed files hold them.
+    cyclonedx: {type: public-key, size: 2048}
+    related: [x509-rsa-sha256-2048]
+    match:
+      - {rule: bin-signing-certificate, subject~: "Apple Root CA|Developer ID Certification Authority|Apple Timestamp Certification Authority|Timestamp Signer ST0[12]"}
 
   # ── Supply chain ─────────────────────────────────────────────────────────
   - id: release-sha256sums
@@ -1369,8 +1616,13 @@ assets:
       Detached OpenPGP v4 signatures over SHA256SUMS by the builders who
       reproduced the release with Guix (8 for v32.1: seven RSA-4096 keys,
       one RSA-3072), each with a SHA-256 digest. guix-attest makes them,
-      guix-verify and verify-binaries check them.
-    cyclonedx: {primitive: signature, parameterSetIdentifier: "RSA-4096 and RSA-3072 keys", cryptoFunctions: [sign, verify]}
+      guix-verify and verify-binaries check them. A builder's key can
+      also hold smaller signing subkeys: Oliver Gugger's has an RSA-2048
+      one, expired in 2021, which GnuPG still accepts for a signature
+      dated before then, and verify-binaries counts such a signature as
+      good, with a warning (evidence/expired-subkey-test.txt).
+    cyclonedx: {primitive: signature, parameterSetIdentifier: "RSA-4096 and RSA-3072 (RSA-2048 subkey accepted)",
+                cryptoFunctions: [sign, verify]}
     match:
       - {rule: rel-openpgp-signature, subject: SHA256SUMS}
       - {rule: rel-signature-count}
@@ -1384,8 +1636,11 @@ assets:
     category: supply-chain
     purpose: >-
       The OpenPGP keys of the builders who signed SHA256SUMS: seven
-      RSA-4096 and one RSA-3072, identified by v4 (SHA-1) fingerprints.
-      Users fetch them from the guix.sigs repository or a key server.
+      RSA-4096 and one RSA-3072, identified by v4 (SHA-1) fingerprints;
+      one also holds an expired RSA-2048 signing subkey. Users should take
+      them from the guix.sigs repository (builder-keys/): keys.openpgp.org,
+      verify-binaries' default key server, has an older copy of Ben
+      Carman's key that says it expired on 2023-01-04 (provenance.md).
     cyclonedx: {type: public-key}
     related: [release-pgp-signatures]
     match:
@@ -1462,11 +1717,20 @@ assets:
       bitcoin-32.1-win64.zip: a SHA-256 digest of the file, signed with
       RSA-4096 by the Bitcoin Core Code Signing LLC certificate, with a
       Sectigo timestamp as a PKCS#9 countersignature (SHA-384, RSA).
-      Whether the executables packed inside the installer are signed too
-      is open (provenance.md). Windows verifies the signatures at
-      download and launch. osslsigncode attaches the detached signatures
-      in the Guix build (contrib/guix/libexec/codesign.sh).
+      Windows found all nine signatures valid, chains included
+      (Get-AuthenticodeSignature, evidence/win64-authenticode-windows.txt).
+      The executables packed inside the installer aren't signed: they are
+      the unsigned builds, byte for byte, as codesign.sh signs only the
+      installer and the zip's executables. osslsigncode attaches the
+      detached signatures in the Guix build
+      (contrib/guix/libexec/codesign.sh).
     cyclonedx: {primitive: signature, cryptoFunctions: [sign, verify]}
+    weaknesses:
+      - id: installed-executables-unsigned
+        text: >-
+          The installer is signed, but the executables it installs carry
+          no signature, so once installed they can't be checked against
+          the publisher's certificate as the zip's executables can.
     match:
       - {rule: bin-authenticode}
       - {rule: bin-signature-timestamp, host: x86_64-w64-mingw32}
@@ -1501,7 +1765,8 @@ assets:
       - {rule: guix-release-tool, tool: signapple}
       - {rule: py-signing-tool-call, tool: codesign}
       - {rule: py-crypto-names, path: contrib/macdeploy/macdeployqtplus}
-      - {rule: config-crypto-words, path~: "contrib/macdeploy/detached-sig-create\\.sh|contrib/guix/libexec/codesign\\.sh"}
+      # codesign.sh's words are all in its Windows branch (authenticode-signature).
+      - {rule: config-crypto-words, path: contrib/macdeploy/detached-sig-create.sh}
       - {rule: bin-import-crypto-function, fn~: "SecStaticCode.*"}
       - {rule: bin-import-crypto-library, lib: /System/Library/Frameworks/Security.framework/Versions/A/Security}
       - {rule: bin-import-library, lib: /System/Library/Frameworks/Security.framework/Versions/A/Security}
@@ -1574,11 +1839,14 @@ assets:
     category: third-party
     builds: [x86_64-w64-mingw32]
     purpose: >-
-      Qt's hash and HMAC classes, compiled into the Windows GUI: RFC
-      6234's SHA-2 code, MD4, MD5 and BLAKE2, which Qt uses internally
-      (caches, file names). Bitcoin Core's own code doesn't call them.
-      The Linux builds' debug symbols show none of it, so the linker
-      dropped it there; the stripped macOS executables can't say.
+      Qt's hash and HMAC classes (QCryptographicHash,
+      QMessageAuthenticationCode), compiled into the Windows GUI with
+      MD4, MD5, SHA-1, SHA-2 (RFC 6234's code), SHA-3 and Keccak, and
+      BLAKE2b and BLAKE2s, as the Windows debug file's symbols show; Qt
+      uses them internally (caches, name-based UUIDs). Bitcoin Core's own
+      code doesn't call them. The Linux debug files name the class's
+      source file but hold none of its functions or hash code, so the
+      linker dropped it there; the stripped macOS executables can't say.
     cyclonedx: {primitive: hash, cryptoFunctions: [digest]}
     match:
       - {rule: bin-qt-crypto, api~: "QCryptographicHash|QMessageAuthenticationCode"}
@@ -1687,10 +1955,13 @@ libraries:
     purl: pkg:generic/zeromq@4.3.5
     purpose: >-
       libzmq for -zmqpub notifications, built by depends without
-      libsodium and without the CURVE mechanism.
+      libsodium and without the CURVE mechanism. A depends patch
+      (builtin_sha1.patch) leaves out libzmq's bundled SHA-1, which only
+      its WebSocket transport uses, and that transport isn't built.
     provides: [zmq-null]
     match:
       - {rule: mk-crypto-config-opt, path: depends/packages/zeromq.mk}
+      - {rule: config-crypto-words, path: depends/patches/zeromq/builtin_sha1.patch}
       - {rule: bin-zmq-security, mechanism: "null"}
 
   - id: capnp
@@ -1714,6 +1985,48 @@ libraries:
     provides: [sqlite-randomness]
     match:
       - {rule: bin-sqlite-random}
+
+  # Libraries without cryptography, listed so the inventory of what ships
+  # is complete. fontconfig, FreeType and expat, which depends also builds,
+  # aren't here: the Linux GUI loads the system's fontconfig and FreeType
+  # at run time (they are among its imported libraries), and expat comes
+  # with them; none of their code is in the release's binaries.
+  - id: boost
+    name: Boost
+    version: 1.91.0
+    purl: pkg:generic/boost@1.91.0
+    purpose: >-
+      Header-only Boost compiled into the binaries: Boost.MultiIndex, for
+      the mempool's indexes. No cryptography: its hash functions are for
+      hash tables.
+
+  - id: qrencode
+    name: libqrencode
+    version: 4.1.1
+    purl: pkg:generic/qrencode@4.1.1
+    purpose: >-
+      QR codes for payment requests in the GUI, linked statically. No
+      cryptography: its error correction is a Reed-Solomon code.
+
+  - id: libxcb
+    name: libxcb, xcb-util and libXau
+    version: 1.17.0
+    purl: pkg:generic/libxcb@1.17.0
+    builds: [x86_64-linux-gnu, aarch64-linux-gnu, arm-linux-gnueabihf, riscv64-linux-gnu, powerpc64-linux-gnu]
+    purpose: >-
+      The Linux GUI's connection to the X server, linked statically with
+      the xcb-util libraries (0.3.10 to 0.4.2) and libXau 1.0.12. It
+      authenticates to the X server with MIT-MAGIC-COOKIE-1: a shared
+      secret that libXau reads from ~/.Xauthority and libxcb sends as it
+      is. XDM-AUTHORIZATION-1, which uses DES, isn't built (depends has no
+      libXdmcp), and the debug symbols show no XDM code. No cryptography.
+
+  - id: libxkbcommon
+    name: libxkbcommon
+    version: 0.8.4
+    purl: pkg:generic/libxkbcommon@0.8.4
+    builds: [x86_64-linux-gnu, aarch64-linux-gnu, arm-linux-gnueabihf, riscv64-linux-gnu, powerpc64-linux-gnu]
+    purpose: The Linux GUI's keyboard handling, linked statically. No cryptography.
 
   - id: gcc-runtime
     name: GCC runtime (libssp, libstdc++, MinGW-w64 CRT)
@@ -1761,6 +2074,9 @@ false_positives:
     reason: >-
       Names of hash values a contrib tool fetches, stores or prints, such
       as block hashes and prevout hashes; the tool computes no hash.
+  - match:
+      - {rule: config-crypto-words, path: depends/patches/capnp/macos_accept_dead_socket.patch, word: signatures}
+    reason: A patch to Cap'n Proto's socket handling; "signatures" are function signatures.
   - match:
       - {rule: py-random-module}
     reason: >-

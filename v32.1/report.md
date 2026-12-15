@@ -6,16 +6,16 @@ Bitcoin Core 32.1. Public: TLP:CLEAR, anyone may share it.
 
 ## At a glance
 
-- **56 algorithms.** A quantum computer would break 12, 11 public-key and MuHash3072, which rests on a problem Shor's algorithm solves (NIST category 0); 3 more meet no category already, as classical attacks weaken them; 21 keep a category from 1 to 5; 20 are unrated, as no table rates them.
-- **23 items:** 2 need a soft fork, 1 for Bitcoin Core now, 3 for Bitcoin Core later, 4 to watch, 2 someone else's, 7 already safe, 4 for the record.
-- **How the 84 assets are known:** 22 measured in action, 5 read from the signed release, 57 inferred from source code, the binaries' symbols, constants and instructions, or build files.
-- **8 builds:** 63 assets are in every build, 19 in some only ("Builds" lists them), and 2 concern the source or the release process, in no build.
+- **64 algorithms.** A quantum computer would break 20, 18 public-key and MuHash3072, BIP32 (secp256k1), which rests on a problem Shor's algorithm solves (NIST category 0); 3 more meet no category already, as classical attacks weaken them; 23 keep a category from 1 to 5; 18 are unrated, as no table rates them.
+- **24 items:** 2 need a soft fork, 1 for Bitcoin Core now, 4 for Bitcoin Core later, 4 to watch, 2 someone else's, 7 already safe, 4 for the record.
+- **How the 97 assets are known:** 23 measured in action, 5 read from the signed release, 69 inferred from source code, the binaries' symbols, constants and instructions, or build files.
+- **8 builds:** 68 assets are in every build, 27 in some only ("Builds" lists them), and 2 concern the source or the release process, in no build.
 
 What to change, most exposed first:
 
-1. **Who can spend a coin: ECDSA and Schnorr signatures in consensus** (need a soft fork). A soft fork adding post-quantum signatures, such as the hash-based SLH-DSA (FIPS 205) or a smaller hash-based scheme, or the lattice-based ML-DSA (FIPS 204), in an output type without a key-path spend; drafts such as BIP 360 take this route. Then a migration in which owners move their coins, and a decision on coins whose keys are exposed and which nobody moves. Until then, the least exposed outputs are those that hide their key behind a hash and are never reused.
+1. **Who can spend a coin: ECDSA and Schnorr signatures in consensus** (need a soft fork). A soft fork adding post-quantum signatures, such as the hash-based SLH-DSA (FIPS 205) or a smaller hash-based scheme, or the lattice-based ML-DSA (FIPS 204), in an output type without a key-path spend. BIP 360, a Draft now named P2MR (pay to Merkle root), is a first step on that route: a Taproot-like output that commits only to a script tree, so no public key sits in the output, into which post-quantum signature opcodes from a later soft fork can go. Then a migration in which owners move their coins, and a decision on coins whose keys are exposed and which nobody moves. Until then, the least exposed outputs are those that hide their key behind a hash and are never reused.
 2. **What the wallet signs: transactions, PSBTs, MuSig2 and hardware wallets** (need a soft fork). Keys, descriptors, addresses and signing for the new output type, in PSBT and the external signer interface too; then tools to move coins to it, starting with the most exposed.
-3. **Public keys the wallet reveals before a coin is spent** (for Bitcoin Core now). Until a post-quantum output type exists: warn before signmessage reveals the key of an address that holds coins, and say in the documentation that an xpub is as sensitive as the coins under it once quantum computers come. Change is harder: it matches the payment's output type on purpose, so that it doesn't stand out on the chain, and a hash-based change output after a Taproot payment would mark which output is the change. Trading that privacy for quantum exposure is for the wallet's developers to weigh, for instance as an option (-changetype already sets it by hand).
+3. **Public keys the wallet reveals before a coin is spent** (for Bitcoin Core now). Until a post-quantum output type exists: warn before signmessage reveals the key of an address that holds coins, and say in the documentation that an xpub, a listdescriptors output or a PSBT with derivations is as sensitive as the coins whose keys it names once quantum computers come (walletcreatefundedpsbt's bip32derivs=false leaves the derivations out, for signers that don't need them). Change is harder: it matches the payment's output type on purpose, so that it doesn't stand out on the chain, and a hash-based change output after a Taproot payment would mark which output is the change. Trading that privacy for quantum exposure is for the wallet's developers to weigh, for instance as an option (-changetype already sets it by hand). The avoid_reuse wallet flag doesn't reduce the exposure: it stops the wallet spending coins at addresses already spent from, which keeps them where their key is known; but its "used" balance lists exactly those coins, the first to move once a post-quantum output exists.
 
 ## Reading the items
 
@@ -36,11 +36,11 @@ Rows without levels are protocols, certificates and keys: their strength is thei
 
 *Later: Bitcoin Core can change it, not urgent.*
 
-The v2 transport is on by default: two nodes agree on keys with an ECDH over secp256k1, each public key ElligatorSwift-encoded so the handshake looks like random bytes, derive them with HKDF-SHA256, and encrypt every message with ChaCha20-Poly1305 and every length with ChaCha20, rekeying every 224 messages. Regtest nodes of all five builds that ran chose it and got a 32-byte session id. Shor's algorithm recovers a session's keys from the two public keys in the handshake, so anyone who records traffic today can decrypt it once a quantum computer exists. What that reveals is limited: transactions and blocks become public anyway, but which node sent a transaction first, and when, can point to its owner. BIP324 never authenticated peers, so an active attacker can already read the traffic; it protects against passive observers, and those are what a recording is.
+The v2 transport is on by default: two nodes agree on keys with an ECDH over secp256k1, each public key ElligatorSwift-encoded so the handshake looks like random bytes, derive them with HKDF-SHA256, and encrypt every message with ChaCha20-Poly1305 and every length with ChaCha20, rekeying every 224 messages. Regtest nodes of all five builds that ran chose it and got a 32-byte session id. Shor's algorithm recovers a session's keys from the two public keys in the handshake, so anyone who records traffic today can decrypt it once a quantum computer exists. What that reveals is limited: transactions and blocks become public anyway, but which node sent a transaction first, and when, can point to its owner. BIP324 never authenticated peers, so an active attacker can already read the traffic; it protects against passive observers, and those are what a recording is. It is "later", not "to do", although recorded traffic is exposed today, for three reasons. What a recording would reveal is relay timing, not secrets or coins. An observer who runs many nodes learns the same timing today without breaking anything, by being one of a node's peers, so v2's protection of it is partial already. And no post-quantum design for BIP324 has been written yet: it needs a BIP, review and both ends upgraded.
 
 **Who can fix it:** Bitcoin Core's developers, with a BIP that changes or replaces BIP324. It needs no soft fork: both ends negotiate the transport, and v1 and v2 already coexist.
 
-**Move to:** A hybrid key exchange: ML-KEM-768 (FIPS 203) beside the current ECDH, both feeding HKDF, as TLS's X25519MLKEM768 does; ChaCha20-Poly1305 stays. The open questions are the handshake's size (an ML-KEM-768 public key is 1184 bytes and its ciphertext 1088, against 64 bytes per side now) and keeping it indistinguishable from random bytes, which ML-KEM's encodings aren't as they stand.
+**Move to:** A hybrid key exchange: ML-KEM-768 (FIPS 203) beside the current ECDH, both feeding HKDF, as TLS's X25519MLKEM768 does; ChaCha20-Poly1305 stays. The open questions are the handshake's size (an ML-KEM-768 public key is 1184 bytes and its ciphertext 1088, against 64 bytes per side now) and keeping it indistinguishable from random bytes, as ElligatorSwift does for secp256k1 keys. ML-KEM's own encodings aren't; Kemeleon (draft-irtf-cfrg-kemeleon, an IRTF CFRG draft) encodes ML-KEM keys and ciphertexts as random-looking bytes, at some cost in size.
 
 The CBOM's assets for it:
 
@@ -50,13 +50,29 @@ The CBOM's assets for it:
 | `ellswift-ecdh` | ECDH-secp256k1 | 128 | 0 | deprecated after 2030, disallowed after 2035 | inferred, 100 pieces of evidence | all |
 | `hkdf-sha256` | HKDF-SHA-256 | 256 | 5 |  | inferred, 35 pieces of evidence | all |
 | `chacha20-poly1305` | ChaCha20-Poly1305 | 256 | 5 |  | inferred, 102 pieces of evidence | all |
-| `chacha20` | ChaCha20 | 256 | 5 |  | inferred, 279 pieces of evidence | all |
+| `chacha20` | ChaCha20 | 256 | 5 |  | inferred, 276 pieces of evidence | all |
 
-### 2. Connections over Tor, and the node's onion service
+### 2. The encryption the node asks for its I2P lease sets
+
+*Later: Bitcoin Core can change it, not urgent.*
+
+A peer that connects to the node's I2P destination encrypts to the keys in the node's lease set, and the node chooses their types: i2p.cpp asks the router for i2cp.leaseSetEncType=4,0, ECIES-X25519 and, for routers that don't have it, ElGamal-2048. Both fall to Shor's algorithm; ElGamal-2048 is also weaker today, 112 bits against X25519's 128, and I2P calls it obsolete.
+
+**Who can fix it:** Bitcoin Core's developers: one option string in i2p.cpp. It needs routers that offer the types it asks for.
+
+**Move to:** Drop type 0 once routers without ECIES-X25519 are gone, and ask for a hybrid ML-KEM type (I2P assigns 5, 6 and 7 to ML-KEM-512, -768 and -1024 with X25519, for lease sets) beside type 4 once the routers peers use support it.
+
+The CBOM's assets for it:
+
+| Asset | What | Classical bits | Quantum category | NIST's dates | How we know | Builds |
+|---|---|---|---|---|---|---|
+| `i2p-lease-set-encryption` | ECIES-X25519 and ElGamal-2048 (I2P encryption types 4 and 0) | 112 | 0 | deprecated after 2030, disallowed after 2035 | inferred, 38 pieces of evidence | all |
+
+### 3. Connections over Tor, and the node's onion service
 
 *Someone else's to change.*
 
-With -listenonion, the node asks Tor's control port for a v3 onion service and stores the Ed25519 key Tor generates; its onion address is that public key, with a SHA3-256 checksum. It authenticates to the control port with SAFECOOKIE (HMAC-SHA256) or a password. Tor's circuits agree on keys with x25519, which a quantum computer breaks, so recorded Tor traffic is exposed as BIP324's is; and since the address is the public key, a quantum computer can recover the private key and impersonate the onion service. No Tor router ran for this CBOM.
+With -listenonion, the node asks Tor's control port for a v3 onion service (ED25519-V3) and stores the Ed25519 key Tor generates; its onion address is that public key, with a SHA3-256 checksum. It authenticates to the control port with SAFECOOKIE (HMAC-SHA256) or, with -torpassword, HASHEDPASSWORD, which sends the password itself, in the clear on what is usually a local connection. Tor's circuits and the onion service's handshakes agree on keys with X25519, which a quantum computer breaks, so recorded Tor traffic is exposed as BIP324's is; and since the address is the public key, a quantum computer can recover the private key and impersonate the onion service. The fixed seeds built into the release include onion addresses, so the same goes for those seeds: an impostor could feed a new node addresses, though not blocks, which the node checks against the chain's proof of work. No Tor router ran for this CBOM.
 
 **Who can fix it:** The Tor Project, for circuits and onion services. Bitcoin Core only chooses the service's key type, and has no post-quantum one to choose.
 
@@ -68,18 +84,21 @@ The CBOM's assets for it:
 |---|---|---|---|---|---|---|
 | `tor-onion-service` | Tor onion service v3 |  |  |  | inferred, 104 pieces of evidence | all |
 | `onion-service-key` | Tor onion service key |  |  |  | inferred, 33 pieces of evidence | all |
+| `ed25519` | Ed25519 (Ed25519) | 128 | 0 | deprecated after 2030, disallowed after 2035 | inferred, 71 pieces of evidence | all |
+| `x25519` | X25519 (X25519) | 128 | 0 | deprecated after 2030, disallowed after 2035 | inferred, 38 pieces of evidence | all |
 | `sha3-256` | SHA3-256 | 128 | 2 |  | inferred, 132 pieces of evidence | all |
-| `tor-control-auth` | HMAC-SHA-256 | 256 | 5 |  | inferred, 182 pieces of evidence | all |
+| `tor-control-auth` | HMAC-SHA-256 | 256 | 5 |  | inferred, 154 pieces of evidence | all |
+| `seed-addresses` | Fixed seed addresses |  |  |  | inferred, 24 pieces of evidence | all |
 
-### 3. Connections over I2P
+### 4. Connections over I2P and CJDNS
 
 *Someone else's to change.*
 
-With -i2psam, the node opens sessions through the router's SAM v3.1 bridge and keeps a persistent destination, whose signing key it asks for as type 7, EdDSA-SHA512-Ed25519. The router's transports agree on keys with X25519. Both fall to a quantum computer: recorded traffic can be decrypted later, and a destination impersonated. No I2P router ran for this CBOM. Private broadcast (-privatebroadcast, experimental and off by default) sends transactions given to sendrawtransaction over short-lived Tor or I2P connections, with a fresh transient I2P session for each; it adds no cryptography, so it is exactly as exposed as the Tor and I2P connections it uses. CJDNS connections are encrypted by the cjdns router, with Curve25519 keys, and are exposed the same way.
+With -i2psam, the node opens sessions through the router's SAM v3.1 bridge and keeps a persistent destination, whose signing key it asks for as type 7, EdDSA-SHA512-Ed25519. The router's transports agree on keys with X25519. Both fall to a quantum computer: recorded traffic can be decrypted later, and a destination impersonated. No I2P router ran for this CBOM. Private broadcast (-privatebroadcast, experimental and off by default) sends transactions given to sendrawtransaction over short-lived Tor or I2P connections, with a fresh transient I2P session for each; it adds no cryptography, so it is exactly as exposed as the Tor and I2P connections it uses. CJDNS connections are encrypted by the cjdns router, with Curve25519 keys, and are exposed the same way. How the node's lease sets are encrypted is its own choice, and the next item's.
 
 **Who can fix it:** The I2P project, for its transports and destination types; Bitcoin Core chooses the destination's signature type. The cjdns project, for CJDNS.
 
-**Move to:** Post-quantum transports and a post-quantum destination type when I2P offers them; then Bitcoin Core asks for that type.
+**Move to:** Post-quantum transports and a post-quantum destination type when I2P offers them; then Bitcoin Core asks for that type. I2P's hybrid ML-KEM transports are being rolled out, and its post-quantum signature types are still preliminary.
 
 The CBOM's assets for it:
 
@@ -87,10 +106,13 @@ The CBOM's assets for it:
 |---|---|---|---|---|---|---|
 | `i2p-sam-session` | I2P SAM v3.1 session |  |  |  | inferred, 106 pieces of evidence | all |
 | `i2p-destination-key` | I2P destination key |  |  |  | inferred, 38 pieces of evidence | all |
+| `ed25519` | Ed25519 (Ed25519) | 128 | 0 | deprecated after 2030, disallowed after 2035 | inferred, 71 pieces of evidence | all |
+| `x25519` | X25519 (X25519) | 128 | 0 | deprecated after 2030, disallowed after 2035 | inferred, 38 pieces of evidence | all |
+| `cjdns` | cjdns |  |  |  | inferred, 4 pieces of evidence | all |
 
 ## Signatures and public keys, which coins on the chain expose for as long as they sit there
 
-### 4. Who can spend a coin: ECDSA and Schnorr signatures in consensus
+### 5. Who can spend a coin: ECDSA and Schnorr signatures in consensus
 
 *Needs a soft fork: a change to the consensus rules, which the network has to adopt.*
 
@@ -98,17 +120,17 @@ Every spend proves ownership with an ECDSA signature (legacy and SegWit v0 outpu
 
 **Who can fix it:** The Bitcoin network, by soft fork: developers propose and implement it, miners and nodes enforce it, and owners have to move their coins. No release of Bitcoin Core can do it alone.
 
-**Move to:** A soft fork adding post-quantum signatures, such as the hash-based SLH-DSA (FIPS 205) or a smaller hash-based scheme, or the lattice-based ML-DSA (FIPS 204), in an output type without a key-path spend; drafts such as BIP 360 take this route. Then a migration in which owners move their coins, and a decision on coins whose keys are exposed and which nobody moves. Until then, the least exposed outputs are those that hide their key behind a hash and are never reused.
+**Move to:** A soft fork adding post-quantum signatures, such as the hash-based SLH-DSA (FIPS 205) or a smaller hash-based scheme, or the lattice-based ML-DSA (FIPS 204), in an output type without a key-path spend. BIP 360, a Draft now named P2MR (pay to Merkle root), is a first step on that route: a Taproot-like output that commits only to a script tree, so no public key sits in the output, into which post-quantum signature opcodes from a later soft fork can go. Then a migration in which owners move their coins, and a decision on coins whose keys are exposed and which nobody moves. Until then, the least exposed outputs are those that hide their key behind a hash and are never reused.
 
 The CBOM's assets for it:
 
 | Asset | What | Classical bits | Quantum category | NIST's dates | How we know | Builds |
 |---|---|---|---|---|---|---|
 | `ecdsa-verify` | ECDSA-secp256k1 | 128 | 0 | deprecated after 2030, disallowed after 2035 | measured, 155 pieces of evidence | all |
-| `schnorr-verify` | BIP340 Schnorr (secp256k1) | 128 | 0 | deprecated after 2030, disallowed after 2035 | measured, 163 pieces of evidence | all |
-| `secp256k1-public-keys` | secp256k1 public keys |  |  |  | inferred, 136 pieces of evidence | all |
+| `schnorr-verify` | BIP340 Schnorr (secp256k1) | 128 | 0 | deprecated after 2030, disallowed after 2035 | measured, 117 pieces of evidence | all |
+| `secp256k1-public-keys` | secp256k1 public keys |  |  |  | measured, 141 pieces of evidence | all |
 
-### 5. What the wallet signs: transactions, PSBTs, MuSig2 and hardware wallets
+### 6. What the wallet signs: transactions, PSBTs, MuSig2 and hardware wallets
 
 *Needs a soft fork: a change to the consensus rules, which the network has to adopt.*
 
@@ -123,31 +145,31 @@ The CBOM's assets for it:
 | Asset | What | Classical bits | Quantum category | NIST's dates | How we know | Builds |
 |---|---|---|---|---|---|---|
 | `ecdsa-sign` | ECDSA-secp256k1 | 128 | 0 | deprecated after 2030, disallowed after 2035 | measured, 101 pieces of evidence | all |
-| `schnorr-sign` | BIP340 Schnorr (secp256k1) | 128 | 0 | deprecated after 2030, disallowed after 2035 | measured, 203 pieces of evidence | all |
+| `schnorr-sign` | BIP340 Schnorr (secp256k1) | 128 | 0 | deprecated after 2030, disallowed after 2035 | measured, 117 pieces of evidence | all |
 | `musig2` | MuSig2 | 128 | 0 | deprecated after 2030, disallowed after 2035 | measured, 386 pieces of evidence | all |
-| `psbt` | PSBT |  |  |  | measured, 11 pieces of evidence | all |
+| `psbt` | PSBT |  |  |  | measured, 5 pieces of evidence | all |
 | `external-signer` | External signer (HWI) |  |  |  | inferred, 34 pieces of evidence | all |
 | `secp256k1-private-keys` | secp256k1 private keys |  |  |  | inferred, 469 pieces of evidence | all |
 
-### 6. Public keys the wallet reveals before a coin is spent
+### 7. Public keys the wallet reveals before a coin is spent
 
 *To do: Bitcoin Core can change it in a release.*
 
-New receiving addresses are P2WPKH by default (-addresstype=bech32), which hides the key behind HASH160 until the coin is spent. But change follows the payment: paying a Taproot address puts the change in a Taproot output, whose key is in the output itself. Signing a message with an address (signmessage) gives a 65-byte recoverable signature, from which anyone gets the public key, so the coins at that address become exposed. And an extended public key (xpub), as given to watch-only wallets and coordinators, reveals the public key of every address derived from it without hardening; with a quantum computer, one xpub gives every key below it.
+New receiving addresses are P2WPKH by default (-addresstype=bech32, DEFAULT_ADDRESS_TYPE in src/wallet/wallet.h; the runs' first new address was P2WPKH), which hides the key behind HASH160 until the coin is spent. But change follows the payment: paying a Taproot address puts the change in a Taproot output, whose key is in the output itself. Signing a message with an address (signmessage) gives a 65-byte recoverable signature, from which anyone gets the public key, so the coins at that address become exposed. A PSBT the wallet makes carries, by default (bip32derivs=true), the public key and derivation path of each input and of each output the wallet owns, the change included, so whoever receives it, a coordinator or another signer, learns the change key before any coin there is spent. The runs paid one of the wallet's own addresses in a PSBT: its input and both outputs named their keys. An extended public key (xpub), as given to watch-only wallets and coordinators, or as listdescriptors prints it, reveals the public key of every address derived from it without hardening, because BIP32 derives them by adding a tweak to a secp256k1 key; with a quantum computer, one xpub gives every key below it.
 
 **Who can fix it:** Bitcoin Core's developers, in the wallet.
 
-**Move to:** Until a post-quantum output type exists: warn before signmessage reveals the key of an address that holds coins, and say in the documentation that an xpub is as sensitive as the coins under it once quantum computers come. Change is harder: it matches the payment's output type on purpose, so that it doesn't stand out on the chain, and a hash-based change output after a Taproot payment would mark which output is the change. Trading that privacy for quantum exposure is for the wallet's developers to weigh, for instance as an option (-changetype already sets it by hand).
+**Move to:** Until a post-quantum output type exists: warn before signmessage reveals the key of an address that holds coins, and say in the documentation that an xpub, a listdescriptors output or a PSBT with derivations is as sensitive as the coins whose keys it names once quantum computers come (walletcreatefundedpsbt's bip32derivs=false leaves the derivations out, for signers that don't need them). Change is harder: it matches the payment's output type on purpose, so that it doesn't stand out on the chain, and a hash-based change output after a Taproot payment would mark which output is the change. Trading that privacy for quantum exposure is for the wallet's developers to weigh, for instance as an option (-changetype already sets it by hand). The avoid_reuse wallet flag doesn't reduce the exposure: it stops the wallet spending coins at addresses already spent from, which keeps them where their key is known; but its "used" balance lists exactly those coins, the first to move once a post-quantum output exists.
 
 The CBOM's assets for it:
 
 | Asset | What | Classical bits | Quantum category | NIST's dates | How we know | Builds |
 |---|---|---|---|---|---|---|
-| `secp256k1-public-keys` | secp256k1 public keys |  |  |  | inferred, 136 pieces of evidence | all |
+| `secp256k1-public-keys` | secp256k1 public keys |  |  |  | measured, 141 pieces of evidence | all |
 | `message-signing` | ECDSA-secp256k1 | 128 | 0 | deprecated after 2030, disallowed after 2035 | measured, 211 pieces of evidence | all |
-| `bip32-derivation` | HMAC-SHA-512 | 256 | 5 |  | inferred, 294 pieces of evidence | all |
+| `bip32-derivation` | BIP32 (secp256k1) | 128 | 0 |  | inferred, 241 pieces of evidence | all |
 
-### 7. The default signet's block signers
+### 8. The default signet's block signers
 
 *Later: Bitcoin Core can change it, not urgent.*
 
@@ -163,34 +185,34 @@ The CBOM's assets for it:
 |---|---|---|---|---|---|---|
 | `signet-challenge` | Default signet challenge |  |  |  | inferred, 1 piece of evidence | all |
 
-### 8. Signatures on the release and on the source
+### 9. Signatures on the release and on the source
 
 *To watch: nothing to change until a supplier or upstream project offers it.*
 
-Eight builders signed SHA256SUMS, which lists all 28 release files, with OpenPGP v4 RSA keys of 3072 and 4096 bits, and the tag and its commit carry RSA-4096 signatures. All eight signatures verified, and so did the tag's, made with a key that contrib/verify-commits/trusted-keys lists (provenance.md). With a quantum computer, anyone could forge signatures that look like the builders' or the maintainers', so users checking the signatures would accept a malicious release. That needs the quantum computer when the forgery is made, not today.
+Eight builders signed SHA256SUMS, which lists all 28 release files, with OpenPGP v4 RSA keys of 3072 and 4096 bits, and the tag and its commit carry RSA-4096 signatures. All eight signatures verified, and so did the tag's, made with a key that contrib/verify-commits/trusted-keys lists (provenance.md). But the weakest key that verification accepts is smaller: one builder's key also holds RSA-2048 signing subkeys that expired in 2021, and GnuPG accepts a signature from an expired subkey if it is dated before the expiry, which verify-binaries then counts as good, with a warning (evidence/expired-subkey-test.txt). Forging one builder's signature therefore takes RSA-2048, 112 bits, though verify-binaries asks for three good signatures by default. With a quantum computer, anyone could forge signatures that look like the builders' or the maintainers', so users checking the signatures would accept a malicious release. That needs the quantum computer when the forgery is made, not today. Separately, keys.openpgp.org, verify-binaries' default key server, holds an older copy of one builder's key that says it expired in 2023; the copy in guix.sigs is current.
 
 **Who can fix it:** Each builder and maintainer, for their own key, and the OpenPGP tools they use.
 
-**Move to:** Post-quantum OpenPGP keys (the IETF's OpenPGP post-quantum work pairs ML-DSA with Ed25519) once GnuPG and the other tools sign and verify with them; guix.sigs and the verification scripts then accept those keys. Until then, the reproducible Guix builds let anyone rebuild and compare hashes without trusting a signature.
+**Move to:** Post-quantum OpenPGP keys (the IETF's OpenPGP post-quantum work pairs ML-DSA with Ed25519) once GnuPG and the other tools sign and verify with them; guix.sigs and the verification scripts then accept those keys. Until then: builders can drop signing subkeys smaller than their primary keys, users can take the keys from guix.sigs (builder-keys/) rather than a key server, and the reproducible Guix builds let anyone rebuild and compare hashes without trusting a signature.
 
 The CBOM's assets for it:
 
 | Asset | What | Classical bits | Quantum category | NIST's dates | How we know | Builds |
 |---|---|---|---|---|---|---|
-| `release-pgp-signatures` | RSA-PKCS1-1.5-SHA256 (RSA-4096 and RSA-3072 keys) | 128 | 0 | deprecated after 2030, disallowed after 2035 | observed, 14 pieces of evidence | all |
+| `release-pgp-signatures` | RSA-PKCS1-1.5-SHA256 (RSA-4096 and RSA-3072 (RSA-2048 subkey accepted)) | 112 | 0 | deprecated after 2030, disallowed after 2035 | observed, 14 pieces of evidence | all |
 | `builder-pgp-keys` | Builders' PGP keys |  |  |  | observed, 8 pieces of evidence | all |
 | `commit-signatures` | RSA-PKCS1-1.5-SHA256-4096 | 128 | 0 | deprecated after 2030, disallowed after 2035 | observed, 14 pieces of evidence | none |
 | `maintainer-pgp-keys` | Maintainers' PGP keys |  |  |  | inferred, 7 pieces of evidence | none |
 
-### 9. Windows code signing
+### 10. Windows code signing
 
 *To watch: nothing to change until a supplier or upstream project offers it.*
 
-The installer and every executable in the release's zip archive carry an Authenticode signature: a SHA-256 digest signed with RSA-4096 by Bitcoin Core Code Signing LLC's certificate, which DigiCert's G4 code-signing CA issued under DigiCert Trusted Root G4, and a timestamp, a countersignature through Sectigo's RSA-4096 chain. Whether the executables packed inside the installer are signed as well is still to check (provenance.md). A quantum computer could forge such signatures, and Windows would accept them for as long as it trusts RSA.
+The installer and every executable in the release's zip archive carry an Authenticode signature: a SHA-256 digest signed with RSA-4096 by Bitcoin Core Code Signing LLC's certificate, which DigiCert's G4 code-signing CA issued under DigiCert Trusted Root G4, and a timestamp, a countersignature through Sectigo's RSA-4096 chain, whose root comes from Windows' own store. Every key in both chains is RSA-4096, and the certificates are signed with SHA-384 or SHA-256 and RSA. LIEF checked each signature against its file, and Windows (Get-AuthenticodeSignature) found all nine valid, chains and timestamps included (evidence/win64-authenticode-windows.txt). The executables the installer puts on disk aren't signed: they are the unsigned builds, byte for byte, as contrib/guix/libexec/codesign.sh signs only the installer and the zip's executables. So the installer's signature, checked when it runs, is what vouches for them; once installed, Windows sees unsigned programs. The installer also checks itself with CRC-32, which catches a corrupt download, not tampering. A quantum computer could forge the RSA signatures, and Windows would accept them for as long as it trusts RSA.
 
-**Who can fix it:** Microsoft, for what Windows verifies; DigiCert and Sectigo, for the certificates they issue.
+**Who can fix it:** Microsoft, for what Windows verifies; DigiCert and Sectigo, for the certificates they issue; the project, for what it signs.
 
-**Move to:** Post-quantum code-signing certificates (ML-DSA) once Windows verifies them in Authenticode and the CAs issue them; the project then gets one, as it renews its certificate today.
+**Move to:** Post-quantum code-signing certificates (ML-DSA) once Windows verifies them in Authenticode and the CAs issue them; the project then gets one, as it renews its certificate today. Not about quantum computers: signing the executables inside the installer too would let Windows check them after installation.
 
 The CBOM's assets for it:
 
@@ -202,16 +224,21 @@ The CBOM's assets for it:
 | `cert-digicert-g4-root` | DigiCert Trusted Root G4 |  |  |  | inferred, 9 pieces of evidence | x86_64-w64-mingw32 |
 | `cert-sectigo-timestamping` | Sectigo Public Time Stamping chain |  |  |  | inferred, 27 pieces of evidence | x86_64-w64-mingw32 |
 | `win-codesign-cert-file` | contrib/windeploy/win-codesign.cert |  |  |  | inferred, 3 pieces of evidence | x86_64-w64-mingw32 |
+| `codesign-key-windows` | Bitcoin Core Code Signing LLC's public key |  |  |  | inferred, 9 pieces of evidence | x86_64-w64-mingw32 |
+| `ca-keys-windows` | Windows chains' CA and timestamping keys |  |  |  | inferred, 45 pieces of evidence | x86_64-w64-mingw32 |
+| `x509-rsa-sha384-4096` | RSA-PKCS1-1.5-SHA384-4096 (4096) | 128 | 0 | deprecated after 2030, disallowed after 2035 | inferred, 45 pieces of evidence | x86_64-w64-mingw32 |
+| `x509-rsa-sha256-4096` | RSA-PKCS1-1.5-SHA256-4096 (4096) | 128 | 0 | deprecated after 2030, disallowed after 2035 | inferred, 9 pieces of evidence | x86_64-w64-mingw32 |
+| `nsis-crc32` | CRC-32 | unrated | unrated |  | inferred, 1 piece of evidence | x86_64-w64-mingw32 |
 
-### 10. macOS code signing
+### 11. macOS code signing
 
 *To watch: nothing to change until a supplier or upstream project offers it.*
 
-The macOS executables carry Apple code signatures: SHA-256 code directories, signed with the Bitcoin Core Code Signing Association's Developer ID certificate, an RSA-2048 key, under Apple's Developer ID CA and Apple Root CA, with Apple's timestamps. RSA-2048 gives 112 bits, which NIST deprecates after 2030; a quantum computer breaks it outright.
+The macOS executables carry Apple code signatures: SHA-256 code directories, signed with the Bitcoin Core Code Signing Association's Developer ID certificate, an RSA-2048 key, under Apple's Developer ID CA and Apple Root CA, with Apple's timestamps. Every key in the chain is RSA-2048; the certificates are signed with SHA-256 and RSA, and the self-signed root with SHA-1 and RSA, which doesn't weaken it, as a root is trusted for being in the store. RSA-2048 gives 112 bits, which NIST deprecates after 2030, as it does RSA of every size; a quantum computer breaks it outright. To watch sooner: the Developer ID certificate and the first-generation Developer ID CA that issued it both expire on 2027-02-01, so releases signed after that need a certificate under Apple's newer Developer ID CA.
 
-**Who can fix it:** Apple, which issues Developer ID certificates and decides what macOS verifies.
+**Who can fix it:** Apple, which issues Developer ID certificates and decides what macOS verifies; the project, which renews its certificate.
 
-**Move to:** Post-quantum Developer ID certificates when Apple offers them, and before that a larger RSA key if Apple allows one.
+**Move to:** A new Developer ID certificate before 2027-02-01; post-quantum Developer ID certificates when Apple offers them, and before that a larger RSA key if Apple allows one.
 
 The CBOM's assets for it:
 
@@ -222,10 +249,14 @@ The CBOM's assets for it:
 | `cert-apple-developer-id-ca` | Developer ID Certification Authority |  |  |  | inferred, 20 pieces of evidence | x86_64-apple-darwin, arm64-apple-darwin |
 | `cert-apple-root` | Apple Root CA |  |  |  | inferred, 20 pieces of evidence | x86_64-apple-darwin, arm64-apple-darwin |
 | `cert-apple-timestamping` | Apple Timestamp Certification Authority |  |  |  | inferred, 40 pieces of evidence | x86_64-apple-darwin, arm64-apple-darwin |
+| `codesign-key-apple` | Developer ID Application public key |  |  |  | inferred, 20 pieces of evidence | x86_64-apple-darwin, arm64-apple-darwin |
+| `ca-keys-apple` | macOS chains' CA and timestamping keys |  |  |  | inferred, 80 pieces of evidence | x86_64-apple-darwin, arm64-apple-darwin |
+| `x509-rsa-sha256-2048` | RSA-PKCS1-1.5-SHA256-2048 (2048) | 112 | 0 | deprecated after 2030, disallowed after 2035 | inferred, 80 pieces of evidence | x86_64-apple-darwin, arm64-apple-darwin |
+| `x509-rsa-sha1-2048` | RSA-PKCS1-1.5-SHA1-2048 (2048) | 63 | 0 | deprecated after 2030, disallowed after 2035 | inferred, 20 pieces of evidence | x86_64-apple-darwin, arm64-apple-darwin |
 
 ## Hashes, symmetric keys, passwords and random numbers, which Grover's algorithm at most weakens
 
-### 11. MuHash, the UTXO set's rolling hash
+### 12. MuHash, the UTXO set's rolling hash
 
 *Later: Bitcoin Core can change it, not urgent.*
 
@@ -241,7 +272,7 @@ The CBOM's assets for it:
 |---|---|---|---|---|---|---|
 | `muhash3072` | MuHash3072 | 128 | 0 |  | measured, 129 pieces of evidence | all |
 
-### 12. Git's SHA-1 object ids
+### 13. Git's SHA-1 object ids
 
 *To watch: nothing to change until a supplier or upstream project offers it.*
 
@@ -257,11 +288,11 @@ The CBOM's assets for it:
 |---|---|---|---|---|---|---|
 | `git-sha1` | SHA-1 | 63 | 0 | retired by the end of 2030 | observed, 6 pieces of evidence | all |
 
-### 13. SHA-256 in consensus, ids, Merkle trees, proof of work and Taproot
+### 14. SHA-256 in consensus, ids, Merkle trees, proof of work and Taproot
 
 *Already safe.*
 
-Block and transaction ids, signature hashes, Merkle roots, proof of work and Taproot's tagged hashes are SHA-256, single or double, as are the block hashes and UTXO set hashes built into the release (assumevalid, assumeutxo). Each build has the portable code, and the x86_64 and 64-bit ARM builds have CPU-specific code that the node picks at start: the runs chose SHA-NI on x86_64 and the ARMv8 SHA-2 instructions on aarch64 (under QEMU, which offers them), and the portable code on 32-bit ARM and RISC-V, whose builds have no other. Grover's algorithm searches a preimage in about 2^128 steps instead of 2^256, and collisions stay at about 2^128; proof of work would see at most a quadratic speed-up from quantum mining, against ASICs.
+Block and transaction ids, signature hashes, Merkle roots, proof of work and Taproot's tagged hashes are SHA-256, single or double, as are the block hashes and UTXO set hashes built into the release (assumevalid, assumeutxo). Each build has the portable code, and the x86_64 and 64-bit ARM builds have CPU-specific code that the node picks at start: the runs chose SHA-NI on x86_64 and the ARMv8 SHA-2 instructions on aarch64 (under QEMU, which offers them), and the portable code on 32-bit ARM and RISC-V, whose builds have no other. Grover's algorithm searches a preimage in about 2^128 steps instead of 2^256. For collisions, the Brassard-Høyer-Tapp algorithm needs about 2^85 queries instead of 2^128, but only with about 2^85 of quantum memory; counting that hardware, Bernstein (2009) found it no better than classical parallel collision search, so collisions stay at about 2^128, NIST's category 2 for SHA-256 (IR 8547, Table 8). Proof of work would see at most a quadratic speed-up from quantum mining, against ASICs.
 
 **Who can fix it:** Nobody needs to change it.
 
@@ -271,23 +302,23 @@ The CBOM's assets for it:
 
 | Asset | What | Classical bits | Quantum category | NIST's dates | How we know | Builds |
 |---|---|---|---|---|---|---|
-| `sha256` | SHA-256 | 128 | 2 |  | measured, 344 pieces of evidence | all |
+| `sha256` | SHA-256 | 128 | 2 |  | measured, 337 pieces of evidence | all |
 | `sha256-x86-sse4` | SHA-256 | 128 | 2 |  | inferred, 42 pieces of evidence | x86_64-linux-gnu, x86_64-w64-mingw32, x86_64-apple-darwin |
 | `sha256-x86-avx2` | SHA-256 | 128 | 2 |  | inferred, 22 pieces of evidence | x86_64-linux-gnu, x86_64-w64-mingw32, x86_64-apple-darwin |
 | `sha256-x86-shani` | SHA-256 | 128 | 2 |  | measured, 70 pieces of evidence | x86_64-linux-gnu, x86_64-w64-mingw32, x86_64-apple-darwin |
 | `sha256-arm-shani` | SHA-256 | 128 | 2 |  | measured, 45 pieces of evidence | aarch64-linux-gnu, arm64-apple-darwin |
-| `sha256d` | SHA-256 | 128 | 2 |  | measured, 111 pieces of evidence | all |
-| `proof-of-work` | SHA-256 | unrated | unrated |  | inferred, 78 pieces of evidence | all |
+| `sha256d` | SHA-256 | 128 | 2 |  | measured, 106 pieces of evidence | all |
+| `proof-of-work` | SHA-256 | 128 | 2 |  | inferred, 78 pieces of evidence | all |
 | `merkle-root` | SHA-256 | 128 | 2 |  | inferred, 215 pieces of evidence | all |
 | `taproot-tagged-hashes` | SHA-256 | 128 | 2 |  | inferred, 393 pieces of evidence | all |
 | `chain-anchor-hashes` | Built-in block hashes |  |  |  | inferred, 11 pieces of evidence | all |
 | `assumeutxo-hashes` | assumeutxo snapshot hashes |  |  |  | inferred, 17 pieces of evidence | all |
 
-### 14. Keyed hashes, filters and checksums inside the node
+### 15. Keyed hashes, filters and checksums inside the node
 
 *Already safe.*
 
-SipHash with random salts keys the hash tables, compact block ids and the UTXO cache; salted SHA-256 keys the signature cache and places addresses in the address manager's buckets; BIP158 block filters use SipHash, BIP37 Bloom filters MurmurHash3; LevelDB checksums its blocks with CRC-32C; and the block files and chainstate are XORed with a random key so antivirus software doesn't flag them. These resist denial of service or catch corruption; a quantum computer changes none of that. The fixed seed addresses carry no cryptography: the node checks what peers say against the chain.
+SipHash with random salts keys the hash tables, compact block ids and the UTXO cache; salted SHA-256 keys the signature cache and places addresses in the address manager's buckets; BIP158 block filters use SipHash, BIP37 Bloom filters MurmurHash3; LevelDB checksums its blocks with CRC-32C; and the block files and chainstate are XORed with a random key so antivirus software doesn't flag them. These resist denial of service or catch corruption; a quantum computer changes none of that.
 
 **Who can fix it:** Nobody needs to change it.
 
@@ -305,9 +336,8 @@ The CBOM's assets for it:
 | `murmurhash3` | MurmurHash3 | unrated | unrated |  | inferred, 121 pieces of evidence | all |
 | `crc32c` | CRC-32C | unrated | unrated |  | inferred, 42 pieces of evidence | all |
 | `obfuscation-key` | XOR obfuscation | unrated | unrated |  | inferred, 53 pieces of evidence | all |
-| `seed-addresses` | Fixed seed addresses |  |  |  | inferred, 24 pieces of evidence | all |
 
-### 15. Wallet encryption
+### 16. Wallet encryption
 
 *Already safe.*
 
@@ -325,11 +355,11 @@ The CBOM's assets for it:
 | `wallet-master-key` | Wallet master key |  |  |  | measured, 120 pieces of evidence | all |
 | `wallet-passphrase-kdf` | SHA-512 iterated (EVP_BytesToKey) | unrated | unrated |  | measured, 10 pieces of evidence | all |
 
-### 16. RPC passwords and the cookie file
+### 17. RPC passwords and the cookie file
 
 *Already safe.*
 
-The RPC interface accepts the cookie file's 32 random bytes, made at each start, or rpcauth lines, which store HMAC-SHA256 of the password under a 16-byte salt and compare in constant time; the runs logged in with both and were refused with a wrong password. Grover's algorithm at most halves the strength of a random password; a short chosen one is weak either way, since one HMAC per guess is cheap.
+The RPC interface accepts the cookie file's 32 random bytes, made at each start, or rpcauth lines, which store HMAC-SHA256 of the password under a 16-byte salt and compare in constant time; the runs logged in with both and were refused with a wrong password. Grover's algorithm at most halves the strength of a random password; a short chosen one is weak either way, since one HMAC per guess is cheap. Either is sent with every call as HTTP Basic, in the clear, which matters only when RPC is opened to other hosts (see the item on unencrypted local interfaces).
 
 **Who can fix it:** Users and operators, who choose the passwords and protect the files.
 
@@ -342,11 +372,11 @@ The CBOM's assets for it:
 | `rpc-cookie` | RPC cookie |  |  |  | measured, 136 pieces of evidence | all |
 | `rpcauth-hmac` | HMAC-SHA-256 | 256 | 5 |  | measured, 58 pieces of evidence | all |
 
-### 17. Key derivation, encoding and erasure
+### 18. Key derivation, encoding and erasure
 
 *Already safe.*
 
-BIP32 derives keys with HMAC-SHA512, Base58Check encodes keys and addresses with a SHA-256d checksum, and memory_cleanse wipes key material from memory. Grover's algorithm doesn't threaten these; the keys they handle are what the signature items cover.
+HMAC-SHA512 makes BIP32's tweaks and chain codes, Base58Check encodes keys and addresses with a SHA-256d checksum, and memory_cleanse wipes key material from memory. Grover's algorithm doesn't threaten these. BIP32 derivation itself adds the tweaks to secp256k1 keys, so it falls with them; exposed-public-keys covers it.
 
 **Who can fix it:** Nobody needs to change it.
 
@@ -356,15 +386,15 @@ The CBOM's assets for it:
 
 | Asset | What | Classical bits | Quantum category | NIST's dates | How we know | Builds |
 |---|---|---|---|---|---|---|
-| `bip32-derivation` | HMAC-SHA-512 | 256 | 5 |  | inferred, 294 pieces of evidence | all |
-| `base58check` | SHA-256 | unrated | unrated |  | inferred, 62 pieces of evidence | all |
+| `hmac-sha512` | HMAC-SHA-512 | 256 | 5 |  | inferred, 53 pieces of evidence | all |
+| `base58check` | SHA-256 | 128 | 2 |  | inferred, 62 pieces of evidence | all |
 | `memory-cleanse` | memory_cleanse | unrated | unrated |  | inferred, 91 pieces of evidence | all |
 
-### 18. Random numbers
+### 19. Random numbers
 
 *Already safe.*
 
-Keys and nonces come from Bitcoin Core's own generator, which mixes the operating system's generator, RDSEED and RDRAND on x86_64 (the runs logged both there and neither elsewhere) and other events into a SHA-512 pool. ChaCha20 (FastRandomContext) and xoshiro256++ serve where unpredictability matters less. Third parties have their own: the Windows C runtime seeds its stack canary from CryptGenRandom, Qt's QRandomGenerator serves the GUI, and SQLite makes temporary names. A quantum computer doesn't predict a well-seeded generator.
+Keys and nonces come from Bitcoin Core's own generator, which mixes the operating system's generator, RDSEED and RDRAND on x86_64 (the runs logged both there and neither elsewhere) and other events into a SHA-512 pool. ChaCha20 (FastRandomContext) and xoshiro256++ serve where unpredictability matters less. Third parties have their own: GCC's libssp, linked into the Windows executables, seeds its stack canary from CryptGenRandom, Qt's QRandomGenerator serves the GUI, and SQLite makes temporary names. A quantum computer doesn't predict a well-seeded generator.
 
 **Who can fix it:** Nobody needs to change it.
 
@@ -375,7 +405,7 @@ The CBOM's assets for it:
 | Asset | What | Classical bits | Quantum category | NIST's dates | How we know | Builds |
 |---|---|---|---|---|---|---|
 | `rng-strong` | Bitcoin Core RNG | unrated | unrated |  | measured, 593 pieces of evidence | all |
-| `sha512` | SHA-512 | 256 | 4 |  | inferred, 158 pieces of evidence | all |
+| `sha512` | SHA-512 | 256 | 5 |  | inferred, 127 pieces of evidence | all |
 | `os-entropy` | OS random number generator | unrated | unrated |  | inferred, 174 pieces of evidence | all |
 | `hardware-rng` | RDRAND/RDSEED | unrated | unrated |  | measured, 64 pieces of evidence | x86_64-linux-gnu, x86_64-w64-mingw32, x86_64-apple-darwin |
 | `fast-random` | FastRandomContext (ChaCha20) | unrated | unrated |  | inferred, 156 pieces of evidence | all |
@@ -384,7 +414,7 @@ The CBOM's assets for it:
 | `qt-random` | QRandomGenerator | unrated | unrated |  | inferred, 23 pieces of evidence | all |
 | `sqlite-randomness` | SQLite PRNG | unrated | unrated |  | inferred, 68 pieces of evidence | all |
 
-### 19. Hashes that pin the release and its sources
+### 20. Hashes that pin the release and its sources
 
 *Already safe.*
 
@@ -401,7 +431,7 @@ The CBOM's assets for it:
 | `release-sha256sums` | SHA-256 | 128 | 2 |  | observed, 85 pieces of evidence | all |
 | `depends-source-hashes` | SHA-256 | 128 | 2 |  | inferred, 55 pieces of evidence | all |
 
-### 20. RIPEMD-160 in addresses, and OP_SHA1
+### 21. RIPEMD-160 in addresses, and OP_SHA1
 
 *For the record: nothing a quantum computer changes.*
 
@@ -415,12 +445,12 @@ The CBOM's assets for it:
 
 | Asset | What | Classical bits | Quantum category | NIST's dates | How we know | Builds |
 |---|---|---|---|---|---|---|
-| `ripemd160` | RIPEMD-160 | 80 | 0 |  | inferred, 166 pieces of evidence | all |
+| `ripemd160` | RIPEMD-160 | 80 | 0 |  | inferred, 110 pieces of evidence | all |
 | `sha1` | SHA-1 | 63 | 0 | retired by the end of 2030 | inferred, 113 pieces of evidence | all |
 
 ## Other findings, not about quantum computers
 
-### 21. Plaintext v1 connections
+### 22. Plaintext v1 connections
 
 *For the record: nothing a quantum computer changes.*
 
@@ -436,28 +466,27 @@ The CBOM's assets for it:
 |---|---|---|---|---|---|---|
 | `v1-transport` | Bitcoin P2P v1 transport |  |  |  | measured, 5 pieces of evidence | all |
 
-### 22. Local checks: ZMQ notifications and the installer's checksum
+### 23. Unencrypted local interfaces: RPC, REST and ZMQ
 
 *For the record: nothing a quantum computer changes.*
 
-ZMQ notifications use ZeroMQ's NULL mechanism, with no authentication or encryption, so they belong on localhost or a trusted network. The Windows installer checks itself with CRC-32, which catches corruption, not tampering; the Authenticode signature covers that.
+JSON-RPC and REST are plain HTTP, and listen on the loopback interface by default. -rpcbind with -rpcallowip opens them to other hosts, still unencrypted: the cookie or rpcauth password, sent as HTTP Basic with every call, and every call and answer cross the network in the clear. The -rpcbind help text and doc/JSON-RPC-interface.md warn against it except over a VPN or a tunnel. ZMQ notifications use ZeroMQ's NULL mechanism, with no authentication or encryption, so they too belong on localhost or a trusted network.
 
-**Who can fix it:** Operators, for where they bind ZMQ.
+**Who can fix it:** Operators, for where they bind RPC and ZMQ, and the tunnels they put around them.
 
-**Move to:** Nothing for quantum computers.
+**Move to:** Nothing for quantum computers. Remote access over a tunnel (SSH, WireGuard or TLS), whose own key exchange is then the one to make post-quantum.
 
 The CBOM's assets for it:
 
 | Asset | What | Classical bits | Quantum category | NIST's dates | How we know | Builds |
 |---|---|---|---|---|---|---|
 | `zmq-null` | ZMTP NULL mechanism |  |  |  | inferred, 28 pieces of evidence | all |
-| `nsis-crc32` | CRC-32 | unrated | unrated |  | inferred, 1 piece of evidence | x86_64-w64-mingw32 |
 
-### 23. Qt's own hashes in the Windows GUI
+### 24. Qt's own hashes in the Windows GUI
 
 *For the record: nothing a quantum computer changes.*
 
-The Windows GUI contains Qt's QCryptographicHash, with MD4, MD5, SHA-2 and BLAKE2 among others, which Qt uses internally for caches and file names. Bitcoin Core's own code doesn't call it.
+The Windows GUI contains Qt's QCryptographicHash, with MD4, MD5, SHA-1, SHA-2, SHA-3, Keccak and BLAKE2, which Qt uses internally, for caches, file names and name-based UUIDs. Bitcoin Core's own code doesn't call it, and the Linux GUI's symbols hold none of its functions.
 
 **Who can fix it:** The Qt project.
 
@@ -475,25 +504,33 @@ The CBOM describes 8 builds, and each has a CBOM of its own in `builds/<host>.cd
 
 | Asset | What | Items | x86_64-linux-gnu | aarch64-linux-gnu | arm-linux-gnueabihf | riscv64-linux-gnu | powerpc64-linux-gnu | x86_64-w64-mingw32 | x86_64-apple-darwin | arm64-apple-darwin |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `sha256-x86-sse4` | SHA-256 | 13 | ● |  |  |  |  | ● | ○ |  |
-| `sha256-x86-avx2` | SHA-256 | 13 | ● |  |  |  |  | ● | ○ |  |
-| `sha256-x86-shani` | SHA-256 | 13 | ● |  |  |  |  | ● | ● |  |
-| `sha256-arm-shani` | SHA-256 | 13 |  | ● |  |  |  |  |  | ● |
-| `hardware-rng` | RDRAND/RDSEED | 18 | ● |  |  |  |  | ● | ● |  |
-| `stack-canary-seed` | CryptGenRandom | 18 |  |  |  |  |  | ● |  |  |
-| `win-codesign-cert-file` | contrib/windeploy/win-codesign.cert | 9 |  |  |  |  |  | ○ |  |  |
-| `cert-bitcoin-core-llc` | Bitcoin Core Code Signing LLC | 9 |  |  |  |  |  | ● |  |  |
-| `cert-digicert-g4-cs-ca` | DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1 | 9 |  |  |  |  |  | ● |  |  |
-| `cert-digicert-g4-root` | DigiCert Trusted Root G4 | 9 |  |  |  |  |  | ● |  |  |
-| `cert-sectigo-timestamping` | Sectigo Public Time Stamping chain | 9 |  |  |  |  |  | ● |  |  |
-| `cert-apple-developer-id` | Developer ID Application: Bitcoin Core Code Signing Association (YZC7WH3MRU) | 10 |  |  |  |  |  |  | ● | ● |
-| `cert-apple-developer-id-ca` | Developer ID Certification Authority | 10 |  |  |  |  |  |  | ● | ● |
-| `cert-apple-root` | Apple Root CA | 10 |  |  |  |  |  |  | ● | ● |
-| `cert-apple-timestamping` | Apple Timestamp Certification Authority | 10 |  |  |  |  |  |  | ● | ● |
-| `authenticode-signature` | RSA-PKCS1-1.5-SHA256-4096 | 9 |  |  |  |  |  | ● |  |  |
-| `apple-code-signature` | RSA-PKCS1-1.5-SHA256-2048 | 10 |  |  |  |  |  |  | ● | ● |
-| `nsis-crc32` | CRC-32 | 22 |  |  |  |  |  | ○ |  |  |
-| `qt-cryptographic-hash` | QCryptographicHash | 23 |  |  |  |  |  | ● |  |  |
+| `sha256-x86-sse4` | SHA-256 | 14 | ● |  |  |  |  | ● | ○ |  |
+| `sha256-x86-avx2` | SHA-256 | 14 | ● |  |  |  |  | ● | ○ |  |
+| `sha256-x86-shani` | SHA-256 | 14 | ● |  |  |  |  | ● | ● |  |
+| `sha256-arm-shani` | SHA-256 | 14 |  | ● |  |  |  |  |  | ● |
+| `hardware-rng` | RDRAND/RDSEED | 19 | ● |  |  |  |  | ● | ● |  |
+| `stack-canary-seed` | CryptGenRandom | 19 |  |  |  |  |  | ● |  |  |
+| `win-codesign-cert-file` | contrib/windeploy/win-codesign.cert | 10 |  |  |  |  |  | ○ |  |  |
+| `cert-bitcoin-core-llc` | Bitcoin Core Code Signing LLC | 10 |  |  |  |  |  | ● |  |  |
+| `cert-digicert-g4-cs-ca` | DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1 | 10 |  |  |  |  |  | ● |  |  |
+| `cert-digicert-g4-root` | DigiCert Trusted Root G4 | 10 |  |  |  |  |  | ● |  |  |
+| `cert-sectigo-timestamping` | Sectigo Public Time Stamping chain | 10 |  |  |  |  |  | ● |  |  |
+| `cert-apple-developer-id` | Developer ID Application: Bitcoin Core Code Signing Association (YZC7WH3MRU) | 11 |  |  |  |  |  |  | ● | ● |
+| `cert-apple-developer-id-ca` | Developer ID Certification Authority | 11 |  |  |  |  |  |  | ● | ● |
+| `cert-apple-root` | Apple Root CA | 11 |  |  |  |  |  |  | ● | ● |
+| `cert-apple-timestamping` | Apple Timestamp Certification Authority | 11 |  |  |  |  |  |  | ● | ● |
+| `x509-rsa-sha384-4096` | RSA-PKCS1-1.5-SHA384-4096 | 10 |  |  |  |  |  | ● |  |  |
+| `x509-rsa-sha256-4096` | RSA-PKCS1-1.5-SHA256-4096 | 10 |  |  |  |  |  | ● |  |  |
+| `x509-rsa-sha256-2048` | RSA-PKCS1-1.5-SHA256-2048 | 11 |  |  |  |  |  |  | ● | ● |
+| `x509-rsa-sha1-2048` | RSA-PKCS1-1.5-SHA1-2048 | 11 |  |  |  |  |  |  | ● | ● |
+| `codesign-key-windows` | Bitcoin Core Code Signing LLC's public key | 10 |  |  |  |  |  | ● |  |  |
+| `ca-keys-windows` | Windows chains' CA and timestamping keys | 10 |  |  |  |  |  | ● |  |  |
+| `codesign-key-apple` | Developer ID Application public key | 11 |  |  |  |  |  |  | ● | ● |
+| `ca-keys-apple` | macOS chains' CA and timestamping keys | 11 |  |  |  |  |  |  | ● | ● |
+| `authenticode-signature` | RSA-PKCS1-1.5-SHA256-4096 | 10 |  |  |  |  |  | ● |  |  |
+| `apple-code-signature` | RSA-PKCS1-1.5-SHA256-2048 | 11 |  |  |  |  |  |  | ● | ● |
+| `nsis-crc32` | CRC-32 | 10 |  |  |  |  |  | ○ |  |  |
+| `qt-cryptographic-hash` | QCryptographicHash | 24 |  |  |  |  |  | ● |  |  |
 
 In no build, as they concern the source or the release process alone: `maintainer-pgp-keys` (Maintainers' PGP keys), `commit-signatures` (RSA-PKCS1-1.5-SHA256-4096).
 
@@ -501,24 +538,24 @@ What each build's CBOM holds, and how much of it the build's own binaries or run
 
 | Build | Assets | Shown by its binaries or runs | Run |
 |---|---|---|---|
-| x86_64-linux-gnu | 67 | 56 | yes |
-| aarch64-linux-gnu | 64 | 53 | yes |
-| arm-linux-gnueabihf | 63 | 53 | yes |
-| riscv64-linux-gnu | 63 | 52 | yes |
-| powerpc64-linux-gnu | 63 | 49 | no: no emulator for big-endian POWER here |
-| x86_64-w64-mingw32 | 76 | 62 | yes |
-| x86_64-apple-darwin | 72 | 25 | no: no macOS host |
-| arm64-apple-darwin | 69 | 26 | no: no macOS host |
+| x86_64-linux-gnu | 72 | 60 | yes |
+| aarch64-linux-gnu | 69 | 57 | yes |
+| arm-linux-gnueabihf | 68 | 57 | yes |
+| riscv64-linux-gnu | 68 | 56 | yes |
+| powerpc64-linux-gnu | 68 | 53 | no: no emulator for big-endian POWER here |
+| x86_64-w64-mingw32 | 85 | 70 | yes |
+| x86_64-apple-darwin | 81 | 32 | no: no macOS host |
+| arm64-apple-darwin | 78 | 32 | no: no macOS host |
 
 What the runs measured, build by build:
 
 | Build | Runner | Version | SHA-256 code chosen | CPU entropy sources | Wallet key derivation rounds |
 |---|---|---|---|---|---|
-| x86_64-linux-gnu | docker linux/amd64 | v32.1.0 | x86_shani(1way;2way) | RdSeed and RdRand | 189511 |
-| aarch64-linux-gnu | docker linux/arm64 (emulated) | v32.1.0 | arm_shani(1way;2way) | none | 78603 |
-| arm-linux-gnueabihf | docker linux/arm/v7 (emulated) | v32.1.0 | standard | none | 28719 |
+| x86_64-linux-gnu | docker linux/amd64 | v32.1.0 | x86_shani(1way;2way) | RdSeed and RdRand | 143247 |
+| aarch64-linux-gnu | docker linux/arm64 (emulated) | v32.1.0 | arm_shani(1way;2way) | none | 84355 |
+| arm-linux-gnueabihf | docker linux/arm/v7 (emulated) | v32.1.0 | standard | none | 27530 |
 | riscv64-linux-gnu | docker linux/riscv64 (emulated) | v32.1.0 | standard | none | 25000 |
-| x86_64-w64-mingw32 | native Windows 11 | v32.1.0 | x86_shani(1way;2way) | RdSeed and RdRand | 172917 |
+| x86_64-w64-mingw32 | native Windows 11 | v32.1.0 | x86_shani(1way;2way) | RdSeed and RdRand | 91994 |
 
 The containers ran `debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0`.
 
@@ -537,44 +574,49 @@ The libraries in the builds, and the assets of the CBOM each provides.
 | ZeroMQ | 4.3.5 | all | `zmq-null` |
 | Cap'n Proto | 1.5.0 | x86_64-linux-gnu, aarch64-linux-gnu, arm-linux-gnueabihf, riscv64-linux-gnu, powerpc64-linux-gnu, x86_64-apple-darwin, arm64-apple-darwin | none in use |
 | SQLite | 3.50.4 | all | `sqlite-randomness` |
+| Boost | 1.91.0 | all | none in use |
+| libqrencode | 4.1.1 | all | none in use |
+| libxcb, xcb-util and libXau | 1.17.0 | x86_64-linux-gnu, aarch64-linux-gnu, arm-linux-gnueabihf, riscv64-linux-gnu, powerpc64-linux-gnu | none in use |
+| libxkbcommon | 0.8.4 | x86_64-linux-gnu, aarch64-linux-gnu, arm-linux-gnueabihf, riscv64-linux-gnu, powerpc64-linux-gnu | none in use |
 | GCC runtime (libssp, libstdc++, MinGW-w64 CRT) |  | x86_64-w64-mingw32 | `stack-canary-seed` |
 
 ## Weaknesses
 
 What the inventory records that each asset doesn't protect against, with the weakness's CWE:
 
-- **`merkle-root`**, SHA-256 (item 13): The tree duplicates the last hash on an odd level, so two different lists of transactions can have the same root (CVE-2012-2459). Validation detects the mutation and doesn't mark such a block invalid for good. (CWE-345)
-- **`ripemd160`**, RIPEMD-160 (item 20): 160 bits give 80-bit collision resistance. Where several parties build one P2SH script together, including P2SH-wrapped SegWit, one of them can search for a collision with about 2^80 work; P2WSH and P2TR commit with 256-bit hashes instead. (CWE-328)
-- **`sha1`**, SHA-1 (item 20): SHA-1 collisions are practical (SHAttered, 2017). A script that relies on OP_SHA1 for collision resistance can be defeated; the opcode stays for consensus compatibility. (CWE-328)
-- **`muhash3072`**, MuHash3072 (item 11): MuHash's collision resistance rests on the discrete logarithm problem in its multiplicative group, which Shor's algorithm solves. It is used for statistics and an index, not consensus. (CWE-327)
-- **`murmurhash3`**, MurmurHash3 (item 14): BIP37 filters leak which addresses a client watches, and a peer can make a node do costly filtering; serving them is off by default (-peerbloomfilters=0). (CWE-359)
-- **`wallet-passphrase-kdf`**, SHA-512 iterated (EVP_BytesToKey) (item 15): Iterated SHA-512 isn't memory-hard, so guessing passphrases parallelizes well on GPUs and ASICs, and a wallet encrypted on a slow machine gets fewer rounds. A strong passphrase is the defence. (CWE-916)
-- **`rpcauth-hmac`**, HMAC-SHA-256 (item 16): One HMAC per guess makes a stolen rpcauth line cheap to attack offline; it is safe only with random passwords such as the 256-bit ones rpcauth.py makes. (CWE-916)
+- **`merkle-root`**, SHA-256 (item 14): The tree duplicates the last hash on an odd level, so two different lists of transactions can have the same root (CVE-2012-2459). Validation detects the mutation and doesn't mark such a block invalid for good. (CWE-345)
+- **`ripemd160`**, RIPEMD-160 (item 21): 160 bits give 80-bit collision resistance. Where several parties build one P2SH script together, including P2SH-wrapped SegWit, one of them can search for a collision with about 2^80 work; P2WSH and P2TR commit with 256-bit hashes instead. (CWE-328)
+- **`sha1`**, SHA-1 (item 21): SHA-1 collisions are practical (SHAttered, 2017). A script that relies on OP_SHA1 for collision resistance can be defeated; the opcode stays for consensus compatibility. (CWE-328)
+- **`muhash3072`**, MuHash3072 (item 12): MuHash's collision resistance rests on the discrete logarithm problem in its multiplicative group, which Shor's algorithm solves. It is used for statistics and an index, not consensus. (CWE-327)
+- **`murmurhash3`**, MurmurHash3 (item 15): BIP37 filters leak which addresses a client watches, and a peer can make a node do costly filtering; serving them is off by default (-peerbloomfilters=0). (CWE-359)
+- **`wallet-passphrase-kdf`**, SHA-512 iterated (EVP_BytesToKey) (item 16): Iterated SHA-512 isn't memory-hard, so guessing passphrases parallelizes well on GPUs and ASICs, and a wallet encrypted on a slow machine gets fewer rounds. A strong passphrase is the defence. (CWE-916)
+- **`rpcauth-hmac`**, HMAC-SHA-256 (item 17): One HMAC per guess makes a stolen rpcauth line cheap to attack offline; it is safe only with random passwords such as the 256-bit ones rpcauth.py makes. (CWE-916)
 - **`bip324-transport`**, BIP324 v2 P2P transport (item 1): Connections are encrypted but peers aren't authenticated, so an active man in the middle can still relay (and read) traffic; BIP324 defeats passive observers and cheap tampering. (CWE-306)
-- **`v1-transport`**, Bitcoin P2P v1 transport (item 21): Anyone on the path can read and alter v1 traffic, and see which transactions a node relays first. (CWE-319)
-- **`git-sha1`**, SHA-1 (item 12): SHA-1 collisions are practical. Tree-SHA512 lines and signed commits protect the release's source; git commits pinned elsewhere rest on SHA-1 with collision detection. (CWE-328)
-- **`apple-code-signature`**, RSA-PKCS1-1.5-SHA256-2048 (item 10): Apple's timestamp tokens on these signatures are signed with a SHA-1 digest (Timestamp Signer ST01 and ST02). It is Apple's service; the code signature itself uses SHA-256. (CWE-328)
-- **`zmq-null`**, ZMTP NULL mechanism (item 22): Anyone who can reach a ZMQ endpoint can subscribe; bind it to localhost or a trusted network. (CWE-306)
+- **`v1-transport`**, Bitcoin P2P v1 transport (item 22): Anyone on the path can read and alter v1 traffic, and see which transactions a node relays first. (CWE-319)
+- **`git-sha1`**, SHA-1 (item 13): SHA-1 collisions are practical. Tree-SHA512 lines and signed commits protect the release's source; git commits pinned elsewhere rest on SHA-1 with collision detection. (CWE-328)
+- **`authenticode-signature`**, RSA-PKCS1-1.5-SHA256-4096 (item 10): The installer is signed, but the executables it installs carry no signature, so once installed they can't be checked against the publisher's certificate as the zip's executables can.
+- **`apple-code-signature`**, RSA-PKCS1-1.5-SHA256-2048 (item 11): Apple's timestamp tokens on these signatures are signed with a SHA-1 digest (Timestamp Signer ST01 and ST02). It is Apple's service; the code signature itself uses SHA-256. (CWE-328)
+- **`zmq-null`**, ZMTP NULL mechanism (item 23): Anyone who can reach a ZMQ endpoint can subscribe; bind it to localhost or a trusted network. (CWE-306)
 
 ## What isn't measured
 
 These assets are in the CBOM and in the items above, but rest on source code, the binaries' symbols, constants and instructions, or build files alone: no tool saw them at work, and the signed release doesn't report them. Why, for each:
 
-- **`sha256-x86-sse4`**, SHA-256 (item 13); **`sha256-x86-avx2`**, SHA-256 (item 13): The node picks the best SHA-256 code the CPU offers, and the x86_64 machines of the runs had SHA-NI, so the SSE4.1 and AVX2 code never ran; the binaries' symbols show it is there.
+- **`sha256-x86-sse4`**, SHA-256 (item 14); **`sha256-x86-avx2`**, SHA-256 (item 14): The node picks the best SHA-256 code the CPU offers, and the x86_64 machines of the runs had SHA-NI, so the SSE4.1 and AVX2 code never ran; the binaries' symbols show it is there.
 - **`ellswift-ecdh`**, ECDH-secp256k1 (item 1); **`hkdf-sha256`**, HKDF-SHA-256 (item 1); **`chacha20-poly1305`**, ChaCha20-Poly1305 (item 1); **`chacha20`**, ChaCha20 (item 1): Parts of the v2 transport, which the runs measured as a whole (bip324-transport): a completed handshake and a session id show these worked, but no tool watched each one.
-- **`proof-of-work`**, SHA-256 (item 13); **`merkle-root`**, SHA-256 (item 13); **`taproot-tagged-hashes`**, SHA-256 (item 13); **`ripemd160`**, RIPEMD-160 (item 20); **`sha1`**, SHA-1 (item 20); **`siphash-2-4`**, SipHash-2-4 (item 14); **`siphash-1-3-uj`**, SipHash-1-3 (item 14); **`signature-cache-hash`**, SHA-256 (item 14); **`addrman-bucketing`**, SHA-256 (item 14); **`murmurhash3`**, MurmurHash3 (item 14); **`crc32c`**, CRC-32C (item 14); **`obfuscation-key`**, XOR obfuscation (item 14); **`sha512`**, SHA-512 (item 18); **`os-entropy`**, OS random number generator (item 18); **`fast-random`**, FastRandomContext (ChaCha20) (item 18); **`insecure-random`**, xoshiro256++ (item 18); **`base58check`**, SHA-256 (item 17); **`memory-cleanse`**, memory_cleanse (item 17); **`bip32-derivation`**, HMAC-SHA-512 (items 6, 17): Computed inside the node whenever it runs, for every block, message or key, but nothing the runtime collector reads through RPC or the log reports them, and no tool traced the calls; the code and the binaries' symbols and constants show them.
-- **`secp256k1-private-keys`**, secp256k1 private keys (item 5); **`secp256k1-public-keys`**, secp256k1 public keys (items 4, 6): The runs made keys and signed with them, but the collector records signatures, never key material, as scope.yaml's output policy requires.
-- **`tor-onion-service`**, Tor onion service v3 (item 2); **`onion-service-key`**, Tor onion service key (item 2); **`sha3-256`**, SHA3-256 (item 2); **`tor-control-auth`**, HMAC-SHA-256 (item 2); **`i2p-sam-session`**, I2P SAM v3.1 session (item 3); **`i2p-destination-key`**, I2P destination key (item 3): The runs were offline, on regtest without a network, so no Tor or I2P router ran; the code and the strings in the binaries show what the node asks the routers for.
-- **`chain-anchor-hashes`**, Built-in block hashes (item 13); **`assumeutxo-hashes`**, assumeutxo snapshot hashes (item 13); **`signet-challenge`**, Default signet challenge (item 7); **`seed-addresses`**, Fixed seed addresses (item 14): Constants of mainnet, testnet and signet, built into every executable; the runs used regtest, which has none of them.
-- **`maintainer-pgp-keys`**, Maintainers' PGP keys (item 8): A file in the repository, contrib/verify-commits/trusted-keys. The release collector read the tag's and commit's signatures (commit-signatures), not this list; provenance.md records that the tag's key is in it.
-- **`depends-source-hashes`**, SHA-256 (item 19): The depends system checks these hashes when it fetches sources; no build ran for this CBOM, which describes the binaries the project's Guix builds made.
-- **`authenticode-signature`**, RSA-PKCS1-1.5-SHA256-4096 (item 9); **`apple-code-signature`**, RSA-PKCS1-1.5-SHA256-2048 (item 10); **`cert-bitcoin-core-llc`**, Bitcoin Core Code Signing LLC (item 9); **`cert-digicert-g4-cs-ca`**, DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1 (item 9); **`cert-digicert-g4-root`**, DigiCert Trusted Root G4 (item 9); **`cert-sectigo-timestamping`**, Sectigo Public Time Stamping chain (item 9); **`cert-apple-developer-id`**, Developer ID Application: Bitcoin Core Code Signing Association (YZC7WH3MRU) (item 10); **`cert-apple-developer-id-ca`**, Developer ID Certification Authority (item 10); **`cert-apple-root`**, Apple Root CA (item 10); **`cert-apple-timestamping`**, Apple Timestamp Certification Authority (item 10); **`win-codesign-cert-file`**, contrib/windeploy/win-codesign.cert (item 9): Read from the signed executables and the repository. LIEF checked that each Windows signature matches its file, but no tool checked the certificate chains against Windows' or Apple's trust stores, as the operating systems do.
-- **`nsis-crc32`**, CRC-32 (item 22): The installer's self-check, in its NSIS script; the installer didn't run.
-- **`zmq-null`**, ZMTP NULL mechanism (item 22): No run configured a ZMQ endpoint.
-- **`external-signer`**, External signer (HWI) (item 5): No external signer, HWI with a hardware wallet, was attached.
-- **`qt-random`**, QRandomGenerator (item 18); **`qt-cryptographic-hash`**, QCryptographicHash (item 23): The GUI didn't run; the runs used bitcoind and bitcoin-cli.
-- **`sqlite-randomness`**, SQLite PRNG (item 18): SQLite's generator works inside the wallet database, and nothing the runs read reports it.
-- **`stack-canary-seed`**, CryptGenRandom (item 18): The Windows C runtime seeds the canary before main; the Windows run doesn't trace what happens at process start.
+- **`proof-of-work`**, SHA-256 (item 14); **`merkle-root`**, SHA-256 (item 14); **`taproot-tagged-hashes`**, SHA-256 (item 14); **`ripemd160`**, RIPEMD-160 (item 21); **`sha1`**, SHA-1 (item 21); **`siphash-2-4`**, SipHash-2-4 (item 15); **`siphash-1-3-uj`**, SipHash-1-3 (item 15); **`signature-cache-hash`**, SHA-256 (item 15); **`addrman-bucketing`**, SHA-256 (item 15); **`murmurhash3`**, MurmurHash3 (item 15); **`crc32c`**, CRC-32C (item 15); **`obfuscation-key`**, XOR obfuscation (item 15); **`sha512`**, SHA-512 (item 19); **`os-entropy`**, OS random number generator (item 19); **`fast-random`**, FastRandomContext (ChaCha20) (item 19); **`insecure-random`**, xoshiro256++ (item 19); **`base58check`**, SHA-256 (item 18); **`memory-cleanse`**, memory_cleanse (item 18); **`bip32-derivation`**, BIP32 (secp256k1) (item 7); **`hmac-sha512`**, HMAC-SHA-512 (item 18): Computed inside the node whenever it runs, for every block, message or key, but nothing the runtime collector reads through RPC or the log reports them, and no tool traced the calls; the code and the binaries' symbols and constants show them.
+- **`secp256k1-private-keys`**, secp256k1 private keys (item 6): The runs made keys and signed with them, but the collector records signatures, never key material, as scope.yaml's output policy requires.
+- **`tor-onion-service`**, Tor onion service v3 (item 3); **`onion-service-key`**, Tor onion service key (item 3); **`ed25519`**, Ed25519 (items 3, 4); **`x25519`**, X25519 (items 3, 4); **`sha3-256`**, SHA3-256 (item 3); **`tor-control-auth`**, HMAC-SHA-256 (item 3); **`i2p-sam-session`**, I2P SAM v3.1 session (item 4); **`i2p-destination-key`**, I2P destination key (item 4); **`i2p-lease-set-encryption`**, ECIES-X25519 and ElGamal-2048 (item 2); **`cjdns`**, cjdns (item 4): The runs were offline, on regtest without a network, so no Tor or I2P router and no cjdns ran; the code and the strings in the binaries show what the node asks the routers for.
+- **`chain-anchor-hashes`**, Built-in block hashes (item 14); **`assumeutxo-hashes`**, assumeutxo snapshot hashes (item 14); **`signet-challenge`**, Default signet challenge (item 8); **`seed-addresses`**, Fixed seed addresses (item 3): Constants of mainnet, testnet and signet, built into every executable; the runs used regtest, which has none of them.
+- **`maintainer-pgp-keys`**, Maintainers' PGP keys (item 9): A file in the repository, contrib/verify-commits/trusted-keys. The release collector read the tag's and commit's signatures (commit-signatures), not this list; provenance.md records that the tag's key is in it.
+- **`depends-source-hashes`**, SHA-256 (item 20): The depends system checks these hashes when it fetches sources; no build ran for this CBOM, which describes the binaries the project's Guix builds made.
+- **`authenticode-signature`**, RSA-PKCS1-1.5-SHA256-4096 (item 10); **`apple-code-signature`**, RSA-PKCS1-1.5-SHA256-2048 (item 11); **`cert-bitcoin-core-llc`**, Bitcoin Core Code Signing LLC (item 10); **`cert-digicert-g4-cs-ca`**, DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1 (item 10); **`cert-digicert-g4-root`**, DigiCert Trusted Root G4 (item 10); **`cert-sectigo-timestamping`**, Sectigo Public Time Stamping chain (item 10); **`cert-apple-developer-id`**, Developer ID Application: Bitcoin Core Code Signing Association (YZC7WH3MRU) (item 11); **`cert-apple-developer-id-ca`**, Developer ID Certification Authority (item 11); **`cert-apple-root`**, Apple Root CA (item 11); **`cert-apple-timestamping`**, Apple Timestamp Certification Authority (item 11); **`win-codesign-cert-file`**, contrib/windeploy/win-codesign.cert (item 10); **`codesign-key-windows`**, Bitcoin Core Code Signing LLC's public key (item 10); **`ca-keys-windows`**, Windows chains' CA and timestamping keys (item 10); **`codesign-key-apple`**, Developer ID Application public key (item 11); **`ca-keys-apple`**, macOS chains' CA and timestamping keys (item 11); **`x509-rsa-sha384-4096`**, RSA-PKCS1-1.5-SHA384-4096 (item 10); **`x509-rsa-sha256-4096`**, RSA-PKCS1-1.5-SHA256-4096 (item 10); **`x509-rsa-sha256-2048`**, RSA-PKCS1-1.5-SHA256-2048 (item 11); **`x509-rsa-sha1-2048`**, RSA-PKCS1-1.5-SHA1-2048 (item 11): Read from the signed executables and the repository. LIEF, in the binaries collector, checked that each Windows signature matches its file. Windows itself validated the nine Windows signatures with their chains, but by hand, outside the collectors (evidence/win64-authenticode-windows.txt), and nothing checked the macOS signatures against Apple's trust store.
+- **`nsis-crc32`**, CRC-32 (item 10): The installer's self-check, in its NSIS script; the installer was unpacked with 7-Zip, never run.
+- **`zmq-null`**, ZMTP NULL mechanism (item 23): No run configured a ZMQ endpoint.
+- **`external-signer`**, External signer (HWI) (item 6): No external signer, HWI with a hardware wallet, was attached.
+- **`qt-random`**, QRandomGenerator (item 19); **`qt-cryptographic-hash`**, QCryptographicHash (item 24): The GUI didn't run; the runs used bitcoind and bitcoin-cli.
+- **`sqlite-randomness`**, SQLite PRNG (item 19): SQLite's generator works inside the wallet database, and nothing the runs read reports it.
+- **`stack-canary-seed`**, CryptGenRandom (item 19): libssp seeds the canary before main; the Windows run doesn't trace what happens at process start.
 
 ## Terms
 
@@ -587,10 +629,13 @@ These assets are in the CBOM and in the items above, but rest on source code, th
 - **Guix:** The reproducible build system that makes Bitcoin Core's releases, so anyone can rebuild them and compare.
 - **HASH160:** RIPEMD-160 of SHA-256, which P2PKH, P2WPKH and P2SH addresses use.
 - **HKDF:** A key derivation function built on HMAC (RFC 5869).
+- **Kemeleon:** An encoding of ML-KEM public keys and ciphertexts as random-looking bytes (draft-irtf-cfrg-kemeleon), what ElligatorSwift is for secp256k1 keys.
+- **lease set:** What an I2P destination publishes so others can reach it: its tunnels and the keys to encrypt to.
 - **ML-DSA:** NIST's lattice-based post-quantum signature (FIPS 204).
 - **ML-KEM:** NIST's lattice-based post-quantum key encapsulation (FIPS 203).
 - **MuSig2:** A protocol for several signers to make one Schnorr signature together (BIP327).
 - **onion service:** A service reachable only through Tor, at an address that is its Ed25519 public key.
+- **P2MR:** Pay to Merkle root, the output type BIP 360 proposes: like Taproot, but with only script-path spends, so no public key is in the output.
 - **P2PK, P2PKH, P2WPKH, P2SH, P2WSH, P2TR:** Output types: pay to a public key, to its hash (legacy or SegWit), to a script's hash (legacy or SegWit), and Taproot, whose output holds a public key.
 - **PSBT:** Partially Signed Bitcoin Transaction, a format for passing a transaction between signers.
 - **regtest:** A private test chain where blocks can be mined at will, as the runtime collector does.
@@ -605,6 +650,6 @@ These assets are in the CBOM and in the items above, but rest on source code, th
 
 ## How this report is made
 
-Made by cbom-tools' `report.py` from the CBOM, `v32.1/cbom.cdx.json` (urn:uuid:e588912a-c31f-51bb-9edb-355ed1d6b0b9), which describes commit `f0de87f` (tag v32.1) and its 8 builds, and from `v32.1/migration.yaml`. The summary, `v32.1/summary.md`, is written by people; this report is generated.
+Made by cbom-tools' `report.py` from the CBOM, `v32.1/cbom.cdx.json` (urn:uuid:ffe0a614-287f-57b4-8b3d-2baade198410), which describes commit `f0de87f` (tag v32.1) and its 8 builds, and from `v32.1/migration.yaml`. The summary, `v32.1/summary.md`, is written by people; this report is generated.
 
 `python report.py --project v32.1`, in cbom-tools, writes it from `v32.1/cbom.cdx.json` and `v32.1/migration.yaml`; `check.py` fails when it is out of date. The levels are `levels.yaml`'s, each cited there to its sources, NIST's first; the evidence is the CBOM's; the items, the reasons for what isn't measured and the terms are `migration.yaml`'s, which people review.

@@ -8,18 +8,27 @@
 #
 #   classical  bits of security against classical attacks.
 #   quantum    NIST's security category against quantum attacks, 0 to 5:
-#              0 meets none (Shor's algorithm breaks RSA, elliptic curves
-#              and discrete logarithms); 1, 3 and 5 are as hard as finding
-#              an AES-128, AES-192 or AES-256 key; 2 and 4 as a SHA-256 or
-#              SHA-384 collision.
+#              0 meets none; 1, 3 and 5 are as hard as finding an AES-128,
+#              AES-192 or AES-256 key; 2 and 4 as a SHA-256 or SHA-384
+#              collision.
+#   shor       true where Shor's algorithm breaks it: RSA, elliptic curves,
+#              discrete logarithms. Category 0 alone doesn't say so, since
+#              RIPEMD-160's and SHA-1's collisions meet no category either,
+#              for classical reasons; select on shor to list what a quantum
+#              computer breaks.
 #   sources    keys of `sources` below.
 #   note       why, where the number needs it.
+#   unrated    instead of the above, why no source rates it.
 #
-# Hashes are rated by collision resistance wherever an attacker could
-# choose both inputs, including pinned downloads, so SHA-256 is 128 bits and
-# category 2 throughout; its preimage strength (256 bits, category 5) is in
-# the notes where a use relies on it alone.
-#   unrated    instead of the three above, why no source rates it.
+# The levels rate the algorithm as the asset uses it (its parameters, its
+# key), not how much the use relies on it: base58check's 4-byte checksum
+# and the onion address's 2-byte one get SHA-256's and SHA3-256's levels,
+# and their notes say the use relies on neither. So every component named
+# SHA-256 carries the same levels. Hashes are rated by collision
+# resistance, as an attacker could choose both inputs of most uses,
+# including pinned downloads: SHA-256 is 128 bits and category 2
+# throughout; its preimage strength (256 bits, category 5, IR 8547's Table
+# 8) is in the notes where a use relies on it alone.
 
 sources:
   sp800-57: NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5
@@ -28,12 +37,16 @@ sources:
   sec2: SECG, SEC 2 Recommended Elliptic Curve Domain Parameters, version 2.0 (2010), section 2.4.1, secp256k1 at 128 bits of strength, https://www.secg.org/sec2-v2.pdf
   shattered: Stevens et al., The first collision for full SHA-1, CRYPTO 2017, about 2^63 SHA-1 computations, https://shattered.io
   rfc8439: IETF RFC 8439, ChaCha20 and Poly1305 for IETF Protocols (2018), section 4 (security considerations), https://www.rfc-editor.org/rfc/rfc8439
+  poly1305: D. J. Bernstein, The Poly1305-AES message-authentication code, FSE 2005, a forgery succeeds with probability at most 8*ceil(L/16)/2^106 for messages of L bytes, https://cr.yp.to/mac/poly1305-20050329.pdf
+  fips186-5: NIST FIPS 186-5, Digital Signature Standard (2023), section 7 (EdDSA; Ed25519 gives about 128 bits of security), https://doi.org/10.6028/NIST.FIPS.186-5
+  rfc7748: IETF RFC 7748, Elliptic Curves for Security (2016), section 4.1 (Curve25519, about 128 bits of security), https://www.rfc-editor.org/rfc/rfc7748
 
 levels:
   # ── secp256k1: signatures and key exchange ───────────────────────────────
   ecdsa-verify:
     classical: 128
     quantum: 0
+    shor: true
     sources: [sec2, sp800-57, ir8547]
     note: >-
       A 256-bit curve: SP 800-57 rates elliptic curve keys of 256 to 383
@@ -43,28 +56,34 @@ levels:
   schnorr-verify:
     classical: 128
     quantum: 0
+    shor: true
     sources: [sec2, sp800-57, ir8547]
     note: The same curve and the same discrete logarithm as ECDSA.
   ecdsa-sign:
     classical: 128
     quantum: 0
+    shor: true
     sources: [sec2, sp800-57, ir8547]
   schnorr-sign:
     classical: 128
     quantum: 0
+    shor: true
     sources: [sec2, sp800-57, ir8547]
   musig2:
     classical: 128
     quantum: 0
+    shor: true
     sources: [sec2, sp800-57, ir8547]
     note: The aggregate key is an ordinary secp256k1 key, as weak against Shor's algorithm as any other.
   message-signing:
     classical: 128
     quantum: 0
+    shor: true
     sources: [sec2, sp800-57, ir8547]
   ellswift-ecdh:
     classical: 128
     quantum: 0
+    shor: true
     sources: [sec2, sp800-57, ir8547]
     note: >-
       Ephemeral keys give forward secrecy against classical attackers
@@ -112,24 +131,29 @@ levels:
     quantum: 2
     sources: [sp800-57, categories]
   proof-of-work:
-    unrated: >-
-      Proof of work isn't a security level: it is a cost per block, set by
-      the difficulty. Grover's algorithm would at most speed up a quantum
-      miner quadratically, at a scale far from today's machines.
+    classical: 128
+    quantum: 2
+    sources: [sp800-57, categories, ir8547]
+    note: >-
+      Double SHA-256's levels. Proof of work doesn't rely on them: its
+      security is a cost per block, set by the difficulty, and Grover's
+      algorithm would at most speed up a quantum miner quadratically, at a
+      scale far from today's machines.
   ripemd160:
     classical: 80
     quantum: 0
-    sources: [sp800-57, categories]
+    sources: [sp800-57, categories, ir8547]
     note: >-
-      A 160-bit hash gives 80-bit collision resistance, below every
-      category; addresses of a single owner rely on preimage resistance,
-      160 bits, which Grover's algorithm halves to about 80 (above
-      AES-128's 64).
+      A 160-bit hash: 80-bit collision resistance, which meets no
+      category (IR 8547's Table 8 rates SHA-1, also 160 bits, below
+      category 1 for collisions). Addresses of a single owner rely on
+      preimage resistance, 160 bits, which Table 8 puts at category 1 for
+      SHA-1; the rating follows collisions, as for every hash here.
   sha1:
     classical: 63
     quantum: 0
-    sources: [sp800-57, shattered]
-    note: SHA-1's collisions cost about 2^63 (SP 800-57 says under 80 bits).
+    sources: [sp800-57, shattered, ir8547]
+    note: SHA-1's collisions cost about 2^63 (SP 800-57 says under 80 bits; IR 8547's Table 8, below category 1).
 
   # ── Non-consensus hashing ────────────────────────────────────────────────
   siphash-2-4:
@@ -159,6 +183,7 @@ levels:
   muhash3072:
     classical: 128
     quantum: 0
+    shor: true
     sources: [sp800-57, ir8547]
     note: >-
       Collision resistance reduces to discrete logarithms modulo a
@@ -179,9 +204,9 @@ levels:
       against it.
   sha512:
     classical: 256
-    quantum: 4
-    sources: [sp800-57, categories]
-    note: SHA-512's collision resistance, 256 bits, at least as hard as the SHA-384 collision that defines category 4.
+    quantum: 5
+    sources: [sp800-57, categories, ir8547]
+    note: SHA-512's collision resistance, 256 bits, which IR 8547's Table 8 puts at category 5.
   os-entropy:
     unrated: The operating system's generator, which the CBOM can't see into; Grover's algorithm is the only quantum help against it.
   hardware-rng:
@@ -197,15 +222,27 @@ levels:
 
   # ── Keys and signing ─────────────────────────────────────────────────────
   bip32-derivation:
+    classical: 128
+    quantum: 0
+    shor: true
+    sources: [sec2, sp800-57, ir8547]
+    note: >-
+      Child keys are their parent plus a tweak, a point addition on
+      secp256k1 for public keys, so the scheme is as strong as secp256k1:
+      an xpub gives every non-hardened public key below it, and Shor's
+      algorithm their private keys. Classically, a leaked xpub with one
+      non-hardened child private key gives the parent private key. The
+      HMAC inside is hmac-sha512.
+  hmac-sha512:
     classical: 256
     quantum: 5
     sources: [sp800-57, categories]
-    note: >-
-      HMAC-SHA512 keyed by a 256-bit chain code. The keys it derives are
-      secp256k1 keys, broken by Shor's algorithm; and a leaked xpub with
-      one child private key reveals the parent private key.
+    note: HMAC-SHA512 keyed by a 256-bit chain code; Grover's algorithm leaves a key search as hard as AES-256's.
   base58check:
-    unrated: A 4-byte checksum against typing errors; nothing relies on it for security.
+    classical: 128
+    quantum: 2
+    sources: [sp800-57, categories, ir8547]
+    note: Double SHA-256's levels. Base58Check keeps only 4 bytes of it, a checksum against typing errors that nothing relies on for security.
   memory-cleanse:
     unrated: Memory hygiene, not an algorithm with a strength.
 
@@ -239,8 +276,15 @@ levels:
   chacha20-poly1305:
     classical: 256
     quantum: 5
-    sources: [rfc8439, categories]
-    note: A 256-bit key; a quantum key search is as hard as for AES-256. Poly1305's forgery bound is per message.
+    sources: [rfc8439, poly1305, categories]
+    note: >-
+      The levels are the 256-bit key's, which rate confidentiality: a
+      quantum key search is as hard as for AES-256. Integrity rests on
+      Poly1305's 128-bit tag, and is lower: each forged packet succeeds
+      with probability at most 8*ceil(L/16)/2^106 for L bytes, about
+      2^-85 for BIP324's largest (4 MB) message. Each try has to go to
+      the receiving node, which drops the connection when a packet fails,
+      so a quantum computer doesn't help.
   chacha20:
     classical: 256
     quantum: 5
@@ -251,13 +295,73 @@ levels:
   sha3-256:
     classical: 128
     quantum: 2
-    sources: [sp800-57, categories]
-    note: A checksum in onion addresses; the address's security is Tor's Ed25519 key.
+    sources: [sp800-57, categories, ir8547]
+    note: >-
+      SHA3-256's levels (IR 8547's Table 8). Onion addresses keep 2 bytes
+      of it, a checksum against typing errors that nothing relies on for
+      security; the address's security is Tor's Ed25519 key (ed25519).
   tor-control-auth:
     classical: 256
     quantum: 5
     sources: [sp800-57, categories]
-    note: HMAC-SHA256 keyed by Tor's 32-byte random cookie.
+    note: >-
+      With SAFECOOKIE, HMAC-SHA256 keyed by Tor's 32-byte random cookie.
+      With HASHEDPASSWORD (-torpassword) the node sends the password
+      itself over the local connection, so that method is only as strong
+      as the password, and anyone who can read the connection has it.
+  ed25519:
+    classical: 128
+    quantum: 0
+    shor: true
+    sources: [fips186-5, ir8547]
+    note: >-
+      EdDSA on a 255-bit curve, which IR 8547's Table 2 deprecates after
+      2030 and disallows after 2035. An onion address is the public key,
+      so anyone who knows it can attack the key.
+  x25519:
+    classical: 128
+    quantum: 0
+    shor: true
+    sources: [rfc7748, ir8547]
+    note: Diffie-Hellman on Curve25519; recorded traffic can be decrypted once Shor's algorithm runs (IR 8547's Table 4).
+  i2p-lease-set-encryption:
+    classical: 112
+    quantum: 0
+    shor: true
+    sources: [sp800-57, rfc7748, ir8547]
+    note: >-
+      The weaker of the two types the node accepts: ElGamal over a
+      2048-bit group, which SP 800-57 rates at 112 bits as it does
+      finite-field Diffie-Hellman of that size. ECIES-X25519 alone would
+      give 128. Shor's algorithm breaks both.
+
+  # ── Trust anchors: the certificates' signatures ─────────────────────────
+  x509-rsa-sha384-4096:
+    classical: 128
+    quantum: 0
+    shor: true
+    sources: [sp800-57, ir8547]
+    note: RSA-4096, rated at the 3072-bit row (SP 800-57 has none for 4096).
+  x509-rsa-sha256-4096:
+    classical: 128
+    quantum: 0
+    shor: true
+    sources: [sp800-57, ir8547]
+    note: RSA-4096, rated at the 3072-bit row (SP 800-57 has none for 4096).
+  x509-rsa-sha256-2048:
+    classical: 112
+    quantum: 0
+    shor: true
+    sources: [sp800-57, ir8547]
+  x509-rsa-sha1-2048:
+    classical: 63
+    quantum: 0
+    shor: true
+    sources: [sp800-57, shattered, ir8547]
+    note: >-
+      SHA-1 caps a signature over it at SHA-1's collision cost, about
+      2^63. Nothing rests on this one: it is a root's signature on itself,
+      and macOS trusts the root by its place in the store.
 
   # ── Supply chain ─────────────────────────────────────────────────────────
   release-sha256sums:
@@ -279,28 +383,37 @@ levels:
       anyone else, second-preimage resistance applies: 256 bits, category 5
       (IR 8547, Table 8).
   release-pgp-signatures:
-    classical: 128
+    classical: 112
     quantum: 0
+    shor: true
     sources: [sp800-57, ir8547]
     note: >-
-      The weakest builder key is RSA-3072 (128 bits); the RSA-4096 keys
-      are somewhat stronger, but SP 800-57 has no row between 3072 (128)
-      and 7680 (192). Shor's algorithm breaks all of them.
+      The weakest key that signed v32.1 is RSA-3072 (128 bits), but the
+      weakest a verifier accepts is RSA-2048 (112): Oliver Gugger's key
+      still holds an RSA-2048 signing subkey, expired in 2021, and GnuPG
+      accepts a signature from it dated before then, as verify-binaries
+      does with a warning (evidence/expired-subkey-test.txt). Whoever
+      factors that subkey can forge one builder's signature; the default
+      threshold of three signatures needs two more, from keys of at least
+      3072 bits. Shor's algorithm breaks all of them.
   commit-signatures:
     classical: 128
     quantum: 0
+    shor: true
     sources: [sp800-57, ir8547]
     note: RSA-4096, rated at the 3072-bit row (SP 800-57 has none for 4096).
   authenticode-signature:
     classical: 128
     quantum: 0
+    shor: true
     sources: [sp800-57, ir8547]
     note: RSA-4096 with SHA-256, rated at the 3072-bit row; NIST deprecates RSA signatures after 2030 and disallows them after 2035 (IR 8547).
   apple-code-signature:
     classical: 112
     quantum: 0
+    shor: true
     sources: [sp800-57, ir8547]
-    note: RSA-2048, Apple's Developer ID key size; IR 8547 deprecates 112-bit RSA after 2030.
+    note: RSA-2048, Apple's Developer ID key size; IR 8547 deprecates RSA after 2030 at every size.
   git-sha1:
     classical: 63
     quantum: 0
@@ -316,6 +429,9 @@ levels:
   qt-random:
     unrated: Qt's generator, seeded by the operating system; Bitcoin Core doesn't use it.
   qt-cryptographic-hash:
-    unrated: Several hashes inside Qt (MD4, MD5, SHA-1, SHA-2, BLAKE2) for its own names and caches; nothing of Bitcoin Core's rests on them.
+    unrated: >-
+      Several hashes inside Qt (MD4, MD5, SHA-1, SHA-2, SHA-3 and Keccak,
+      BLAKE2b and BLAKE2s) for its own names and caches, so no one level;
+      nothing of Bitcoin Core's rests on them.
   sqlite-randomness:
     unrated: SQLite's internal generator for temporary names; nothing secret depends on it.

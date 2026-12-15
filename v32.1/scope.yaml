@@ -218,6 +218,9 @@ code:
     - depends/packages/*.mk
     - depends/hosts/*.mk
     - depends/builders/*.mk
+    # Patches depends applies to the dependencies, which can switch their
+    # cryptography on or off (zeromq's builtin_sha1.patch does).
+    - depends/patches/**
     # The release process: Guix builds, code signing, attestations.
     - contrib/guix/**
     - contrib/macdeploy/**
