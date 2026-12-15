@@ -15,21 +15,11 @@
 | Release checksums and signatures read (`findings/release.json`) | Done |
 | Release binaries run on regtest (`findings/runtime.json`) | Done for 5 of 8 builds: x86_64, aarch64, ARM and RISC-V Linux, and Windows. POWER and macOS can't run here. |
 | Decisions: [inventory.yaml](inventory.yaml), [checklist.yaml](checklist.yaml), [levels.yaml](levels.yaml), [migration.yaml](migration.yaml) | Drafted, for review |
-| [cbom.cdx.json](cbom.cdx.json) and [builds/](builds/) | Generated; `check.py --strict` passes |
+| [cbom.cdx.json](cbom.cdx.json) and [builds/](builds/) | Generated; the completeness check passes |
 | [report.md](report.md) | Generated, for review |
 | UTXO exposure analysis ([scripts/utxo-exposure](../scripts/utxo-exposure/)) | To do |
 | External review | To do |
 
-To regenerate, from this repository's root, with `bitcoin` and `cbom-tools` beside it, and
-cbom-tools' virtual environment for the collectors that need LIEF (its README says what each
-needs):
-
-```
-python ../cbom-tools/collectors/code.py --project v32.1
-../cbom-tools/.venv/Scripts/python ../cbom-tools/collectors/binaries.py --project v32.1
-../cbom-tools/.venv/Scripts/python ../cbom-tools/collectors/release.py --project v32.1
-../cbom-tools/.venv/Scripts/python ../cbom-tools/collectors/runtime.py --project v32.1
-python ../cbom-tools/build.py --project v32.1
-python ../cbom-tools/report.py --project v32.1
-python ../cbom-tools/check.py --project v32.1 --strict
-```
+The CBOM and the report are generated with Transilvania Quantum's own tools, which are not
+published; [METHOD.md](../METHOD.md) describes the method, and [findings/](findings/) holds the raw
+evidence the CBOM cites.

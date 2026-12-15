@@ -4,7 +4,7 @@ A Cryptography Bill of Materials (CBOM) for [Bitcoin Core](https://github.com/bi
 with a post-quantum readiness report.
 
 **Author:** Sorin Boloș, [Transilvania Quantum](https://transilvania-quantum.com), Cluj-Napoca, Romania
-**Contact:** sorin.bolos@transilvania-quantum.com
+**Contact:** [transilvania-quantum.com](https://transilvania-quantum.com)
 
 Each analysed release has its own folder, pinned to a signed tag and commit hash. A CBOM lists
 every algorithm, protocol, key and certificate the release uses, where each is used, what it

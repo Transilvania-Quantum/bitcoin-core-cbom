@@ -650,6 +650,6 @@ These assets are in the CBOM and in the items above, but rest on source code, th
 
 ## How this report is made
 
-Made by cbom-tools' `report.py` from the CBOM, `v32.1/cbom.cdx.json` (urn:uuid:ffe0a614-287f-57b4-8b3d-2baade198410), which describes commit `f0de87f` (tag v32.1) and its 8 builds, and from `v32.1/migration.yaml`. The summary, `v32.1/summary.md`, is written by people; this report is generated.
+Made by cbom-tools' `report.py` from the CBOM, `v32.1/cbom.cdx.json` (urn:uuid:fcf5c418-5fa2-5332-99f6-32fc8dda3712), which describes commit `f0de87f` (tag v32.1) and its 8 builds, and from `v32.1/migration.yaml`. The summary, `v32.1/summary.md`, is written by people; this report is generated.
 
 `python report.py --project v32.1`, in cbom-tools, writes it from `v32.1/cbom.cdx.json` and `v32.1/migration.yaml`; `check.py` fails when it is out of date. The levels are `levels.yaml`'s, each cited there to its sources, NIST's first; the evidence is the CBOM's; the items, the reasons for what isn't measured and the terms are `migration.yaml`'s, which people review.

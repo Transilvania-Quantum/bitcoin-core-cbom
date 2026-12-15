@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:abb9f61c-f5aa-567a-9bdc-bf8a6ae044cf",
+  "serialNumber": "urn:uuid:aceaa968-5786-59e6-9487-4beab2c6bc16",
   "version": 1,
   "metadata": {
     "timestamp": "2026-12-14T00:00:00Z",
@@ -113,8 +113,7 @@
     },
     "authors": [
       {
-        "name": "Sorin Boloș",
-        "email": "sorin.bolos@transilvania-quantum.com"
+        "name": "Sorin Boloș"
       }
     ],
     "component": {

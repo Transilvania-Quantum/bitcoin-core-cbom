@@ -1,6 +1,6 @@
 # Bitcoin Core 32.1: post-quantum readiness, summary
 
-**Sorin Boloș, Transilvania Quantum** · sorin.bolos@transilvania-quantum.com · [transilvania-quantum.com](https://transilvania-quantum.com)
+**Sorin Boloș, Transilvania Quantum** · [transilvania-quantum.com](https://transilvania-quantum.com)
 15 December 2026 · Draft for review, revised after a first review · TLP:CLEAR · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 This summary is written for people. The [detailed report](report.md), and the CBOM it rests on, are generated from reviewed decision files and the collected evidence; [METHOD.md](../METHOD.md) explains how.

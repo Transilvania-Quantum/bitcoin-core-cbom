@@ -120,5 +120,7 @@ leaves out, or the report is out of date. `report.py` writes `report.md` from th
 
 ## Reproducing
 
-From this repository's root, with the Bitcoin Core source checked out at the pinned commit and
-cbom-tools beside it, each release folder's `README.md` lists the commands in order.
+The tools are Transilvania Quantum's own and are not published; what they produce is. Each
+release folder's `findings/` holds every finding the CBOM cites, by file and line in the Bitcoin
+Core source or by path in the release, so each piece of evidence can be checked against the
+source at the pinned commit and the signed release files.
