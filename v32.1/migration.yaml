@@ -84,9 +84,11 @@ items:
       today, for three reasons. What a recording would reveal is relay
       timing, not secrets or coins. An observer who runs many nodes learns
       the same timing today without breaking anything, by being one of a
-      node's peers, so v2's protection of it is partial already. And no
-      post-quantum design for BIP324 has been written yet: it needs a BIP,
-      review and both ends upgraded.
+      node's peers, so v2's protection of it is partial already. And there
+      is no post-quantum BIP for it yet: the design discussion opened on
+      the bitcoin-dev list in May 2026 ("A Post-Quantum Path for BIP 324",
+      Olaoluwa Osuntokun), and a BIP, review and both ends upgraded are
+      still ahead.
     owner: >-
       Bitcoin Core's developers, with a BIP that changes or replaces
       BIP324. It needs no soft fork: both ends negotiate the transport,
@@ -98,9 +100,14 @@ items:
       size (an ML-KEM-768 public key is 1184 bytes and its ciphertext
       1088, against 64 bytes per side now) and keeping it
       indistinguishable from random bytes, as ElligatorSwift does for
-      secp256k1 keys. ML-KEM's own encodings aren't; Kemeleon
-      (draft-irtf-cfrg-kemeleon, an IRTF CFRG draft) encodes ML-KEM keys
-      and ciphertexts as random-looking bytes, at some cost in size.
+      secp256k1 keys. ML-KEM's own encodings aren't. The bitcoin-dev
+      discussion weighs a hybrid against a pure ML-KEM exchange, and two
+      ways to keep the bytes random-looking: run ML-KEM inside the v2
+      channel once it is established, at the cost of a round trip, so a
+      classical observer sees only ciphertext; or encode the ML-KEM keys
+      and ciphertexts so they look random, as Kemeleon
+      (draft-irtf-cfrg-kemeleon, an IRTF CFRG draft) does, at some cost in
+      size.
   - id: tor
     group: key-exchange
     status: theirs
