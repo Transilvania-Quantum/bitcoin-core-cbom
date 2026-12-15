@@ -3,6 +3,7 @@ message: "If you use this work, please cite it as below."
 type: dataset
 title: "Bitcoin Core 32.1: Cryptography Bill of Materials and post-quantum readiness report"
 version: "v32.1-draft1"
+doi: 10.5281/zenodo.25237383
 date-released: 2026-12-15
 authors:
   - family-names: "Boloș"

@@ -1,5 +1,7 @@
 # Bitcoin Core CBOM
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25237383.svg)](https://doi.org/10.5281/zenodo.25237383)
+
 **Every piece of cryptography in Bitcoin Core 32.1, and what a quantum computer would break.**
 A Cryptography Bill of Materials (CBOM) for [Bitcoin Core](https://github.com/bitcoin/bitcoin)
 32.1, built from its source, all eight release builds, their release signatures and five of the
