@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: dataset
+title: "Bitcoin Core 32.1: Cryptography Bill of Materials and post-quantum readiness report"
+version: "v32.1-draft1"
+date-released: 2026-12-15
+authors:
+  - family-names: "Boloș"
+    given-names: "Sorin"
+    affiliation: "Transilvania Quantum"
+license: CC-BY-4.0
+repository-code: "https://github.com/Transilvania-Quantum/bitcoin-core-cbom"
+url: "https://github.com/Transilvania-Quantum/bitcoin-core-cbom"
+abstract: >-
+  A Cryptography Bill of Materials (CycloneDX 1.7) for Bitcoin Core 32.1, built from its source,
+  its eight release builds, their release signatures and five of the builds running on regtest,
+  with a post-quantum readiness report: what each piece of cryptography protects, what a quantum
+  computer would break, and who can change it.
+keywords:
+  - bitcoin
+  - bitcoin-core
+  - cbom
+  - cyclonedx
+  - cryptographic inventory
+  - post-quantum cryptography

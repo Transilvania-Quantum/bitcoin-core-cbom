@@ -1,0 +1,49 @@
+name: Correction or comment
+description: Something in the CBOM, the report or the summary is wrong, missing or unclear.
+title: "[v32.1] "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Thanks for reviewing. A vulnerability in Bitcoin Core itself doesn't belong here: report it
+        privately to the Bitcoin Core project, as its SECURITY.md explains.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of issue is it?
+      options:
+        - A factual error
+        - Cryptography the CBOM misses
+        - A wrong security level or classification
+        - Evidence that doesn't support the asset
+        - Unclear wording
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: The file and section, or the asset id (for example `bip324-transport`).
+      placeholder: v32.1/report.md, item 1
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong or missing
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Source lines (with the commit), a BIP, a specification or a test that shows it.
+  - type: checkboxes
+    id: not-security
+    attributes:
+      label: Disclosure
+      options:
+        - label: This isn't an undisclosed vulnerability in Bitcoin Core.
+          required: true

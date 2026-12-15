@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A vulnerability in Bitcoin Core
+    url: https://github.com/bitcoin/bitcoin/blob/master/SECURITY.md
+    about: Report it privately to the Bitcoin Core project, not here.
