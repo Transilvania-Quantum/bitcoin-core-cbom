@@ -31,15 +31,19 @@ component:
   description: Bitcoin Core, the reference implementation of the Bitcoin protocol (node, wallet, GUI and tools)
 
 # Who made the analysis, and when: the CBOM's authors, manufacturer and
-# timestamp. Its own properties use the tq:cbom namespace, as CycloneDX's
-# "internal" namespace is for properties that don't leave an organization.
+# timestamp, and the licence the CBOM is shared under (the repository's
+# LICENSE). Move the date on whenever the CBOM changes: each change is a
+# new version of it. Its own properties use the tq:cbom namespace, as
+# CycloneDX's "internal" namespace is for properties that don't leave an
+# organization.
 analysis:
-  date: 2026-12-14
+  date: 2026-12-16
   authors:
     - name: Sorin Boloș
   organization:
     name: Transilvania Quantum SRL
     url: [https://transilvania-quantum.com]
+  license: CC-BY-4.0
   properties_namespace: tq:cbom
 
 # Who may read the CBOM and the report. Bitcoin Core is public software and

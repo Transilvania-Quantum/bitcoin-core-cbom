@@ -2,7 +2,7 @@
   "surface": "code",
   "commit": "f0de87f040621468b956f01f526a43a010310501",
   "dirty": false,
-  "tools_version": "sha256:922fccc2ed60e887",
+  "tools_version": "sha256:fbb878371acac016",
   "tool": {
     "name": "semgrep",
     "version": "1.182.1",

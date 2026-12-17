@@ -6,10 +6,10 @@ Bitcoin Core 32.1. Public: TLP:CLEAR, anyone may share it.
 
 ## At a glance
 
-- **64 algorithms.** A quantum computer would break 20, 18 public-key and MuHash3072, BIP32 (secp256k1), which rests on a problem Shor's algorithm solves (NIST category 0); 3 more meet no category already, as classical attacks weaken them; 23 keep a category from 1 to 5; 18 are unrated, as no table rates them.
+- **65 algorithms.** A quantum computer would break 21, 19 public-key and MuHash3072, BIP32 (secp256k1), which rests on a problem Shor's algorithm solves (NIST category 0); 3 more meet no category already, as classical attacks weaken them; 23 keep a category from 1 to 5; 18 are unrated, as no table rates them.
 - **24 items:** 2 need a soft fork, 1 for Bitcoin Core now, 4 for Bitcoin Core later, 4 to watch, 2 someone else's, 7 already safe, 4 for the record.
-- **How the 97 assets are known:** 23 measured in action, 5 read from the signed release, 69 inferred from source code, the binaries' symbols, constants and instructions, or build files.
-- **8 builds:** 68 assets are in every build, 27 in some only ("Builds" lists them), and 2 concern the source or the release process, in no build.
+- **How the 98 assets are known:** 23 measured in action, 5 read from the signed release, 70 inferred from source code, the binaries' symbols, constants and instructions, or build files.
+- **8 builds:** 69 assets are in every build, 27 in some only ("Builds" lists them), and 2 concern the source or the release process, in no build.
 
 What to change, most exposed first:
 
@@ -46,11 +46,11 @@ The CBOM's assets for it:
 
 | Asset | What | Classical bits | Quantum category | NIST's dates | How we know | Builds |
 |---|---|---|---|---|---|---|
-| `bip324-transport` | BIP324 v2 P2P transport |  |  |  | measured, 261 pieces of evidence | all |
+| `bip324-transport` | BIP324 v2 P2P transport |  |  |  | measured, 260 pieces of evidence | all |
 | `ellswift-ecdh` | ECDH-secp256k1 | 128 | 0 | deprecated after 2030, disallowed after 2035 | inferred, 100 pieces of evidence | all |
 | `hkdf-sha256` | HKDF-SHA-256 | 256 | 5 |  | inferred, 35 pieces of evidence | all |
-| `chacha20-poly1305` | ChaCha20-Poly1305 | 256 | 5 |  | inferred, 102 pieces of evidence | all |
-| `chacha20` | ChaCha20 | 256 | 5 |  | inferred, 276 pieces of evidence | all |
+| `chacha20-poly1305` | ChaCha20-Poly1305 | 256 | 5 |  | inferred, 97 pieces of evidence | all |
+| `chacha20` | ChaCha20 | 256 | 5 |  | inferred, 270 pieces of evidence | all |
 
 ### 2. The encryption the node asks for its I2P lease sets
 
@@ -66,7 +66,8 @@ The CBOM's assets for it:
 
 | Asset | What | Classical bits | Quantum category | NIST's dates | How we know | Builds |
 |---|---|---|---|---|---|---|
-| `i2p-lease-set-encryption` | ECIES-X25519 and ElGamal-2048 (I2P encryption types 4 and 0) | 112 | 0 | deprecated after 2030, disallowed after 2035 | inferred, 38 pieces of evidence | all |
+| `i2p-lease-set-ecies-x25519` | ECIES-X25519 (I2P encryption type 4) | 128 | 0 | deprecated after 2030, disallowed after 2035 | inferred, 38 pieces of evidence | all |
+| `i2p-lease-set-elgamal` | ElGamal-2048 (I2P encryption type 0) | 112 | 0 | deprecated after 2030, disallowed after 2035 | inferred, 38 pieces of evidence | all |
 
 ### 3. Connections over Tor, and the node's onion service
 
@@ -86,7 +87,7 @@ The CBOM's assets for it:
 | `onion-service-key` | Tor onion service key |  |  |  | inferred, 33 pieces of evidence | all |
 | `ed25519` | Ed25519 (Ed25519) | 128 | 0 | deprecated after 2030, disallowed after 2035 | inferred, 71 pieces of evidence | all |
 | `x25519` | X25519 (X25519) | 128 | 0 | deprecated after 2030, disallowed after 2035 | inferred, 38 pieces of evidence | all |
-| `sha3-256` | SHA3-256 | 128 | 2 |  | inferred, 132 pieces of evidence | all |
+| `sha3-256` | SHA3-256 | 128 | 2 |  | inferred, 129 pieces of evidence | all |
 | `tor-control-auth` | HMAC-SHA-256 | 256 | 5 |  | inferred, 154 pieces of evidence | all |
 | `seed-addresses` | Fixed seed addresses |  |  |  | inferred, 24 pieces of evidence | all |
 
@@ -104,7 +105,7 @@ The CBOM's assets for it:
 
 | Asset | What | Classical bits | Quantum category | NIST's dates | How we know | Builds |
 |---|---|---|---|---|---|---|
-| `i2p-sam-session` | I2P SAM v3.1 session |  |  |  | inferred, 106 pieces of evidence | all |
+| `i2p-sam-session` | I2P SAM v3.1 session |  |  |  | inferred, 144 pieces of evidence | all |
 | `i2p-destination-key` | I2P destination key |  |  |  | inferred, 38 pieces of evidence | all |
 | `ed25519` | Ed25519 (Ed25519) | 128 | 0 | deprecated after 2030, disallowed after 2035 | inferred, 71 pieces of evidence | all |
 | `x25519` | X25519 (X25519) | 128 | 0 | deprecated after 2030, disallowed after 2035 | inferred, 38 pieces of evidence | all |
@@ -126,7 +127,7 @@ The CBOM's assets for it:
 
 | Asset | What | Classical bits | Quantum category | NIST's dates | How we know | Builds |
 |---|---|---|---|---|---|---|
-| `ecdsa-verify` | ECDSA-secp256k1 | 128 | 0 | deprecated after 2030, disallowed after 2035 | measured, 155 pieces of evidence | all |
+| `ecdsa-verify` | ECDSA-secp256k1 | 128 | 0 | deprecated after 2030, disallowed after 2035 | measured, 154 pieces of evidence | all |
 | `schnorr-verify` | BIP340 Schnorr (secp256k1) | 128 | 0 | deprecated after 2030, disallowed after 2035 | measured, 117 pieces of evidence | all |
 | `secp256k1-public-keys` | secp256k1 public keys |  |  |  | measured, 141 pieces of evidence | all |
 
@@ -144,12 +145,12 @@ The CBOM's assets for it:
 
 | Asset | What | Classical bits | Quantum category | NIST's dates | How we know | Builds |
 |---|---|---|---|---|---|---|
-| `ecdsa-sign` | ECDSA-secp256k1 | 128 | 0 | deprecated after 2030, disallowed after 2035 | measured, 101 pieces of evidence | all |
+| `ecdsa-sign` | ECDSA-secp256k1 | 128 | 0 | deprecated after 2030, disallowed after 2035 | measured, 102 pieces of evidence | all |
 | `schnorr-sign` | BIP340 Schnorr (secp256k1) | 128 | 0 | deprecated after 2030, disallowed after 2035 | measured, 117 pieces of evidence | all |
 | `musig2` | MuSig2 | 128 | 0 | deprecated after 2030, disallowed after 2035 | measured, 386 pieces of evidence | all |
 | `psbt` | PSBT |  |  |  | measured, 5 pieces of evidence | all |
 | `external-signer` | External signer (HWI) |  |  |  | inferred, 34 pieces of evidence | all |
-| `secp256k1-private-keys` | secp256k1 private keys |  |  |  | inferred, 469 pieces of evidence | all |
+| `secp256k1-private-keys` | secp256k1 private keys |  |  |  | inferred, 467 pieces of evidence | all |
 
 ### 7. Public keys the wallet reveals before a coin is spent
 
@@ -270,7 +271,7 @@ The CBOM's assets for it:
 
 | Asset | What | Classical bits | Quantum category | NIST's dates | How we know | Builds |
 |---|---|---|---|---|---|---|
-| `muhash3072` | MuHash3072 | 128 | 0 |  | measured, 129 pieces of evidence | all |
+| `muhash3072` | MuHash3072 | 128 | 0 |  | measured, 118 pieces of evidence | all |
 
 ### 13. Git's SHA-1 object ids
 
@@ -302,12 +303,12 @@ The CBOM's assets for it:
 
 | Asset | What | Classical bits | Quantum category | NIST's dates | How we know | Builds |
 |---|---|---|---|---|---|---|
-| `sha256` | SHA-256 | 128 | 2 |  | measured, 337 pieces of evidence | all |
+| `sha256` | SHA-256 | 128 | 2 |  | measured, 335 pieces of evidence | all |
 | `sha256-x86-sse4` | SHA-256 | 128 | 2 |  | inferred, 42 pieces of evidence | x86_64-linux-gnu, x86_64-w64-mingw32, x86_64-apple-darwin |
 | `sha256-x86-avx2` | SHA-256 | 128 | 2 |  | inferred, 22 pieces of evidence | x86_64-linux-gnu, x86_64-w64-mingw32, x86_64-apple-darwin |
 | `sha256-x86-shani` | SHA-256 | 128 | 2 |  | measured, 70 pieces of evidence | x86_64-linux-gnu, x86_64-w64-mingw32, x86_64-apple-darwin |
 | `sha256-arm-shani` | SHA-256 | 128 | 2 |  | measured, 45 pieces of evidence | aarch64-linux-gnu, arm64-apple-darwin |
-| `sha256d` | SHA-256 | 128 | 2 |  | measured, 106 pieces of evidence | all |
+| `sha256d` | SHA-256 | 128 | 2 |  | measured, 105 pieces of evidence | all |
 | `proof-of-work` | SHA-256 | 128 | 2 |  | inferred, 78 pieces of evidence | all |
 | `merkle-root` | SHA-256 | 128 | 2 |  | inferred, 215 pieces of evidence | all |
 | `taproot-tagged-hashes` | SHA-256 | 128 | 2 |  | inferred, 393 pieces of evidence | all |
@@ -328,14 +329,14 @@ The CBOM's assets for it:
 
 | Asset | What | Classical bits | Quantum category | NIST's dates | How we know | Builds |
 |---|---|---|---|---|---|---|
-| `siphash-2-4` | SipHash-2-4 | unrated | unrated |  | inferred, 403 pieces of evidence | all |
-| `siphash-1-3-uj` | SipHash-1-3 | unrated | unrated |  | inferred, 72 pieces of evidence | all |
+| `siphash-2-4` | SipHash-2-4 | unrated | unrated |  | inferred, 400 pieces of evidence | all |
+| `siphash-1-3-uj` | SipHash-1-3 | unrated | unrated |  | inferred, 70 pieces of evidence | all |
 | `signature-cache-hash` | SHA-256 | 128 | 2 |  | inferred, 9 pieces of evidence | all |
 | `addrman-bucketing` | SHA-256 | 128 | 2 |  | inferred, 10 pieces of evidence | all |
 | `block-filter-gcs` | SipHash-2-4 | unrated | unrated |  | measured, 61 pieces of evidence | all |
 | `murmurhash3` | MurmurHash3 | unrated | unrated |  | inferred, 121 pieces of evidence | all |
 | `crc32c` | CRC-32C | unrated | unrated |  | inferred, 42 pieces of evidence | all |
-| `obfuscation-key` | XOR obfuscation | unrated | unrated |  | inferred, 53 pieces of evidence | all |
+| `obfuscation-key` | XOR obfuscation | unrated | unrated |  | inferred, 51 pieces of evidence | all |
 
 ### 16. Wallet encryption
 
@@ -351,7 +352,7 @@ The CBOM's assets for it:
 
 | Asset | What | Classical bits | Quantum category | NIST's dates | How we know | Builds |
 |---|---|---|---|---|---|---|
-| `wallet-aes` | AES-256-CBC | 256 | 5 |  | measured, 358 pieces of evidence | all |
+| `wallet-aes` | AES-256-CBC | 256 | 5 |  | measured, 354 pieces of evidence | all |
 | `wallet-master-key` | Wallet master key |  |  |  | measured, 120 pieces of evidence | all |
 | `wallet-passphrase-kdf` | SHA-512 iterated (EVP_BytesToKey) | unrated | unrated |  | measured, 10 pieces of evidence | all |
 
@@ -404,8 +405,8 @@ The CBOM's assets for it:
 
 | Asset | What | Classical bits | Quantum category | NIST's dates | How we know | Builds |
 |---|---|---|---|---|---|---|
-| `rng-strong` | Bitcoin Core RNG | unrated | unrated |  | measured, 593 pieces of evidence | all |
-| `sha512` | SHA-512 | 256 | 5 |  | inferred, 127 pieces of evidence | all |
+| `rng-strong` | Bitcoin Core RNG | unrated | unrated |  | measured, 592 pieces of evidence | all |
+| `sha512` | SHA-512 | 256 | 5 |  | inferred, 125 pieces of evidence | all |
 | `os-entropy` | OS random number generator | unrated | unrated |  | inferred, 174 pieces of evidence | all |
 | `hardware-rng` | RDRAND/RDSEED | unrated | unrated |  | measured, 64 pieces of evidence | x86_64-linux-gnu, x86_64-w64-mingw32, x86_64-apple-darwin |
 | `fast-random` | FastRandomContext (ChaCha20) | unrated | unrated |  | inferred, 156 pieces of evidence | all |
@@ -445,8 +446,8 @@ The CBOM's assets for it:
 
 | Asset | What | Classical bits | Quantum category | NIST's dates | How we know | Builds |
 |---|---|---|---|---|---|---|
-| `ripemd160` | RIPEMD-160 | 80 | 0 |  | inferred, 110 pieces of evidence | all |
-| `sha1` | SHA-1 | 63 | 0 | retired by the end of 2030 | inferred, 113 pieces of evidence | all |
+| `ripemd160` | RIPEMD-160 | 80 | 0 |  | inferred, 108 pieces of evidence | all |
+| `sha1` | SHA-1 | 63 | 0 | retired by the end of 2030 | inferred, 111 pieces of evidence | all |
 
 ## Other findings, not about quantum computers
 
@@ -538,24 +539,24 @@ What each build's CBOM holds, and how much of it the build's own binaries or run
 
 | Build | Assets | Shown by its binaries or runs | Run |
 |---|---|---|---|
-| x86_64-linux-gnu | 72 | 60 | yes |
-| aarch64-linux-gnu | 69 | 57 | yes |
-| arm-linux-gnueabihf | 68 | 57 | yes |
-| riscv64-linux-gnu | 68 | 56 | yes |
-| powerpc64-linux-gnu | 68 | 53 | no: no emulator for big-endian POWER here |
-| x86_64-w64-mingw32 | 85 | 70 | yes |
-| x86_64-apple-darwin | 81 | 32 | no: no macOS host |
-| arm64-apple-darwin | 78 | 32 | no: no macOS host |
+| x86_64-linux-gnu | 73 | 61 | yes |
+| aarch64-linux-gnu | 70 | 58 | yes |
+| arm-linux-gnueabihf | 69 | 58 | yes |
+| riscv64-linux-gnu | 69 | 57 | yes |
+| powerpc64-linux-gnu | 69 | 54 | no: no emulator for big-endian POWER here |
+| x86_64-w64-mingw32 | 86 | 71 | yes |
+| x86_64-apple-darwin | 82 | 33 | no: no macOS host |
+| arm64-apple-darwin | 79 | 33 | no: no macOS host |
 
 What the runs measured, build by build:
 
 | Build | Runner | Version | SHA-256 code chosen | CPU entropy sources | Wallet key derivation rounds |
 |---|---|---|---|---|---|
-| x86_64-linux-gnu | docker linux/amd64 | v32.1.0 | x86_shani(1way;2way) | RdSeed and RdRand | 143247 |
-| aarch64-linux-gnu | docker linux/arm64 (emulated) | v32.1.0 | arm_shani(1way;2way) | none | 84355 |
-| arm-linux-gnueabihf | docker linux/arm/v7 (emulated) | v32.1.0 | standard | none | 27530 |
+| x86_64-linux-gnu | docker linux/amd64 | v32.1.0 | x86_shani(1way;2way) | RdSeed and RdRand | 114334 |
+| aarch64-linux-gnu | docker linux/arm64 (emulated) | v32.1.0 | arm_shani(1way;2way) | none | 58383 |
+| arm-linux-gnueabihf | docker linux/arm/v7 (emulated) | v32.1.0 | standard | none | 25000 |
 | riscv64-linux-gnu | docker linux/riscv64 (emulated) | v32.1.0 | standard | none | 25000 |
-| x86_64-w64-mingw32 | native Windows 11 | v32.1.0 | x86_shani(1way;2way) | RdSeed and RdRand | 91994 |
+| x86_64-w64-mingw32 | native Windows 11 | v32.1.0 | x86_shani(1way;2way) | RdSeed and RdRand | 180968 |
 
 The containers ran `debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0`.
 
@@ -566,8 +567,8 @@ The libraries in the builds, and the assets of the CBOM each provides.
 | Library | Version | Builds | Provides |
 |---|---|---|---|
 | libsecp256k1 | 0.8.1 | all | `ecdsa-verify`, `schnorr-verify`, `ecdsa-sign`, `schnorr-sign`, `musig2`, `message-signing`, `ellswift-ecdh`, `secp256k1-private-keys`, `secp256k1-public-keys` |
-| ctaes |  | all | `wallet-aes` |
-| LevelDB | 1.22 | all | `crc32c` |
+| ctaes | 003a4acfc273932ab8c2e276cde3b4f3541012dd | all | `wallet-aes` |
+| LevelDB | 1.22 | all | none in use |
 | crc32c | 1.1.0 | all | `crc32c` |
 | minisketch | 0.0.1 | all | none in use |
 | Qt | 6.8.4 | all | `qt-random`, `qt-cryptographic-hash` |
@@ -578,7 +579,9 @@ The libraries in the builds, and the assets of the CBOM each provides.
 | libqrencode | 4.1.1 | all | none in use |
 | libxcb, xcb-util and libXau | 1.17.0 | x86_64-linux-gnu, aarch64-linux-gnu, arm-linux-gnueabihf, riscv64-linux-gnu, powerpc64-linux-gnu | none in use |
 | libxkbcommon | 0.8.4 | x86_64-linux-gnu, aarch64-linux-gnu, arm-linux-gnueabihf, riscv64-linux-gnu, powerpc64-linux-gnu | none in use |
-| GCC runtime (libssp, libstdc++, MinGW-w64 CRT) |  | x86_64-w64-mingw32 | `stack-canary-seed` |
+| libmultiprocess | 13.0 | x86_64-linux-gnu, aarch64-linux-gnu, arm-linux-gnueabihf, riscv64-linux-gnu, powerpc64-linux-gnu, x86_64-apple-darwin, arm64-apple-darwin | none in use |
+| UniValue |  | all | none in use |
+| GCC runtime (libssp, libstdc++, MinGW-w64 CRT) | 14.3.0 | x86_64-w64-mingw32 | `stack-canary-seed` |
 
 ## Weaknesses
 
@@ -606,7 +609,7 @@ These assets are in the CBOM and in the items above, but rest on source code, th
 - **`ellswift-ecdh`**, ECDH-secp256k1 (item 1); **`hkdf-sha256`**, HKDF-SHA-256 (item 1); **`chacha20-poly1305`**, ChaCha20-Poly1305 (item 1); **`chacha20`**, ChaCha20 (item 1): Parts of the v2 transport, which the runs measured as a whole (bip324-transport): a completed handshake and a session id show these worked, but no tool watched each one.
 - **`proof-of-work`**, SHA-256 (item 14); **`merkle-root`**, SHA-256 (item 14); **`taproot-tagged-hashes`**, SHA-256 (item 14); **`ripemd160`**, RIPEMD-160 (item 21); **`sha1`**, SHA-1 (item 21); **`siphash-2-4`**, SipHash-2-4 (item 15); **`siphash-1-3-uj`**, SipHash-1-3 (item 15); **`signature-cache-hash`**, SHA-256 (item 15); **`addrman-bucketing`**, SHA-256 (item 15); **`murmurhash3`**, MurmurHash3 (item 15); **`crc32c`**, CRC-32C (item 15); **`obfuscation-key`**, XOR obfuscation (item 15); **`sha512`**, SHA-512 (item 19); **`os-entropy`**, OS random number generator (item 19); **`fast-random`**, FastRandomContext (ChaCha20) (item 19); **`insecure-random`**, xoshiro256++ (item 19); **`base58check`**, SHA-256 (item 18); **`memory-cleanse`**, memory_cleanse (item 18); **`bip32-derivation`**, BIP32 (secp256k1) (item 7); **`hmac-sha512`**, HMAC-SHA-512 (item 18): Computed inside the node whenever it runs, for every block, message or key, but nothing the runtime collector reads through RPC or the log reports them, and no tool traced the calls; the code and the binaries' symbols and constants show them.
 - **`secp256k1-private-keys`**, secp256k1 private keys (item 6): The runs made keys and signed with them, but the collector records signatures, never key material, as scope.yaml's output policy requires.
-- **`tor-onion-service`**, Tor onion service v3 (item 3); **`onion-service-key`**, Tor onion service key (item 3); **`ed25519`**, Ed25519 (items 3, 4); **`x25519`**, X25519 (items 3, 4); **`sha3-256`**, SHA3-256 (item 3); **`tor-control-auth`**, HMAC-SHA-256 (item 3); **`i2p-sam-session`**, I2P SAM v3.1 session (item 4); **`i2p-destination-key`**, I2P destination key (item 4); **`i2p-lease-set-encryption`**, ECIES-X25519 and ElGamal-2048 (item 2); **`cjdns`**, cjdns (item 4): The runs were offline, on regtest without a network, so no Tor or I2P router and no cjdns ran; the code and the strings in the binaries show what the node asks the routers for.
+- **`tor-onion-service`**, Tor onion service v3 (item 3); **`onion-service-key`**, Tor onion service key (item 3); **`ed25519`**, Ed25519 (items 3, 4); **`x25519`**, X25519 (items 3, 4); **`sha3-256`**, SHA3-256 (item 3); **`tor-control-auth`**, HMAC-SHA-256 (item 3); **`i2p-sam-session`**, I2P SAM v3.1 session (item 4); **`i2p-destination-key`**, I2P destination key (item 4); **`i2p-lease-set-ecies-x25519`**, ECIES-X25519 (item 2); **`i2p-lease-set-elgamal`**, ElGamal-2048 (item 2); **`cjdns`**, cjdns (item 4): The runs were offline, on regtest without a network, so no Tor or I2P router and no cjdns ran; the code and the strings in the binaries show what the node asks the routers for.
 - **`chain-anchor-hashes`**, Built-in block hashes (item 14); **`assumeutxo-hashes`**, assumeutxo snapshot hashes (item 14); **`signet-challenge`**, Default signet challenge (item 8); **`seed-addresses`**, Fixed seed addresses (item 3): Constants of mainnet, testnet and signet, built into every executable; the runs used regtest, which has none of them.
 - **`maintainer-pgp-keys`**, Maintainers' PGP keys (item 9): A file in the repository, contrib/verify-commits/trusted-keys. The release collector read the tag's and commit's signatures (commit-signatures), not this list; provenance.md records that the tag's key is in it.
 - **`depends-source-hashes`**, SHA-256 (item 20): The depends system checks these hashes when it fetches sources; no build ran for this CBOM, which describes the binaries the project's Guix builds made.
@@ -650,6 +653,6 @@ These assets are in the CBOM and in the items above, but rest on source code, th
 
 ## How this report is made
 
-Made by cbom-tools' `report.py` from the CBOM, `v32.1/cbom.cdx.json` (urn:uuid:fcf5c418-5fa2-5332-99f6-32fc8dda3712), which describes commit `f0de87f` (tag v32.1) and its 8 builds, and from `v32.1/migration.yaml`. The summary, `v32.1/summary.md`, is written by people; this report is generated.
+Made by cbom-tools' `report.py` from the CBOM, `v32.1/cbom.cdx.json` (urn:uuid:2615ea6f-1ec6-5fb2-b7c1-7d5047d92ac7, version 1), which describes commit `f0de87f` (tag v32.1) and its 8 builds, and from `v32.1/migration.yaml`. The summary, `v32.1/summary.md`, is written by people; this report is generated.
 
 `python report.py --project v32.1`, in cbom-tools, writes it from `v32.1/cbom.cdx.json` and `v32.1/migration.yaml`; `check.py` fails when it is out of date. The levels are `levels.yaml`'s, each cited there to its sources, NIST's first; the evidence is the CBOM's; the items, the reasons for what isn't measured and the terms are `migration.yaml`'s, which people review.

@@ -122,7 +122,8 @@ anonymity-networks:
     (i2p-sam-session) with an Ed25519 destination the node asks for and
     stores (i2p-destination-key), and lease sets the node asks to be
     encrypted with ECIES-X25519 or, for older routers, ElGamal-2048
-    (i2p-lease-set-encryption). Private broadcast (-privatebroadcast,
+    (i2p-lease-set-ecies-x25519 and
+    i2p-lease-set-elgamal). Private broadcast (-privatebroadcast,
     experimental, off by default) sends transactions given to
     sendrawtransaction over short-lived Tor or I2P connections, using a
     fresh transient I2P session for each and warning when

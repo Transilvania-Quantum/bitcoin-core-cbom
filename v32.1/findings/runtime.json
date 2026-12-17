@@ -2,7 +2,7 @@
  "surface": "runtime",
  "commit": "f0de87f040621468b956f01f526a43a010310501",
  "dirty": false,
- "tools_version": "sha256:922fccc2ed60e887",
+ "tools_version": "sha256:fbb878371acac016",
  "tools": [
   {
    "name": "regtest",
@@ -18,7 +18,7 @@
    "sha256_implementation": "arm_shani(1way;2way)",
    "cpu_entropy": "none",
    "wallet_iterations": [
-    84355
+    58383
    ]
   },
   {
@@ -29,7 +29,7 @@
    "sha256_implementation": "standard",
    "cpu_entropy": "none",
    "wallet_iterations": [
-    27530
+    25000
    ]
   },
   {
@@ -51,7 +51,7 @@
    "sha256_implementation": "x86_shani(1way;2way)",
    "cpu_entropy": "RdSeed and RdRand",
    "wallet_iterations": [
-    143247
+    114334
    ]
   },
   {
@@ -62,7 +62,7 @@
    "sha256_implementation": "x86_shani(1way;2way)",
    "cpu_entropy": "RdSeed and RdRand",
    "wallet_iterations": [
-    91994
+    180968
    ]
   }
  ],

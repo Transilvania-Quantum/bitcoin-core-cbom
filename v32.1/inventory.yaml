@@ -1,7 +1,7 @@
 # The CBOM's decisions for Bitcoin Core v32.1: what each piece of
 # cryptography is, what it protects, and which findings are its evidence.
 # Drafted by the agent on 2026-12-14 from the code, binaries, release and
-# runtime findings, for review in a pull request. cbom-tools' README.md
+# runtime findings, revised on 2026-12-16, for review in a pull request. cbom-tools' README.md
 # describes the fields.
 #
 # Matchers for precise rules pin the parameters that define the asset (the
@@ -46,6 +46,23 @@
 #   SecStaticCodeCheckValidityWithErrors from Qt, which checks the app's
 #   own code signature to learn whether it is sandboxed.
 
+# Bitcoin Core's own code: the algorithms and protocols it implements
+# itself, in src/crypto and the rest of its tree, rather than through a
+# library, the operating system, the CPU, Tor, the I2P router or the
+# release tooling. The libraries below are those that ship with
+# cryptography in them, and those without that depends or the tree
+# builds in; the list leaves out header-only helpers such as tinyformat,
+# and the C library and loaders the Linux and macOS builds take from the
+# system, so it is incomplete.
+system:
+  provides: [sha256, sha256-x86-sse4, sha256-x86-avx2, sha256-x86-shani, sha256-arm-shani, sha256d, proof-of-work,
+             merkle-root, taproot-tagged-hashes, ripemd160, sha1, siphash-2-4, siphash-1-3-uj, signature-cache-hash,
+             addrman-bucketing, muhash3072, block-filter-gcs, murmurhash3, obfuscation-key, rng-strong, sha512,
+             fast-random, insecure-random, bip32-derivation, hmac-sha512, base58check, memory-cleanse, psbt,
+             wallet-passphrase-kdf, rpcauth-hmac, bip324-transport, v1-transport, hkdf-sha256, chacha20-poly1305,
+             chacha20, sha3-256, tor-control-auth]
+  composition: incomplete
+
 assets:
   # ── Consensus: signatures ────────────────────────────────────────────────
   - id: ecdsa-verify
@@ -64,13 +81,21 @@ assets:
       block it validates.
     cyclonedx: {ellipticCurve: secg/secp256k1, cryptoFunctions: [verify]}
     match:
-      - {rule: c-secp256k1-call, fn~: "secp256k1_ecdsa_(verify|signature_parse_compact|signature_normalize)"}
+      # Every verifying call but the signer's own check in src/key.cpp,
+      # which is ecdsa-sign's.
+      - {rule: c-secp256k1-call, fn~: "secp256k1_ecdsa_(verify|signature_parse_compact|signature_normalize)",
+         path~: "(?!src/key\\.cpp$).*"}
       - {rule: cpp-btc-key-operation, api: Verify, path: src/script/interpreter.cpp}
       - {rule: cpp-btc-hash-function, api: SignatureHash}
       - {rule: bin-btc-function, api: CheckSignatureEncoding}
       # The script interpreter's entry point, which runs both schemes; its
       # symbol counts here, and schnorr-verify has its modules' symbols.
       - {rule: bin-btc-function, api: VerifyScript}
+      # libsecp256k1's core API: contexts, keys, and ECDSA signing and
+      # verifying, one finding per executable. Its symbols can't tell
+      # verifying from signing, and every executable that signs also
+      # verifies, so it counts here; the modules (schnorrsig, extrakeys,
+      # musig, recovery, ellswift) count for their own algorithms.
       - {rule: bin-secp256k1-core}
       - {rule: bin-crypto-word, word: ecdsa}
       - {rule: rt-spend-verified, scheme: ECDSA (DER)}
@@ -754,6 +779,8 @@ assets:
     cyclonedx: {ellipticCurve: secg/secp256k1, cryptoFunctions: [sign]}
     match:
       - {rule: c-secp256k1-call, fn~: "secp256k1_ecdsa_(sign|signature_serialize_(der|compact))"}
+      # CKey::Sign verifies each signature before it releases it.
+      - {rule: c-secp256k1-call, fn: secp256k1_ecdsa_verify, path: src/key.cpp}
       - {rule: cpp-btc-key-operation, api: Verify, path: src/key.cpp}
       - {rule: cpp-btc-key-operation, api: Sign}
       # The signing entry points, which make Schnorr signatures too; their
@@ -1163,10 +1190,11 @@ assets:
       outbound connections) whose b32 address is the SHA-256 of the
       destination. The router does the I2P cryptography; the node asks
       for EdDSA-SHA512-Ed25519 destinations (ed25519) and for lease sets
-      encrypted with ECIES-X25519 or ElGamal (i2p-lease-set-encryption).
+      encrypted with ECIES-X25519 or ElGamal (i2p-lease-set-ecies-x25519,
+      i2p-lease-set-elgamal).
       The router's transports, NTCP2 and SSU2, agree on keys with X25519.
     cyclonedx: {type: other, version: "3.1"}
-    related: [i2p-destination-key, ed25519, i2p-lease-set-encryption, x25519, sha256]
+    related: [i2p-destination-key, ed25519, i2p-lease-set-ecies-x25519, i2p-lease-set-elgamal, x25519, sha256]
     match:
       - {rule: c-crypto-include, header: i2p.h}
       - {rule: cpp-btc-primitive, api: CSHA256, path: src/i2p.cpp}
@@ -1184,7 +1212,7 @@ assets:
     cyclonedx: {type: private-key}
     related: [ed25519, i2p-sam-session]
     match:
-      - {rule: bin-str-i2p, setting: SIGNATURE_TYPE=7}
+      - {rule: bin-str-i2p, setting: SIGNATURE_TYPE, value: "7"}
 
   - id: ed25519
     kind: algorithm
@@ -1197,10 +1225,11 @@ assets:
       chooses the type; Tor and the I2P router make the keys and sign
       with them. An onion address is its Ed25519 public key, so it gives
       the key away to anyone who knows the address.
-    cyclonedx: {primitive: signature, parameterSetIdentifier: Ed25519, cryptoFunctions: [sign, verify]}
+    cyclonedx: {primitive: signature, ellipticCurve: other/Ed25519, parameterSetIdentifier: Ed25519,
+                cryptoFunctions: [sign, verify]}
     match:
       - {rule: bin-str-tor-control, what: "NEW:ED25519-V3"}
-      - {rule: bin-str-i2p, setting: SIGNATURE_TYPE=7}
+      - {rule: bin-str-i2p, setting: SIGNATURE_TYPE, value: "7"}
 
   - id: x25519
     kind: algorithm
@@ -1213,25 +1242,42 @@ assets:
       router's transports (NTCP2, SSU2); and of the cjdns router's
       sessions. Those routers do the key agreement; Bitcoin Core neither
       computes it nor chooses it.
-    cyclonedx: {primitive: key-agree, parameterSetIdentifier: X25519, cryptoFunctions: [keygen, keyderive]}
+    cyclonedx: {primitive: key-agree, algorithmFamily: ECDH, ellipticCurve: other/Curve25519,
+                parameterSetIdentifier: X25519, cryptoFunctions: [keygen, keyderive]}
     match:
       - {rule: bin-str-tor-control, what: ADD_ONION}
 
-  - id: i2p-lease-set-encryption
+  # The node asks for lease sets of two encryption types at once
+  # (i2cp.leaseSetEncType=4,0): two algorithms, each its own component,
+  # with its own level and finding.
+  - id: i2p-lease-set-ecies-x25519
     kind: algorithm
-    name: ECIES-X25519 and ElGamal-2048
+    name: ECIES-X25519
     category: anonymity-networks
     purpose: >-
-      How peers encrypt to the node's I2P destination: the node asks the
-      router for lease sets of encryption types 4 and 0
-      (i2cp.leaseSetEncType=4,0), ECIES-X25519 and ElGamal over a
-      2048-bit group, so routers that offer only ElGamal can still reach
-      it. Accepting ElGamal is Bitcoin Core's choice, in src/i2p.cpp; the
-      router does the encryption.
-    cyclonedx: {primitive: pke, parameterSetIdentifier: "I2P encryption types 4 and 0",
+      How peers encrypt to the node's I2P destination, by preference: the
+      node asks the router for lease sets of encryption type 4,
+      ECIES-X25519-AEAD-Ratchet (X25519 key agreement, ChaCha20-Poly1305
+      and HKDF), beside type 0 (i2p-lease-set-elgamal). The choice is
+      Bitcoin Core's, in src/i2p.cpp; the router does the encryption.
+    cyclonedx: {ellipticCurve: other/Curve25519, parameterSetIdentifier: "I2P encryption type 4",
                 cryptoFunctions: [encapsulate, decapsulate]}
     match:
-      - {rule: bin-str-i2p, setting: "i2cp.leaseSetEncType=4,0"}
+      - {rule: bin-str-i2p, setting: i2cp.leaseSetEncType, value: "4"}
+
+  - id: i2p-lease-set-elgamal
+    kind: algorithm
+    name: ElGamal-2048
+    category: anonymity-networks
+    purpose: >-
+      The node's lease sets also offer encryption type 0, ElGamal over a
+      2048-bit group (with AES-256 and session tags), so routers that
+      have only ElGamal can still reach it. I2P calls the type obsolete;
+      accepting it is Bitcoin Core's choice, in src/i2p.cpp, and the
+      router does the encryption.
+    cyclonedx: {parameterSetIdentifier: "I2P encryption type 0", cryptoFunctions: [encapsulate, decapsulate]}
+    match:
+      - {rule: bin-str-i2p, setting: i2cp.leaseSetEncType, value: "0"}
 
   - id: cjdns
     kind: protocol
@@ -1869,6 +1915,11 @@ libraries:
     name: libsecp256k1
     version: 0.8.1
     purl: pkg:github/bitcoin-core/secp256k1@0.8.1
+    composition: complete
+    references:
+      - type: vcs
+        url: https://github.com/bitcoin-core/secp256k1
+        comment: The git subtree at src/secp256k1, split from commit a7f264373e5b187536c21e434f632b571b3ab178.
     purpose: >-
       Bitcoin Core's elliptic curve library, vendored in src/secp256k1 and
       built statically with the ecdh module off and recovery and musig on
@@ -1891,6 +1942,15 @@ libraries:
 
   - id: ctaes
     name: ctaes
+    # ctaes has no releases: its version is the commit the subtree was
+    # split from.
+    version: 003a4acfc273932ab8c2e276cde3b4f3541012dd
+    purl: pkg:github/bitcoin-core/ctaes@003a4acfc273932ab8c2e276cde3b4f3541012dd
+    composition: complete
+    references:
+      - type: vcs
+        url: https://github.com/bitcoin-core/ctaes
+        comment: The git subtree at src/crypto/ctaes.
     purpose: >-
       Pieter Wuille's constant-time AES (src/crypto/ctaes), behind
       Bitcoin Core's AES-256 for wallet encryption. Its functions are
@@ -1902,12 +1962,21 @@ libraries:
   - id: leveldb
     name: LevelDB
     version: "1.22"
+    # Bitcoin Core's fork of Google's LevelDB, at the commit its subtree
+    # was split from.
+    purl: pkg:github/bitcoin-core/leveldb-subtree@13da2d6758396bd21bf76ca76f514700f82b2a62
     purpose: >-
       The key-value store of the block index, the chainstate and the
       indexes, vendored in src/leveldb; checksums every block with
-      CRC-32C. Its own hash (util/hash.cc) and Random are not
+      CRC-32C, which it computes with Google's crc32c library
+      (google-crc32c). Its own hash (util/hash.cc) and Random are not
       cryptographic.
-    provides: [crc32c]
+    depends_on: [google-crc32c]
+    composition: complete
+    references:
+      - type: vcs
+        url: https://github.com/bitcoin-core/leveldb-subtree
+        comment: The git subtree at src/leveldb (branch bitcoin-fork); upstream is https://github.com/google/leveldb.
     match:
       - {rule: c-const-crc, path: src/leveldb/util/crc32c.cc}
 
@@ -1917,6 +1986,11 @@ libraries:
     purl: pkg:github/google/crc32c@1.1.0
     purpose: Google's CRC-32C library, vendored in src/crc32c, with SSE4.2 and ARMv8 CRC code paths, for LevelDB.
     provides: [crc32c]
+    composition: complete
+    references:
+      - type: vcs
+        url: https://github.com/bitcoin-core/crc32c-subtree
+        comment: The git subtree at src/crc32c (branch bitcoin-fork), split from commit efb8ea04e4a5b6a18dc4bc1908fd1cb2dcefb585.
     match:
       - {rule: c-const-crc, path: src/crc32c/src/crc32c_portable.cc}
       - {rule: cmake-crypto-isa-flags, path: cmake/crc32c.cmake}
@@ -1925,6 +1999,11 @@ libraries:
     name: minisketch
     version: 0.0.1
     purl: pkg:github/bitcoin-core/minisketch@0.0.1
+    composition: complete
+    references:
+      - type: vcs
+        url: https://github.com/bitcoin-core/minisketch
+        comment: The git subtree at src/minisketch, split from commit 4a179c61e3cbe3ac2b3c027764ce8eb5183155e1.
     purpose: >-
       BCH-based set reconciliation for Erlay (BIP330), vendored in
       src/minisketch. It randomizes each sketch's field basis with
@@ -1943,6 +2022,15 @@ libraries:
       network proxies and SOCKS5, so it has no TLS. Its zlib's CRC-32
       table is in the GUI executables.
     provides: [qt-random, qt-cryptographic-hash]
+    # On Linux, also FreeType and fontconfig, which the GUI loads from the
+    # system; its own zlib, PCRE2 and HarfBuzz are built into it.
+    depends_on: [libxcb, libxkbcommon]
+    composition: incomplete
+    references:
+      - type: source-distribution
+        url: https://download.qt.io/archive/qt/6.8/6.8.4/submodules/qtbase-everywhere-opensource-src-6.8.4.tar.xz
+        sha256: 532dfbf3fa3cbc68fa37441ea9e81c5009da044eaecda78ffaeafd8bd125532f
+        comment: qtbase, as depends/packages/qt_details.mk pins it.
     match:
       - {rule: mk-crypto-config-opt, path~: "depends/packages/(native_)?qt\\.mk"}
       - {rule: bin-qt-crypto}
@@ -1953,6 +2041,12 @@ libraries:
     name: ZeroMQ
     version: 4.3.5
     purl: pkg:generic/zeromq@4.3.5
+    composition: complete
+    references:
+      - type: source-distribution
+        url: https://github.com/zeromq/libzmq/releases/download/v4.3.5/zeromq-4.3.5.tar.gz
+        sha256: 6653ef5910f17954861fe72332e68b03ca6e4d9c7160eb3a8de5a5a913bfab43
+        comment: As depends/packages/zeromq.mk pins it.
     purpose: >-
       libzmq for -zmqpub notifications, built by depends without
       libsodium and without the CURVE mechanism. A depends patch
@@ -1968,6 +2062,12 @@ libraries:
     name: Cap'n Proto
     version: 1.5.0
     purl: pkg:generic/capnproto@1.5.0
+    composition: complete
+    references:
+      - type: source-distribution
+        url: https://capnproto.org/capnproto-cxx-1.5.0.tar.gz
+        sha256: 77dbc13ca82d9c87ddb4581dd49559d45b63096433d3dadea08b7f31b360a5ba
+        comment: As depends/packages/native_capnp.mk pins it, built without OpenSSL and zlib.
     builds: [x86_64-linux-gnu, aarch64-linux-gnu, arm-linux-gnueabihf, riscv64-linux-gnu, powerpc64-linux-gnu,
              x86_64-apple-darwin, arm64-apple-darwin]
     purpose: >-
@@ -1982,6 +2082,12 @@ libraries:
     version: 3.50.4
     purl: pkg:generic/sqlite@3.50.4
     purpose: The wallet database. It has no encryption; the wallet encrypts its private keys itself.
+    composition: complete
+    references:
+      - type: source-distribution
+        url: https://sqlite.org/2025/sqlite-autoconf-3500400.tar.gz
+        sha256: a3db587a1b92ee5ddac2f66b3edb41b26f9c867275782d46c3a088977d6a5b18
+        comment: As depends/packages/sqlite.mk pins it.
     provides: [sqlite-randomness]
     match:
       - {rule: bin-sqlite-random}
@@ -1995,6 +2101,12 @@ libraries:
     name: Boost
     version: 1.91.0
     purl: pkg:generic/boost@1.91.0
+    composition: complete
+    references:
+      - type: source-distribution
+        url: https://github.com/boostorg/boost/releases/download/boost-1.91.0-1/boost-1.91.0-1-cmake.tar.gz
+        sha256: 8a82bd11a720c70923806c36ee5c26dbd2d630c1eaa1d8fad9a7bd5529908a26
+        comment: As depends/packages/boost.mk pins it.
     purpose: >-
       Header-only Boost compiled into the binaries: Boost.MultiIndex, for
       the mempool's indexes. No cryptography: its hash functions are for
@@ -2004,6 +2116,12 @@ libraries:
     name: libqrencode
     version: 4.1.1
     purl: pkg:generic/qrencode@4.1.1
+    composition: complete
+    references:
+      - type: source-distribution
+        url: https://fukuchi.org/works/qrencode/qrencode-4.1.1.tar.gz
+        sha256: da448ed4f52aba6bcb0cd48cac0dd51b8692bccc4cd127431402fca6f8171e8e
+        comment: As depends/packages/qrencode.mk pins it, built without libpng and iconv.
     purpose: >-
       QR codes for payment requests in the GUI, linked statically. No
       cryptography: its error correction is a Reed-Solomon code.
@@ -2013,6 +2131,16 @@ libraries:
     version: 1.17.0
     purl: pkg:generic/libxcb@1.17.0
     builds: [x86_64-linux-gnu, aarch64-linux-gnu, arm-linux-gnueabihf, riscv64-linux-gnu, powerpc64-linux-gnu]
+    composition: complete
+    references:
+      - type: source-distribution
+        url: https://xcb.freedesktop.org/dist/libxcb-1.17.0.tar.gz
+        sha256: 2c69287424c9e2128cb47ffe92171e10417041ec2963bceafb65cb3fcf8f0b85
+        comment: As depends/packages/libxcb.mk pins it.
+      - type: source-distribution
+        url: https://xorg.freedesktop.org/releases/individual/lib/libXau-1.0.12.tar.gz
+        sha256: 2402dd938da4d0a332349ab3d3586606175e19cb32cb9fe013c19f1dc922dcee
+        comment: libXau, as depends/packages/libXau.mk pins it.
     purpose: >-
       The Linux GUI's connection to the X server, linked statically with
       the xcb-util libraries (0.3.10 to 0.4.2) and libXau 1.0.12. It
@@ -2027,9 +2155,52 @@ libraries:
     purl: pkg:generic/libxkbcommon@0.8.4
     builds: [x86_64-linux-gnu, aarch64-linux-gnu, arm-linux-gnueabihf, riscv64-linux-gnu, powerpc64-linux-gnu]
     purpose: The Linux GUI's keyboard handling, linked statically. No cryptography.
+    depends_on: [libxcb]
+    composition: complete
+    references:
+      - type: source-distribution
+        url: https://xkbcommon.org/download/libxkbcommon-0.8.4.tar.xz
+        sha256: 60ddcff932b7fd352752d51a5c4f04f3d0403230a584df9a2e0d5ed87c486c8b
+        comment: As depends/packages/libxkbcommon.mk pins it.
+
+  # Bitcoin Core's own libraries, built from its tree, without
+  # cryptography of their own.
+  - id: libmultiprocess
+    name: libmultiprocess
+    version: "13.0"
+    purl: pkg:github/bitcoin-core/libmultiprocess@e8de5c7b68e0ae21c94ae92aa22e5c3b213f9c12
+    builds: [x86_64-linux-gnu, aarch64-linux-gnu, arm-linux-gnueabihf, riscv64-linux-gnu, powerpc64-linux-gnu,
+             x86_64-apple-darwin, arm64-apple-darwin]
+    purpose: >-
+      Cap'n Proto interprocess calls for the multiprocess binaries
+      (bitcoin-node, bitcoin-gui), vendored in src/ipc/libmultiprocess;
+      its version is MP_MAJOR_VERSION and MP_MINOR_VERSION in
+      include/mp/version.h. It authenticates nothing and encrypts nothing:
+      its peers are the node's own processes, over local sockets.
+    depends_on: [capnp]
+    composition: complete
+    references:
+      - type: vcs
+        url: https://github.com/bitcoin-core/libmultiprocess
+        comment: The git subtree at src/ipc/libmultiprocess, split from commit e8de5c7b68e0ae21c94ae92aa22e5c3b213f9c12.
+
+  - id: univalue
+    name: UniValue
+    purpose: >-
+      The JSON library of the RPC interface and the REST server, in
+      src/univalue. Bitcoin Core maintains it in its own tree, no longer
+      as a subtree, so it has no version or package of its own: it is
+      Bitcoin Core's code at the commit the CBOM describes. No
+      cryptography.
+    composition: complete
 
   - id: gcc-runtime
     name: GCC runtime (libssp, libstdc++, MinGW-w64 CRT)
+    # GCC's version, from the "GCC: (GNU) 14.3.0" strings in the Windows
+    # executables; Guix's manifest (contrib/guix/manifest_build.scm) picks
+    # gcc-14. The executables don't record the MinGW-w64 CRT's version.
+    version: 14.3.0
+    cpe: "cpe:2.3:a:gnu:gcc:14.3.0:*:*:*:*:*:*:*"
     builds: [x86_64-w64-mingw32]
     purpose: >-
       The toolchain's runtime, linked statically on Windows: libssp's

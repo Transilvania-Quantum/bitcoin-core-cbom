@@ -169,7 +169,7 @@ items:
     group: key-exchange
     status: later
     title: The encryption the node asks for its I2P lease sets
-    assets: [i2p-lease-set-encryption]
+    assets: [i2p-lease-set-ecies-x25519, i2p-lease-set-elgamal]
     state: >-
       A peer that connects to the node's I2P destination encrypts to the
       keys in the node's lease set, and the node chooses their types:
@@ -649,7 +649,7 @@ inferred:
       The runs made keys and signed with them, but the collector records
       signatures, never key material, as scope.yaml's output policy
       requires.
-  - assets: [tor-onion-service, onion-service-key, ed25519, x25519, sha3-256, tor-control-auth, i2p-sam-session, i2p-destination-key, i2p-lease-set-encryption, cjdns]
+  - assets: [tor-onion-service, onion-service-key, ed25519, x25519, sha3-256, tor-control-auth, i2p-sam-session, i2p-destination-key, i2p-lease-set-ecies-x25519, i2p-lease-set-elgamal, cjdns]
     why: >-
       The runs were offline, on regtest without a network, so no Tor or
       I2P router and no cjdns ran; the code and the strings in the

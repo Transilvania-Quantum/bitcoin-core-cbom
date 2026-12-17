@@ -324,16 +324,25 @@ levels:
     shor: true
     sources: [rfc7748, ir8547]
     note: Diffie-Hellman on Curve25519; recorded traffic can be decrypted once Shor's algorithm runs (IR 8547's Table 4).
-  i2p-lease-set-encryption:
+  i2p-lease-set-ecies-x25519:
+    classical: 128
+    quantum: 0
+    shor: true
+    sources: [rfc7748, ir8547]
+    note: >-
+      Its key agreement is X25519, which sets its level: 128 bits, and
+      Shor's algorithm breaks it, so recorded traffic to the node's
+      destination can be decrypted later.
+  i2p-lease-set-elgamal:
     classical: 112
     quantum: 0
     shor: true
-    sources: [sp800-57, rfc7748, ir8547]
+    sources: [sp800-57, ir8547]
     note: >-
-      The weaker of the two types the node accepts: ElGamal over a
-      2048-bit group, which SP 800-57 rates at 112 bits as it does
-      finite-field Diffie-Hellman of that size. ECIES-X25519 alone would
-      give 128. Shor's algorithm breaks both.
+      ElGamal over a 2048-bit group, which SP 800-57 rates at 112 bits as
+      it does finite-field Diffie-Hellman of that size; Shor's algorithm
+      breaks it. A peer whose router has only this type encrypts with it,
+      so the node's lease sets are as strong as this, the weaker type.
 
   # ── Trust anchors: the certificates' signatures ─────────────────────────
   x509-rsa-sha384-4096:

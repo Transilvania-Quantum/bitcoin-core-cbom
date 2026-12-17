@@ -7,7 +7,7 @@ This summary is written for people. The [detailed report](report.md), and the CB
 
 ## What was analysed
 
-Bitcoin Core 32.1, the release published on 27 October 2026 (tag `v32.1`, commit `f0de87f`), as it is shipped: the source at the signed tag, all eight release builds (Linux on five architectures, Windows, macOS on two), their release signatures, and five of the builds running on a private test network. The result is a Cryptography Bill of Materials (CBOM) in CycloneDX 1.7 with 97 cryptographic assets, each with its evidence, the builds that contain it and who can change it.
+Bitcoin Core 32.1, the release published on 27 October 2026 (tag `v32.1`, commit `f0de87f`), as it is shipped: the source at the signed tag, all eight release builds (Linux on five architectures, Windows, macOS on two), their release signatures, and five of the builds running on a private test network. The result is a Cryptography Bill of Materials (CBOM) in CycloneDX 1.7 with 98 cryptographic assets, each with its evidence, the builds that contain it and who can change it.
 
 The source, the source tarball and every release file were verified against the maintainers' and builders' signatures before the analysis ([provenance.md](provenance.md)).
 

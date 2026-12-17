@@ -5,7 +5,7 @@
 **Every piece of cryptography in Bitcoin Core 32.1, and what a quantum computer would break.**
 A Cryptography Bill of Materials (CBOM) for [Bitcoin Core](https://github.com/bitcoin/bitcoin)
 32.1, built from its source, all eight release builds, their release signatures and five of the
-builds running on regtest, with a post-quantum readiness report. 97 cryptographic assets, in
+builds running on regtest, with a post-quantum readiness report. 98 cryptographic assets, in
 CycloneDX 1.7.
 
 What it found, in brief:

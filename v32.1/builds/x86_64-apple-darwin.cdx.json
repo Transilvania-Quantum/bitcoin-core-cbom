@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:507e645d-3f5a-5aa6-83a9-e59f7ecfd53f",
+  "serialNumber": "urn:uuid:19c773fc-0dcf-581f-951c-8092db3ac58f",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-14T00:00:00Z",
+    "timestamp": "2026-12-16T00:00:00Z",
     "lifecycles": [
       {
         "phase": "operations"
@@ -23,7 +23,31 @@
           "type": "application",
           "bom-ref": "tool:build",
           "name": "cbom-tools/build.py",
-          "version": "sha256:922fccc2ed60e887"
+          "version": "sha256:fbb878371acac016"
+        },
+        {
+          "type": "application",
+          "bom-ref": "collector:binaries",
+          "name": "cbom-tools/collectors/binaries.py",
+          "version": "sha256:fbb878371acac016"
+        },
+        {
+          "type": "application",
+          "bom-ref": "collector:code",
+          "name": "cbom-tools/collectors/code.py",
+          "version": "sha256:fbb878371acac016"
+        },
+        {
+          "type": "application",
+          "bom-ref": "collector:release",
+          "name": "cbom-tools/collectors/release.py",
+          "version": "sha256:fbb878371acac016"
+        },
+        {
+          "type": "application",
+          "bom-ref": "collector:runtime",
+          "name": "cbom-tools/collectors/runtime.py",
+          "version": "sha256:fbb878371acac016"
         },
         {
           "type": "application",
@@ -37,6 +61,13 @@
           "bom-ref": "tool:c++filt",
           "name": "c++filt",
           "version": "GNU c++filt (Binutils for MinGW-W64 x86_64, built by Brecht Sanders, r8) 2.42",
+          "description": "Run by cbom-tools/collectors/binaries.py."
+        },
+        {
+          "type": "application",
+          "bom-ref": "tool:addr2line",
+          "name": "addr2line",
+          "version": "GNU addr2line (Binutils for MinGW-W64 x86_64, built by Brecht Sanders, r8) 2.42",
           "description": "Run by cbom-tools/collectors/binaries.py."
         },
         {
@@ -63,7 +94,7 @@
           "type": "application",
           "bom-ref": "tool:release-signatures",
           "name": "release-signatures",
-          "version": "sha256:922fccc2ed60e887",
+          "version": "sha256:fbb878371acac016",
           "description": "Run by cbom-tools/collectors/release.py."
         },
         {
@@ -124,6 +155,13 @@
       "purl": "pkg:github/bitcoin/bitcoin@v32.1",
       "description": "Bitcoin Core, the reference implementation of the Bitcoin protocol (node, wallet, GUI and tools)"
     },
+    "licenses": [
+      {
+        "license": {
+          "id": "CC-BY-4.0"
+        }
+      }
+    ],
     "properties": [
       {
         "name": "tq:cbom:build",
@@ -667,7 +705,7 @@
       },
       {
         "name": "tq:cbom:checklist:anonymity-networks",
-        "value": "Tor: an onion service made through the control port (tor-onion-service) with an Ed25519 key (ed25519) Tor generates and the node stores (onion-service-key), X25519 for the service's introduction and rendezvous handshakes (x25519), SHA3-256 address checksums (sha3-256), and SAFECOOKIE or HASHEDPASSWORD control-port authentication (tor-control-auth). I2P: a SAM session (i2p-sam-session) with an Ed25519 destination the node asks for and stores (i2p-destination-key), and lease sets the node asks to be encrypted with ECIES-X25519 or, for older routers, ElGamal-2048 (i2p-lease-set-encryption). Private broadcast (-privatebroadcast, experimental, off by default) sends transactions given to sendrawtransaction over short-lived Tor or I2P connections, using a fresh transient I2P session for each and warning when -proxyrandomize is off; it adds no cryptography of its own. CJDNS connections (fc00::/8) are encrypted by the cjdns router, whose addresses derive from a hash of its Curve25519 key (cjdns); Bitcoin Core adds none. Every one of these public-key algorithms falls to Shor's algorithm. Tor, the I2P router and cjdns do the cryptography, so most of the migration is theirs; the key and encryption types the node asks for (ED25519-V3, SIGNATURE_TYPE=7, i2cp.leaseSetEncType=4,0) are Bitcoin Core's choice."
+        "value": "Tor: an onion service made through the control port (tor-onion-service) with an Ed25519 key (ed25519) Tor generates and the node stores (onion-service-key), X25519 for the service's introduction and rendezvous handshakes (x25519), SHA3-256 address checksums (sha3-256), and SAFECOOKIE or HASHEDPASSWORD control-port authentication (tor-control-auth). I2P: a SAM session (i2p-sam-session) with an Ed25519 destination the node asks for and stores (i2p-destination-key), and lease sets the node asks to be encrypted with ECIES-X25519 or, for older routers, ElGamal-2048 (i2p-lease-set-ecies-x25519 and i2p-lease-set-elgamal). Private broadcast (-privatebroadcast, experimental, off by default) sends transactions given to sendrawtransaction over short-lived Tor or I2P connections, using a fresh transient I2P session for each and warning when -proxyrandomize is off; it adds no cryptography of its own. CJDNS connections (fc00::/8) are encrypted by the cjdns router, whose addresses derive from a hash of its Curve25519 key (cjdns); Bitcoin Core adds none. Every one of these public-key algorithms falls to Shor's algorithm. Tor, the I2P router and cjdns do the cryptography, so most of the migration is theirs; the key and encryption types the node asks for (ED25519-V3, SIGNATURE_TYPE=7, i2cp.leaseSetEncType=4,0) are Bitcoin Core's choice."
       },
       {
         "name": "tq:cbom:checklist:anonymity-networks:later",
@@ -773,11 +811,6 @@
       ],
       "evidence": {
         "occurrences": [
-          {
-            "location": "src/key.cpp",
-            "line": 233,
-            "additionalContext": "c-secp256k1-call: fn=secp256k1_ecdsa_verify"
-          },
           {
             "location": "src/pubkey.cpp",
             "line": 53,
@@ -1155,17 +1188,7 @@
           },
           {
             "location": "src/crypto/sha256.cpp",
-            "line": 699,
-            "additionalContext": "cpp-btc-primitive: api=CSHA256"
-          },
-          {
-            "location": "src/crypto/sha256.cpp",
             "line": 725,
-            "additionalContext": "cpp-btc-primitive: api=CSHA256"
-          },
-          {
-            "location": "src/crypto/sha256.cpp",
-            "line": 742,
             "additionalContext": "cpp-btc-primitive: api=CSHA256"
           },
           {
@@ -1667,11 +1690,6 @@
       ],
       "evidence": {
         "occurrences": [
-          {
-            "location": "contrib/linearize/linearize-data.py",
-            "line": 24,
-            "additionalContext": "py-hashlib: alg=sha256"
-          },
           {
             "location": "contrib/linearize/linearize-data.py",
             "line": 24,
@@ -2689,17 +2707,7 @@
           },
           {
             "location": "src/crypto/ripemd160.cpp",
-            "line": 247,
-            "additionalContext": "cpp-btc-primitive: api=CRIPEMD160"
-          },
-          {
-            "location": "src/crypto/ripemd160.cpp",
             "line": 273,
-            "additionalContext": "cpp-btc-primitive: api=CRIPEMD160"
-          },
-          {
-            "location": "src/crypto/ripemd160.cpp",
-            "line": 287,
             "additionalContext": "cpp-btc-primitive: api=CRIPEMD160"
           },
           {
@@ -2949,17 +2957,7 @@
           },
           {
             "location": "src/crypto/sha1.cpp",
-            "line": 154,
-            "additionalContext": "cpp-btc-primitive: api=CSHA1"
-          },
-          {
-            "location": "src/crypto/sha1.cpp",
             "line": 180,
-            "additionalContext": "cpp-btc-primitive: api=CSHA1"
-          },
-          {
-            "location": "src/crypto/sha1.cpp",
-            "line": 194,
             "additionalContext": "cpp-btc-primitive: api=CSHA1"
           },
           {
@@ -3096,16 +3094,6 @@
           },
           {
             "location": "src/crypto/siphash.cpp",
-            "line": 14,
-            "additionalContext": "cpp-btc-primitive: api=CSipHasher"
-          },
-          {
-            "location": "src/crypto/siphash.cpp",
-            "line": 22,
-            "additionalContext": "cpp-btc-primitive: api=CSipHasher"
-          },
-          {
-            "location": "src/crypto/siphash.cpp",
             "line": 22,
             "additionalContext": "cpp-btc-primitive: api=CSipHasher"
           },
@@ -3132,11 +3120,6 @@
           {
             "location": "src/crypto/siphash.h",
             "line": 28,
-            "additionalContext": "cpp-btc-primitive: api=SipHashState"
-          },
-          {
-            "location": "src/crypto/siphash.h",
-            "line": 46,
             "additionalContext": "cpp-btc-primitive: api=SipHashState"
           },
           {
@@ -3614,16 +3597,6 @@
           },
           {
             "location": "src/crypto/siphash.cpp",
-            "line": 52,
-            "additionalContext": "cpp-btc-primitive: api=SipHasher13UJ"
-          },
-          {
-            "location": "src/crypto/siphash.cpp",
-            "line": 58,
-            "additionalContext": "cpp-btc-primitive: api=SipHasher13UJ"
-          },
-          {
-            "location": "src/crypto/siphash.cpp",
             "line": 58,
             "additionalContext": "cpp-btc-primitive: api=SipHasher13UJ"
           },
@@ -3977,17 +3950,7 @@
           },
           {
             "location": "src/crypto/muhash.cpp",
-            "line": 384,
-            "additionalContext": "cpp-btc-primitive: api=Num3072"
-          },
-          {
-            "location": "src/crypto/muhash.cpp",
             "line": 451,
-            "additionalContext": "cpp-btc-primitive: api=Num3072"
-          },
-          {
-            "location": "src/crypto/muhash.cpp",
-            "line": 456,
             "additionalContext": "cpp-btc-primitive: api=Num3072"
           },
           {
@@ -4003,11 +3966,6 @@
           {
             "location": "src/crypto/muhash.cpp",
             "line": 493,
-            "additionalContext": "cpp-btc-primitive: api=Num3072"
-          },
-          {
-            "location": "src/crypto/muhash.cpp",
-            "line": 499,
             "additionalContext": "cpp-btc-primitive: api=Num3072"
           },
           {
@@ -4077,42 +4035,12 @@
           },
           {
             "location": "src/crypto/muhash.cpp",
-            "line": 563,
-            "additionalContext": "cpp-btc-primitive: api=MuHash3072"
-          },
-          {
-            "location": "src/crypto/muhash.cpp",
-            "line": 563,
-            "additionalContext": "cpp-btc-primitive: api=MuHash3072"
-          },
-          {
-            "location": "src/crypto/muhash.cpp",
-            "line": 570,
-            "additionalContext": "cpp-btc-primitive: api=MuHash3072"
-          },
-          {
-            "location": "src/crypto/muhash.cpp",
-            "line": 570,
-            "additionalContext": "cpp-btc-primitive: api=MuHash3072"
-          },
-          {
-            "location": "src/crypto/muhash.cpp",
             "line": 570,
             "additionalContext": "cpp-btc-primitive: api=MuHash3072"
           },
           {
             "location": "src/crypto/muhash.cpp",
             "line": 577,
-            "additionalContext": "cpp-btc-primitive: api=MuHash3072"
-          },
-          {
-            "location": "src/crypto/muhash.cpp",
-            "line": 577,
-            "additionalContext": "cpp-btc-primitive: api=MuHash3072"
-          },
-          {
-            "location": "src/crypto/muhash.cpp",
-            "line": 582,
             "additionalContext": "cpp-btc-primitive: api=MuHash3072"
           },
           {
@@ -4193,16 +4121,6 @@
           {
             "location": "src/crypto/muhash.h",
             "line": 124,
-            "additionalContext": "cpp-btc-primitive: api=MuHash3072"
-          },
-          {
-            "location": "src/crypto/muhash.h",
-            "line": 124,
-            "additionalContext": "cpp-btc-primitive: api=MuHash3072"
-          },
-          {
-            "location": "src/crypto/muhash.h",
-            "line": 127,
             "additionalContext": "cpp-btc-primitive: api=MuHash3072"
           },
           {
@@ -4494,11 +4412,6 @@
           },
           {
             "location": "src/dbwrapper.cpp",
-            "line": 289,
-            "additionalContext": "cpp-btc-primitive: api=Obfuscation"
-          },
-          {
-            "location": "src/dbwrapper.cpp",
             "line": 434,
             "additionalContext": "cpp-btc-primitive: api=Obfuscation"
           },
@@ -4535,11 +4448,6 @@
           {
             "location": "src/node/mempool_persist.cpp",
             "line": 67,
-            "additionalContext": "cpp-btc-primitive: api=Obfuscation"
-          },
-          {
-            "location": "src/node/mempool_persist.cpp",
-            "line": 186,
             "additionalContext": "cpp-btc-primitive: api=Obfuscation"
           },
           {
@@ -4875,11 +4783,6 @@
           },
           {
             "location": "src/randomenv.cpp",
-            "line": 77,
-            "additionalContext": "cpp-btc-primitive: api=CSHA512"
-          },
-          {
-            "location": "src/randomenv.cpp",
             "line": 87,
             "additionalContext": "cpp-btc-primitive: api=CSHA512"
           },
@@ -5038,17 +4941,7 @@
           },
           {
             "location": "src/crypto/sha512.cpp",
-            "line": 159,
-            "additionalContext": "cpp-btc-primitive: api=CSHA512"
-          },
-          {
-            "location": "src/crypto/sha512.cpp",
             "line": 185,
-            "additionalContext": "cpp-btc-primitive: api=CSHA512"
-          },
-          {
-            "location": "src/crypto/sha512.cpp",
-            "line": 202,
             "additionalContext": "cpp-btc-primitive: api=CSHA512"
           },
           {
@@ -6007,16 +5900,6 @@
           {
             "location": "src/addresstype.h",
             "line": 43,
-            "additionalContext": "cpp-btc-key-operation: api=GetPubKey"
-          },
-          {
-            "location": "src/addresstype.h",
-            "line": 43,
-            "additionalContext": "cpp-btc-key-operation: api=GetPubKey"
-          },
-          {
-            "location": "src/addresstype.h",
-            "line": 44,
             "additionalContext": "cpp-btc-key-operation: api=GetPubKey"
           },
           {
@@ -7538,6 +7421,11 @@
           },
           {
             "location": "src/key.cpp",
+            "line": 233,
+            "additionalContext": "c-secp256k1-call: fn=secp256k1_ecdsa_verify"
+          },
+          {
+            "location": "src/key.cpp",
             "line": 248,
             "additionalContext": "cpp-btc-key-operation: api=Verify"
           },
@@ -8309,22 +8197,12 @@
           },
           {
             "location": "src/crypto/aes.cpp",
-            "line": 20,
-            "additionalContext": "cpp-btc-primitive: api=AES256Encrypt"
-          },
-          {
-            "location": "src/crypto/aes.cpp",
             "line": 25,
             "additionalContext": "cpp-btc-primitive: api=AES256Encrypt"
           },
           {
             "location": "src/crypto/aes.cpp",
             "line": 30,
-            "additionalContext": "cpp-btc-primitive: api=AES256Decrypt"
-          },
-          {
-            "location": "src/crypto/aes.cpp",
-            "line": 36,
             "additionalContext": "cpp-btc-primitive: api=AES256Decrypt"
           },
           {
@@ -8369,22 +8247,12 @@
           },
           {
             "location": "src/crypto/aes.cpp",
-            "line": 136,
-            "additionalContext": "cpp-btc-primitive: api=AES256CBCEncrypt"
-          },
-          {
-            "location": "src/crypto/aes.cpp",
             "line": 141,
             "additionalContext": "cpp-btc-primitive: api=AES256CBCDecrypt"
           },
           {
             "location": "src/crypto/aes.cpp",
             "line": 149,
-            "additionalContext": "cpp-btc-primitive: api=AES256CBCDecrypt"
-          },
-          {
-            "location": "src/crypto/aes.cpp",
-            "line": 154,
             "additionalContext": "cpp-btc-primitive: api=AES256CBCDecrypt"
           },
           {
@@ -9306,11 +9174,6 @@
           },
           {
             "location": "src/net.cpp",
-            "line": 1232,
-            "additionalContext": "cpp-btc-primitive: api=BIP324Cipher"
-          },
-          {
-            "location": "src/net.cpp",
             "line": 1238,
             "additionalContext": "cpp-btc-key-operation: api=Decrypt"
           },
@@ -9655,11 +9518,6 @@
           },
           {
             "location": "src/crypto/chacha20poly1305.cpp",
-            "line": 48,
-            "additionalContext": "cpp-btc-primitive: api=Poly1305"
-          },
-          {
-            "location": "src/crypto/chacha20poly1305.cpp",
             "line": 58,
             "additionalContext": "cpp-btc-primitive: api=Poly1305"
           },
@@ -9745,32 +9603,12 @@
           },
           {
             "location": "src/crypto/chacha20poly1305.h",
-            "line": 108,
-            "additionalContext": "cpp-btc-primitive: api=FSChaCha20Poly1305"
-          },
-          {
-            "location": "src/crypto/chacha20poly1305.h",
-            "line": 109,
-            "additionalContext": "cpp-btc-primitive: api=FSChaCha20Poly1305"
-          },
-          {
-            "location": "src/crypto/chacha20poly1305.h",
             "line": 109,
             "additionalContext": "cpp-btc-primitive: api=FSChaCha20Poly1305"
           },
           {
             "location": "src/crypto/chacha20poly1305.h",
             "line": 110,
-            "additionalContext": "cpp-btc-primitive: api=FSChaCha20Poly1305"
-          },
-          {
-            "location": "src/crypto/chacha20poly1305.h",
-            "line": 110,
-            "additionalContext": "cpp-btc-primitive: api=FSChaCha20Poly1305"
-          },
-          {
-            "location": "src/crypto/chacha20poly1305.h",
-            "line": 111,
             "additionalContext": "cpp-btc-primitive: api=FSChaCha20Poly1305"
           },
           {
@@ -9923,11 +9761,6 @@
           },
           {
             "location": "src/crypto/chacha20.cpp",
-            "line": 41,
-            "additionalContext": "cpp-btc-primitive: api=ChaCha20Aligned"
-          },
-          {
-            "location": "src/crypto/chacha20.cpp",
             "line": 46,
             "additionalContext": "cpp-btc-primitive: api=ChaCha20Aligned"
           },
@@ -9954,11 +9787,6 @@
           {
             "location": "src/crypto/chacha20.cpp",
             "line": 302,
-            "additionalContext": "cpp-btc-primitive: api=ChaCha20"
-          },
-          {
-            "location": "src/crypto/chacha20.cpp",
-            "line": 331,
             "additionalContext": "cpp-btc-primitive: api=ChaCha20"
           },
           {
@@ -10058,32 +9886,12 @@
           },
           {
             "location": "src/crypto/chacha20.h",
-            "line": 145,
-            "additionalContext": "cpp-btc-primitive: api=FSChaCha20"
-          },
-          {
-            "location": "src/crypto/chacha20.h",
-            "line": 146,
-            "additionalContext": "cpp-btc-primitive: api=FSChaCha20"
-          },
-          {
-            "location": "src/crypto/chacha20.h",
             "line": 146,
             "additionalContext": "cpp-btc-primitive: api=FSChaCha20"
           },
           {
             "location": "src/crypto/chacha20.h",
             "line": 147,
-            "additionalContext": "cpp-btc-primitive: api=FSChaCha20"
-          },
-          {
-            "location": "src/crypto/chacha20.h",
-            "line": 147,
-            "additionalContext": "cpp-btc-primitive: api=FSChaCha20"
-          },
-          {
-            "location": "src/crypto/chacha20.h",
-            "line": 148,
             "additionalContext": "cpp-btc-primitive: api=FSChaCha20"
           },
           {
@@ -10349,11 +10157,6 @@
           },
           {
             "location": "src/crypto/sha3.cpp",
-            "line": 105,
-            "additionalContext": "cpp-btc-primitive: api=SHA3_256"
-          },
-          {
-            "location": "src/crypto/sha3.cpp",
             "line": 114,
             "additionalContext": "cpp-btc-hash-function: api=KeccakF"
           },
@@ -10369,18 +10172,8 @@
           },
           {
             "location": "src/crypto/sha3.cpp",
-            "line": 135,
-            "additionalContext": "cpp-btc-primitive: api=SHA3_256"
-          },
-          {
-            "location": "src/crypto/sha3.cpp",
             "line": 142,
             "additionalContext": "cpp-btc-hash-function: api=KeccakF"
-          },
-          {
-            "location": "src/crypto/sha3.cpp",
-            "line": 149,
-            "additionalContext": "cpp-btc-primitive: api=SHA3_256"
           },
           {
             "location": "src/crypto/sha3.cpp",
@@ -10569,7 +10362,7 @@
       "type": "cryptographic-asset",
       "bom-ref": "i2p-sam-session",
       "name": "I2P SAM v3.1 session",
-      "description": "With -i2psam, the node reaches I2P through the router's SAM bridge: a session with a persistent destination (or a transient one for outbound connections) whose b32 address is the SHA-256 of the destination. The router does the I2P cryptography; the node asks for EdDSA-SHA512-Ed25519 destinations (ed25519) and for lease sets encrypted with ECIES-X25519 or ElGamal (i2p-lease-set-encryption). The router's transports, NTCP2 and SSU2, agree on keys with X25519.",
+      "description": "With -i2psam, the node reaches I2P through the router's SAM bridge: a session with a persistent destination (or a transient one for outbound connections) whose b32 address is the SHA-256 of the destination. The router does the I2P cryptography; the node asks for EdDSA-SHA512-Ed25519 destinations (ed25519) and for lease sets encrypted with ECIES-X25519 or ElGamal (i2p-lease-set-ecies-x25519, i2p-lease-set-elgamal). The router's transports, NTCP2 and SSU2, agree on keys with X25519.",
       "cryptoProperties": {
         "assetType": "protocol",
         "protocolProperties": {
@@ -10586,7 +10379,11 @@
             },
             {
               "type": "algorithm",
-              "ref": "i2p-lease-set-encryption"
+              "ref": "i2p-lease-set-ecies-x25519"
+            },
+            {
+              "type": "algorithm",
+              "ref": "i2p-lease-set-elgamal"
             },
             {
               "type": "algorithm",
@@ -10621,43 +10418,63 @@
         "occurrences": [
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/bin/bitcoin-qt",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-qt setting=SIGNATURE_TYPE=7 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-qt setting=SIGNATURE_TYPE value=7 count=2"
           },
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/bin/bitcoin-qt",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-qt setting=i2cp.leaseSetEncType=4,0 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-qt setting=i2cp.leaseSetEncType value=0 count=2"
+          },
+          {
+            "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/bin/bitcoin-qt",
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-qt setting=i2cp.leaseSetEncType value=4 count=2"
           },
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/bin/bitcoind",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoind setting=SIGNATURE_TYPE=7 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoind setting=SIGNATURE_TYPE value=7 count=2"
           },
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/bin/bitcoind",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoind setting=i2cp.leaseSetEncType=4,0 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoind setting=i2cp.leaseSetEncType value=0 count=2"
+          },
+          {
+            "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/bin/bitcoind",
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoind setting=i2cp.leaseSetEncType value=4 count=2"
           },
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/libexec/bitcoin-gui",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-gui setting=SIGNATURE_TYPE=7 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-gui setting=SIGNATURE_TYPE value=7 count=2"
           },
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/libexec/bitcoin-gui",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-gui setting=i2cp.leaseSetEncType=4,0 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-gui setting=i2cp.leaseSetEncType value=0 count=2"
+          },
+          {
+            "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/libexec/bitcoin-gui",
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-gui setting=i2cp.leaseSetEncType value=4 count=2"
           },
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/libexec/bitcoin-node",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-node setting=SIGNATURE_TYPE=7 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-node setting=SIGNATURE_TYPE value=7 count=2"
           },
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/libexec/bitcoin-node",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-node setting=i2cp.leaseSetEncType=4,0 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-node setting=i2cp.leaseSetEncType value=0 count=2"
+          },
+          {
+            "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/libexec/bitcoin-node",
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-node setting=i2cp.leaseSetEncType value=4 count=2"
           },
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/libexec/test_bitcoin",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=test_bitcoin setting=SIGNATURE_TYPE=7 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=test_bitcoin setting=SIGNATURE_TYPE value=7 count=2"
           },
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/libexec/test_bitcoin",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=test_bitcoin setting=i2cp.leaseSetEncType=4,0 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=test_bitcoin setting=i2cp.leaseSetEncType value=0 count=2"
+          },
+          {
+            "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/libexec/test_bitcoin",
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=test_bitcoin setting=i2cp.leaseSetEncType value=4 count=2"
           },
           {
             "location": "src/i2p.cpp",
@@ -10711,23 +10528,23 @@
         "occurrences": [
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/bin/bitcoin-qt",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-qt setting=SIGNATURE_TYPE=7 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-qt setting=SIGNATURE_TYPE value=7 count=2"
           },
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/bin/bitcoind",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoind setting=SIGNATURE_TYPE=7 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoind setting=SIGNATURE_TYPE value=7 count=2"
           },
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/libexec/bitcoin-gui",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-gui setting=SIGNATURE_TYPE=7 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-gui setting=SIGNATURE_TYPE value=7 count=2"
           },
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/libexec/bitcoin-node",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-node setting=SIGNATURE_TYPE=7 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-node setting=SIGNATURE_TYPE value=7 count=2"
           },
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/libexec/test_bitcoin",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=test_bitcoin setting=SIGNATURE_TYPE=7 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=test_bitcoin setting=SIGNATURE_TYPE value=7 count=2"
           }
         ]
       }
@@ -10741,6 +10558,7 @@
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "signature",
+          "ellipticCurve": "other/Ed25519",
           "parameterSetIdentifier": "Ed25519",
           "cryptoFunctions": [
             "sign",
@@ -10781,23 +10599,23 @@
         "occurrences": [
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/bin/bitcoin-qt",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-qt setting=SIGNATURE_TYPE=7 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-qt setting=SIGNATURE_TYPE value=7 count=2"
           },
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/bin/bitcoind",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoind setting=SIGNATURE_TYPE=7 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoind setting=SIGNATURE_TYPE value=7 count=2"
           },
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/libexec/bitcoin-gui",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-gui setting=SIGNATURE_TYPE=7 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-gui setting=SIGNATURE_TYPE value=7 count=2"
           },
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/libexec/bitcoin-node",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-node setting=SIGNATURE_TYPE=7 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-node setting=SIGNATURE_TYPE value=7 count=2"
           },
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/libexec/test_bitcoin",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=test_bitcoin setting=SIGNATURE_TYPE=7 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=test_bitcoin setting=SIGNATURE_TYPE value=7 count=2"
           }
         ]
       }
@@ -10811,6 +10629,8 @@
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "ellipticCurve": "other/Curve25519",
           "parameterSetIdentifier": "X25519",
           "cryptoFunctions": [
             "keygen",
@@ -10873,19 +10693,90 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "i2p-lease-set-encryption",
-      "name": "ECIES-X25519 and ElGamal-2048",
-      "description": "How peers encrypt to the node's I2P destination: the node asks the router for lease sets of encryption types 4 and 0 (i2cp.leaseSetEncType=4,0), ECIES-X25519 and ElGamal over a 2048-bit group, so routers that offer only ElGamal can still reach it. Accepting ElGamal is Bitcoin Core's choice, in src/i2p.cpp; the router does the encryption.",
+      "bom-ref": "i2p-lease-set-ecies-x25519",
+      "name": "ECIES-X25519",
+      "description": "How peers encrypt to the node's I2P destination, by preference: the node asks the router for lease sets of encryption type 4, ECIES-X25519-AEAD-Ratchet (X25519 key agreement, ChaCha20-Poly1305 and HKDF), beside type 0 (i2p-lease-set-elgamal). The choice is Bitcoin Core's, in src/i2p.cpp; the router does the encryption.",
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
-          "primitive": "pke",
-          "parameterSetIdentifier": "I2P encryption types 4 and 0",
+          "ellipticCurve": "other/Curve25519",
+          "parameterSetIdentifier": "I2P encryption type 4",
           "cryptoFunctions": [
             "encapsulate",
             "decapsulate"
           ],
+          "primitive": "pke",
           "algorithmFamily": "ECIES",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "tq:cbom:category",
+          "value": "anonymity-networks"
+        },
+        {
+          "name": "tq:cbom:basis",
+          "value": "inferred"
+        },
+        {
+          "name": "tq:cbom:builds:shown",
+          "value": "x86_64-apple-darwin"
+        },
+        {
+          "name": "tq:cbom:levels:shor",
+          "value": "true"
+        },
+        {
+          "name": "tq:cbom:levels:sources",
+          "value": "IETF RFC 7748, Elliptic Curves for Security (2016), section 4.1 (Curve25519, about 128 bits of security), https://www.rfc-editor.org/rfc/rfc7748; NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026), sections 4.1.1 to 4.1.3, Tables 2, 4 and 8; quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035 at every strength, https://doi.org/10.6028/NIST.IR.8547"
+        },
+        {
+          "name": "tq:cbom:levels:note",
+          "value": "Its key agreement is X25519, which sets its level: 128 bits, and Shor's algorithm breaks it, so recorded traffic to the node's destination can be decrypted later."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/bin/bitcoin-qt",
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-qt setting=i2cp.leaseSetEncType value=4 count=2"
+          },
+          {
+            "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/bin/bitcoind",
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoind setting=i2cp.leaseSetEncType value=4 count=2"
+          },
+          {
+            "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/libexec/bitcoin-gui",
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-gui setting=i2cp.leaseSetEncType value=4 count=2"
+          },
+          {
+            "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/libexec/bitcoin-node",
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-node setting=i2cp.leaseSetEncType value=4 count=2"
+          },
+          {
+            "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/libexec/test_bitcoin",
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=test_bitcoin setting=i2cp.leaseSetEncType value=4 count=2"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "i2p-lease-set-elgamal",
+      "name": "ElGamal-2048",
+      "description": "The node's lease sets also offer encryption type 0, ElGamal over a 2048-bit group (with AES-256 and session tags), so routers that have only ElGamal can still reach it. I2P calls the type obsolete; accepting it is Bitcoin Core's choice, in src/i2p.cpp, and the router does the encryption.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "I2P encryption type 0",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ],
+          "primitive": "pke",
+          "algorithmFamily": "ElGamal",
           "classicalSecurityLevel": 112,
           "nistQuantumSecurityLevel": 0
         }
@@ -10909,34 +10800,34 @@
         },
         {
           "name": "tq:cbom:levels:sources",
-          "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; IETF RFC 7748, Elliptic Curves for Security (2016), section 4.1 (Curve25519, about 128 bits of security), https://www.rfc-editor.org/rfc/rfc7748; NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026), sections 4.1.1 to 4.1.3, Tables 2, 4 and 8; quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035 at every strength, https://doi.org/10.6028/NIST.IR.8547"
+          "value": "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (2020), Table 2 (comparable strengths) and Table 3 (hash functions), https://doi.org/10.6028/NIST.SP.800-57pt1r5; NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026), sections 4.1.1 to 4.1.3, Tables 2, 4 and 8; quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035 at every strength, https://doi.org/10.6028/NIST.IR.8547"
         },
         {
           "name": "tq:cbom:levels:note",
-          "value": "The weaker of the two types the node accepts: ElGamal over a 2048-bit group, which SP 800-57 rates at 112 bits as it does finite-field Diffie-Hellman of that size. ECIES-X25519 alone would give 128. Shor's algorithm breaks both."
+          "value": "ElGamal over a 2048-bit group, which SP 800-57 rates at 112 bits as it does finite-field Diffie-Hellman of that size; Shor's algorithm breaks it. A peer whose router has only this type encrypts with it, so the node's lease sets are as strong as this, the weaker type."
         }
       ],
       "evidence": {
         "occurrences": [
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/bin/bitcoin-qt",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-qt setting=i2cp.leaseSetEncType=4,0 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-qt setting=i2cp.leaseSetEncType value=0 count=2"
           },
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/bin/bitcoind",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoind setting=i2cp.leaseSetEncType=4,0 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoind setting=i2cp.leaseSetEncType value=0 count=2"
           },
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/libexec/bitcoin-gui",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-gui setting=i2cp.leaseSetEncType=4,0 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-gui setting=i2cp.leaseSetEncType value=0 count=2"
           },
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/libexec/bitcoin-node",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-node setting=i2cp.leaseSetEncType=4,0 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=bitcoin-node setting=i2cp.leaseSetEncType value=0 count=2"
           },
           {
             "location": "bitcoin-32.1-x86_64-apple-darwin.tar.gz/bitcoin-32.1/libexec/test_bitcoin",
-            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=test_bitcoin setting=i2cp.leaseSetEncType=4,0 count=2"
+            "additionalContext": "bin-str-i2p: host=x86_64-apple-darwin binary=test_bitcoin setting=i2cp.leaseSetEncType value=0 count=2"
           }
         ]
       }
@@ -13506,6 +13397,13 @@
       "version": "0.8.1",
       "purl": "pkg:github/bitcoin-core/secp256k1@0.8.1",
       "description": "Bitcoin Core's elliptic curve library, vendored in src/secp256k1 and built statically with the ecdh module off and recovery and musig on (cmake/secp256k1.cmake); extrakeys, schnorrsig, ellswift and silentpayments are on by default. Constant-time signing, with context randomization against side channels; assembly on x86_64.",
+      "externalReferences": [
+        {
+          "url": "https://github.com/bitcoin-core/secp256k1",
+          "type": "vcs",
+          "comment": "The git subtree at src/secp256k1, split from commit a7f264373e5b187536c21e434f632b571b3ab178."
+        }
+      ],
       "properties": [
         {
           "name": "tq:cbom:builds:shown",
@@ -13959,7 +13857,16 @@
       "type": "library",
       "bom-ref": "ctaes",
       "name": "ctaes",
+      "version": "003a4acfc273932ab8c2e276cde3b4f3541012dd",
+      "purl": "pkg:github/bitcoin-core/ctaes@003a4acfc273932ab8c2e276cde3b4f3541012dd",
       "description": "Pieter Wuille's constant-time AES (src/crypto/ctaes), behind Bitcoin Core's AES-256 for wallet encryption. Its functions are named AES_*, like OpenSSL's, but it has no OpenSSL code.",
+      "externalReferences": [
+        {
+          "url": "https://github.com/bitcoin-core/ctaes",
+          "type": "vcs",
+          "comment": "The git subtree at src/crypto/ctaes."
+        }
+      ],
       "properties": [
         {
           "name": "tq:cbom:builds:shown",
@@ -14036,7 +13943,15 @@
       "bom-ref": "leveldb",
       "name": "LevelDB",
       "version": "1.22",
-      "description": "The key-value store of the block index, the chainstate and the indexes, vendored in src/leveldb; checksums every block with CRC-32C. Its own hash (util/hash.cc) and Random are not cryptographic.",
+      "purl": "pkg:github/bitcoin-core/leveldb-subtree@13da2d6758396bd21bf76ca76f514700f82b2a62",
+      "description": "The key-value store of the block index, the chainstate and the indexes, vendored in src/leveldb; checksums every block with CRC-32C, which it computes with Google's crc32c library (google-crc32c). Its own hash (util/hash.cc) and Random are not cryptographic.",
+      "externalReferences": [
+        {
+          "url": "https://github.com/bitcoin-core/leveldb-subtree",
+          "type": "vcs",
+          "comment": "The git subtree at src/leveldb (branch bitcoin-fork); upstream is https://github.com/google/leveldb."
+        }
+      ],
       "properties": [
         {
           "name": "tq:cbom:builds:shown",
@@ -14051,6 +13966,13 @@
       "version": "1.1.0",
       "purl": "pkg:github/google/crc32c@1.1.0",
       "description": "Google's CRC-32C library, vendored in src/crc32c, with SSE4.2 and ARMv8 CRC code paths, for LevelDB.",
+      "externalReferences": [
+        {
+          "url": "https://github.com/bitcoin-core/crc32c-subtree",
+          "type": "vcs",
+          "comment": "The git subtree at src/crc32c (branch bitcoin-fork), split from commit efb8ea04e4a5b6a18dc4bc1908fd1cb2dcefb585."
+        }
+      ],
       "properties": [
         {
           "name": "tq:cbom:builds:shown",
@@ -14079,6 +14001,13 @@
       "version": "0.0.1",
       "purl": "pkg:github/bitcoin-core/minisketch@0.0.1",
       "description": "BCH-based set reconciliation for Erlay (BIP330), vendored in src/minisketch. It randomizes each sketch's field basis with std::random_device and SipHash; Erlay is off by default and debug-only in this release.",
+      "externalReferences": [
+        {
+          "url": "https://github.com/bitcoin-core/minisketch",
+          "type": "vcs",
+          "comment": "The git subtree at src/minisketch, split from commit 4a179c61e3cbe3ac2b3c027764ce8eb5183155e1."
+        }
+      ],
       "properties": [
         {
           "name": "tq:cbom:builds:shown",
@@ -14107,6 +14036,19 @@
       "version": "6.8.4",
       "purl": "pkg:generic/qt@6.8.4",
       "description": "The GUI toolkit (bitcoin-qt, bitcoin-gui), built from source by depends without OpenSSL, Schannel, Secure Transport, GSSAPI, HTTP, network proxies and SOCKS5, so it has no TLS. Its zlib's CRC-32 table is in the GUI executables.",
+      "externalReferences": [
+        {
+          "url": "https://download.qt.io/archive/qt/6.8/6.8.4/submodules/qtbase-everywhere-opensource-src-6.8.4.tar.xz",
+          "type": "source-distribution",
+          "comment": "qtbase, as depends/packages/qt_details.mk pins it.",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "532dfbf3fa3cbc68fa37441ea9e81c5009da044eaecda78ffaeafd8bd125532f"
+            }
+          ]
+        }
+      ],
       "properties": [
         {
           "name": "tq:cbom:builds:shown",
@@ -14178,6 +14120,19 @@
       "version": "4.3.5",
       "purl": "pkg:generic/zeromq@4.3.5",
       "description": "libzmq for -zmqpub notifications, built by depends without libsodium and without the CURVE mechanism. A depends patch (builtin_sha1.patch) leaves out libzmq's bundled SHA-1, which only its WebSocket transport uses, and that transport isn't built.",
+      "externalReferences": [
+        {
+          "url": "https://github.com/zeromq/libzmq/releases/download/v4.3.5/zeromq-4.3.5.tar.gz",
+          "type": "source-distribution",
+          "comment": "As depends/packages/zeromq.mk pins it.",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "6653ef5910f17954861fe72332e68b03ca6e4d9c7160eb3a8de5a5a913bfab43"
+            }
+          ]
+        }
+      ],
       "properties": [
         {
           "name": "tq:cbom:builds:shown",
@@ -14206,6 +14161,19 @@
       "version": "1.5.0",
       "purl": "pkg:generic/capnproto@1.5.0",
       "description": "Serialization and RPC for the multiprocess binaries (bitcoin-node, bitcoin-gui) over local Unix sockets, built without OpenSSL, so KJ's TLS is absent.",
+      "externalReferences": [
+        {
+          "url": "https://capnproto.org/capnproto-cxx-1.5.0.tar.gz",
+          "type": "source-distribution",
+          "comment": "As depends/packages/native_capnp.mk pins it, built without OpenSSL and zlib.",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "77dbc13ca82d9c87ddb4581dd49559d45b63096433d3dadea08b7f31b360a5ba"
+            }
+          ]
+        }
+      ],
       "properties": [
         {
           "name": "tq:cbom:builds:shown",
@@ -14234,6 +14202,19 @@
       "version": "3.50.4",
       "purl": "pkg:generic/sqlite@3.50.4",
       "description": "The wallet database. It has no encryption; the wallet encrypts its private keys itself.",
+      "externalReferences": [
+        {
+          "url": "https://sqlite.org/2025/sqlite-autoconf-3500400.tar.gz",
+          "type": "source-distribution",
+          "comment": "As depends/packages/sqlite.mk pins it.",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "a3db587a1b92ee5ddac2f66b3edb41b26f9c867275782d46c3a088977d6a5b18"
+            }
+          ]
+        }
+      ],
       "properties": [
         {
           "name": "tq:cbom:builds:shown",
@@ -14248,6 +14229,19 @@
       "version": "1.91.0",
       "purl": "pkg:generic/boost@1.91.0",
       "description": "Header-only Boost compiled into the binaries: Boost.MultiIndex, for the mempool's indexes. No cryptography: its hash functions are for hash tables.",
+      "externalReferences": [
+        {
+          "url": "https://github.com/boostorg/boost/releases/download/boost-1.91.0-1/boost-1.91.0-1-cmake.tar.gz",
+          "type": "source-distribution",
+          "comment": "As depends/packages/boost.mk pins it.",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "8a82bd11a720c70923806c36ee5c26dbd2d630c1eaa1d8fad9a7bd5529908a26"
+            }
+          ]
+        }
+      ],
       "properties": [
         {
           "name": "tq:cbom:builds:shown",
@@ -14262,6 +14256,52 @@
       "version": "4.1.1",
       "purl": "pkg:generic/qrencode@4.1.1",
       "description": "QR codes for payment requests in the GUI, linked statically. No cryptography: its error correction is a Reed-Solomon code.",
+      "externalReferences": [
+        {
+          "url": "https://fukuchi.org/works/qrencode/qrencode-4.1.1.tar.gz",
+          "type": "source-distribution",
+          "comment": "As depends/packages/qrencode.mk pins it, built without libpng and iconv.",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "da448ed4f52aba6bcb0cd48cac0dd51b8692bccc4cd127431402fca6f8171e8e"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "tq:cbom:builds:shown",
+          "value": "none"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "libmultiprocess",
+      "name": "libmultiprocess",
+      "version": "13.0",
+      "purl": "pkg:github/bitcoin-core/libmultiprocess@e8de5c7b68e0ae21c94ae92aa22e5c3b213f9c12",
+      "description": "Cap'n Proto interprocess calls for the multiprocess binaries (bitcoin-node, bitcoin-gui), vendored in src/ipc/libmultiprocess; its version is MP_MAJOR_VERSION and MP_MINOR_VERSION in include/mp/version.h. It authenticates nothing and encrypts nothing: its peers are the node's own processes, over local sockets.",
+      "externalReferences": [
+        {
+          "url": "https://github.com/bitcoin-core/libmultiprocess",
+          "type": "vcs",
+          "comment": "The git subtree at src/ipc/libmultiprocess, split from commit e8de5c7b68e0ae21c94ae92aa22e5c3b213f9c12."
+        }
+      ],
+      "properties": [
+        {
+          "name": "tq:cbom:builds:shown",
+          "value": "none"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "univalue",
+      "name": "UniValue",
+      "description": "The JSON library of the RPC interface and the REST server, in src/univalue. Bitcoin Core maintains it in its own tree, no longer as a subtree, so it has no version or package of its own: it is Bitcoin Core's code at the commit the CBOM describes. No cryptography.",
       "properties": [
         {
           "name": "tq:cbom:builds:shown",
@@ -14284,7 +14324,47 @@
         "capnp",
         "sqlite",
         "boost",
-        "qrencode"
+        "qrencode",
+        "libmultiprocess",
+        "univalue"
+      ],
+      "provides": [
+        "sha256",
+        "sha256-x86-sse4",
+        "sha256-x86-avx2",
+        "sha256-x86-shani",
+        "sha256d",
+        "proof-of-work",
+        "merkle-root",
+        "taproot-tagged-hashes",
+        "ripemd160",
+        "sha1",
+        "siphash-2-4",
+        "siphash-1-3-uj",
+        "signature-cache-hash",
+        "addrman-bucketing",
+        "muhash3072",
+        "block-filter-gcs",
+        "murmurhash3",
+        "obfuscation-key",
+        "rng-strong",
+        "sha512",
+        "fast-random",
+        "insecure-random",
+        "bip32-derivation",
+        "hmac-sha512",
+        "base58check",
+        "memory-cleanse",
+        "psbt",
+        "wallet-passphrase-kdf",
+        "rpcauth-hmac",
+        "bip324-transport",
+        "v1-transport",
+        "hkdf-sha256",
+        "chacha20-poly1305",
+        "chacha20",
+        "sha3-256",
+        "tor-control-auth"
       ]
     },
     {
@@ -14309,9 +14389,10 @@
     },
     {
       "ref": "leveldb",
-      "provides": [
-        "crc32c"
-      ]
+      "dependsOn": [
+        "google-crc32c"
+      ],
+      "provides": []
     },
     {
       "ref": "google-crc32c",
@@ -14352,9 +14433,114 @@
     {
       "ref": "qrencode",
       "provides": []
+    },
+    {
+      "ref": "libmultiprocess",
+      "dependsOn": [
+        "capnp"
+      ],
+      "provides": []
+    },
+    {
+      "ref": "univalue",
+      "provides": []
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "complete",
+      "dependencies": [
+        "libsecp256k1",
+        "ctaes",
+        "leveldb",
+        "google-crc32c",
+        "minisketch",
+        "zeromq",
+        "capnp",
+        "sqlite",
+        "boost",
+        "qrencode",
+        "libmultiprocess",
+        "univalue"
+      ]
+    },
+    {
+      "aggregate": "incomplete",
+      "dependencies": [
+        "system",
+        "qt"
+      ]
     }
   ],
   "citations": [
+    {
+      "bom-ref": "citation:collector:binaries",
+      "pointers": [
+        "/metadata/properties/6",
+        "/metadata/properties/7"
+      ],
+      "timestamp": "2026-12-16T00:00:00Z",
+      "attributedTo": "collector:binaries",
+      "note": "Recorded by cbom-tools/collectors/binaries.py about its own run: what it read and how, such as the files in scope, the artifacts and their SHA-256, and the runs."
+    },
+    {
+      "bom-ref": "citation:collector:code",
+      "pointers": [
+        "/metadata/properties/8",
+        "/metadata/properties/94",
+        "/metadata/properties/95"
+      ],
+      "timestamp": "2026-12-16T00:00:00Z",
+      "attributedTo": "collector:code",
+      "note": "Recorded by cbom-tools/collectors/code.py about its own run: what it read and how, such as the files in scope, the artifacts and their SHA-256, and the runs."
+    },
+    {
+      "bom-ref": "citation:collector:release",
+      "pointers": [
+        "/metadata/properties/96",
+        "/metadata/properties/97",
+        "/metadata/properties/98",
+        "/metadata/properties/99",
+        "/metadata/properties/100",
+        "/metadata/properties/101",
+        "/metadata/properties/102",
+        "/metadata/properties/103",
+        "/metadata/properties/104",
+        "/metadata/properties/105",
+        "/metadata/properties/106",
+        "/metadata/properties/107",
+        "/metadata/properties/108",
+        "/metadata/properties/109",
+        "/metadata/properties/110",
+        "/metadata/properties/111",
+        "/metadata/properties/112",
+        "/metadata/properties/113",
+        "/metadata/properties/114",
+        "/metadata/properties/115",
+        "/metadata/properties/116",
+        "/metadata/properties/117",
+        "/metadata/properties/118",
+        "/metadata/properties/119",
+        "/metadata/properties/120",
+        "/metadata/properties/121",
+        "/metadata/properties/122",
+        "/metadata/properties/123",
+        "/metadata/properties/124"
+      ],
+      "timestamp": "2026-12-16T00:00:00Z",
+      "attributedTo": "collector:release",
+      "note": "Recorded by cbom-tools/collectors/release.py about its own run: what it read and how, such as the files in scope, the artifacts and their SHA-256, and the runs."
+    },
+    {
+      "bom-ref": "citation:collector:runtime",
+      "pointers": [
+        "/metadata/properties/125",
+        "/metadata/properties/126"
+      ],
+      "timestamp": "2026-12-16T00:00:00Z",
+      "attributedTo": "collector:runtime",
+      "note": "Recorded by cbom-tools/collectors/runtime.py about its own run: what it read and how, such as the files in scope, the artifacts and their SHA-256, and the runs."
+    },
     {
       "bom-ref": "citation:data:checklist",
       "pointers": [
@@ -14376,7 +14562,7 @@
         "/metadata/properties/142",
         "/metadata/properties/143"
       ],
-      "timestamp": "2026-12-14T00:00:00Z",
+      "timestamp": "2026-12-16T00:00:00Z",
       "attributedTo": "data:checklist",
       "note": "Answered in v32.1/checklist.yaml, which the agent drafts and people review in pull requests."
     },
@@ -14439,19 +14625,22 @@
         "/components/52/cryptoProperties/algorithmProperties/primitive",
         "/components/52/cryptoProperties/algorithmProperties/algorithmFamily",
         "/components/55/cryptoProperties/algorithmProperties/algorithmFamily",
+        "/components/57/cryptoProperties/algorithmProperties/primitive",
         "/components/57/cryptoProperties/algorithmProperties/algorithmFamily",
-        "/components/67/cryptoProperties/algorithmProperties/algorithmFamily",
+        "/components/58/cryptoProperties/algorithmProperties/primitive",
+        "/components/58/cryptoProperties/algorithmProperties/algorithmFamily",
         "/components/68/cryptoProperties/algorithmProperties/algorithmFamily",
-        "/components/71/cryptoProperties/algorithmProperties/primitive",
-        "/components/71/cryptoProperties/algorithmProperties/algorithmFamily",
+        "/components/69/cryptoProperties/algorithmProperties/algorithmFamily",
+        "/components/72/cryptoProperties/algorithmProperties/primitive",
         "/components/72/cryptoProperties/algorithmProperties/algorithmFamily",
-        "/components/74/cryptoProperties/algorithmProperties/primitive",
-        "/components/74/cryptoProperties/algorithmProperties/algorithmFamily",
+        "/components/73/cryptoProperties/algorithmProperties/algorithmFamily",
         "/components/75/cryptoProperties/algorithmProperties/primitive",
         "/components/75/cryptoProperties/algorithmProperties/algorithmFamily",
-        "/components/76/cryptoProperties/algorithmProperties/algorithmFamily"
+        "/components/76/cryptoProperties/algorithmProperties/primitive",
+        "/components/76/cryptoProperties/algorithmProperties/algorithmFamily",
+        "/components/77/cryptoProperties/algorithmProperties/algorithmFamily"
       ],
-      "timestamp": "2026-12-14T00:00:00Z",
+      "timestamp": "2026-12-16T00:00:00Z",
       "attributedTo": "data:cryptography-registry",
       "note": "Filled in from the asset's name, which fits a naming pattern in the registry."
     },
@@ -14800,6 +14989,7 @@
         "/components/55/name",
         "/components/55/description",
         "/components/55/cryptoProperties/algorithmProperties/primitive",
+        "/components/55/cryptoProperties/algorithmProperties/ellipticCurve",
         "/components/55/cryptoProperties/algorithmProperties/parameterSetIdentifier",
         "/components/55/cryptoProperties/algorithmProperties/cryptoFunctions",
         "/components/55/cryptoProperties/assetType",
@@ -14807,28 +14997,29 @@
         "/components/56/name",
         "/components/56/description",
         "/components/56/cryptoProperties/algorithmProperties/primitive",
+        "/components/56/cryptoProperties/algorithmProperties/algorithmFamily",
+        "/components/56/cryptoProperties/algorithmProperties/ellipticCurve",
         "/components/56/cryptoProperties/algorithmProperties/parameterSetIdentifier",
         "/components/56/cryptoProperties/algorithmProperties/cryptoFunctions",
         "/components/56/cryptoProperties/assetType",
         "/components/56/properties/0",
         "/components/57/name",
         "/components/57/description",
-        "/components/57/cryptoProperties/algorithmProperties/primitive",
+        "/components/57/cryptoProperties/algorithmProperties/ellipticCurve",
         "/components/57/cryptoProperties/algorithmProperties/parameterSetIdentifier",
         "/components/57/cryptoProperties/algorithmProperties/cryptoFunctions",
         "/components/57/cryptoProperties/assetType",
         "/components/57/properties/0",
         "/components/58/name",
         "/components/58/description",
-        "/components/58/cryptoProperties/protocolProperties/type",
-        "/components/58/cryptoProperties/protocolProperties/relatedCryptographicAssets",
+        "/components/58/cryptoProperties/algorithmProperties/parameterSetIdentifier",
+        "/components/58/cryptoProperties/algorithmProperties/cryptoFunctions",
         "/components/58/cryptoProperties/assetType",
         "/components/58/properties/0",
         "/components/59/name",
         "/components/59/description",
-        "/components/59/cryptoProperties/relatedCryptoMaterialProperties/type",
-        "/components/59/cryptoProperties/relatedCryptoMaterialProperties/size",
-        "/components/59/cryptoProperties/relatedCryptoMaterialProperties/relatedCryptographicAssets",
+        "/components/59/cryptoProperties/protocolProperties/type",
+        "/components/59/cryptoProperties/protocolProperties/relatedCryptographicAssets",
         "/components/59/cryptoProperties/assetType",
         "/components/59/properties/0",
         "/components/60/name",
@@ -14841,6 +15032,7 @@
         "/components/61/name",
         "/components/61/description",
         "/components/61/cryptoProperties/relatedCryptoMaterialProperties/type",
+        "/components/61/cryptoProperties/relatedCryptoMaterialProperties/size",
         "/components/61/cryptoProperties/relatedCryptoMaterialProperties/relatedCryptographicAssets",
         "/components/61/cryptoProperties/assetType",
         "/components/61/properties/0",
@@ -14852,11 +15044,8 @@
         "/components/62/properties/0",
         "/components/63/name",
         "/components/63/description",
-        "/components/63/cryptoProperties/certificateProperties/subjectName",
-        "/components/63/cryptoProperties/certificateProperties/issuerName",
-        "/components/63/cryptoProperties/certificateProperties/notValidAfter",
-        "/components/63/cryptoProperties/certificateProperties/certificateFormat",
-        "/components/63/cryptoProperties/certificateProperties/relatedCryptographicAssets",
+        "/components/63/cryptoProperties/relatedCryptoMaterialProperties/type",
+        "/components/63/cryptoProperties/relatedCryptoMaterialProperties/relatedCryptographicAssets",
         "/components/63/cryptoProperties/assetType",
         "/components/63/properties/0",
         "/components/64/name",
@@ -14888,10 +15077,11 @@
         "/components/66/properties/0",
         "/components/67/name",
         "/components/67/description",
-        "/components/67/cryptoProperties/algorithmProperties/primitive",
-        "/components/67/cryptoProperties/algorithmProperties/parameterSetIdentifier",
-        "/components/67/cryptoProperties/algorithmProperties/padding",
-        "/components/67/cryptoProperties/algorithmProperties/cryptoFunctions",
+        "/components/67/cryptoProperties/certificateProperties/subjectName",
+        "/components/67/cryptoProperties/certificateProperties/issuerName",
+        "/components/67/cryptoProperties/certificateProperties/notValidAfter",
+        "/components/67/cryptoProperties/certificateProperties/certificateFormat",
+        "/components/67/cryptoProperties/certificateProperties/relatedCryptographicAssets",
         "/components/67/cryptoProperties/assetType",
         "/components/67/properties/0",
         "/components/68/name",
@@ -14904,9 +15094,10 @@
         "/components/68/properties/0",
         "/components/69/name",
         "/components/69/description",
-        "/components/69/cryptoProperties/relatedCryptoMaterialProperties/type",
-        "/components/69/cryptoProperties/relatedCryptoMaterialProperties/size",
-        "/components/69/cryptoProperties/relatedCryptoMaterialProperties/relatedCryptographicAssets",
+        "/components/69/cryptoProperties/algorithmProperties/primitive",
+        "/components/69/cryptoProperties/algorithmProperties/parameterSetIdentifier",
+        "/components/69/cryptoProperties/algorithmProperties/padding",
+        "/components/69/cryptoProperties/algorithmProperties/cryptoFunctions",
         "/components/69/cryptoProperties/assetType",
         "/components/69/properties/0",
         "/components/70/name",
@@ -14918,57 +15109,58 @@
         "/components/70/properties/0",
         "/components/71/name",
         "/components/71/description",
-        "/components/71/cryptoProperties/algorithmProperties/cryptoFunctions",
+        "/components/71/cryptoProperties/relatedCryptoMaterialProperties/type",
+        "/components/71/cryptoProperties/relatedCryptoMaterialProperties/size",
+        "/components/71/cryptoProperties/relatedCryptoMaterialProperties/relatedCryptographicAssets",
         "/components/71/cryptoProperties/assetType",
         "/components/71/properties/0",
         "/components/72/name",
         "/components/72/description",
-        "/components/72/cryptoProperties/algorithmProperties/primitive",
-        "/components/72/cryptoProperties/algorithmProperties/parameterSetIdentifier",
         "/components/72/cryptoProperties/algorithmProperties/cryptoFunctions",
         "/components/72/cryptoProperties/assetType",
         "/components/72/properties/0",
         "/components/73/name",
         "/components/73/description",
-        "/components/73/cryptoProperties/relatedCryptoMaterialProperties/type",
-        "/components/73/cryptoProperties/relatedCryptoMaterialProperties/relatedCryptographicAssets",
+        "/components/73/cryptoProperties/algorithmProperties/primitive",
+        "/components/73/cryptoProperties/algorithmProperties/parameterSetIdentifier",
+        "/components/73/cryptoProperties/algorithmProperties/cryptoFunctions",
         "/components/73/cryptoProperties/assetType",
         "/components/73/properties/0",
         "/components/74/name",
         "/components/74/description",
-        "/components/74/cryptoProperties/algorithmProperties/cryptoFunctions",
+        "/components/74/cryptoProperties/relatedCryptoMaterialProperties/type",
+        "/components/74/cryptoProperties/relatedCryptoMaterialProperties/relatedCryptographicAssets",
         "/components/74/cryptoProperties/assetType",
         "/components/74/properties/0",
-        "/components/74/properties/5",
         "/components/75/name",
         "/components/75/description",
         "/components/75/cryptoProperties/algorithmProperties/cryptoFunctions",
         "/components/75/cryptoProperties/assetType",
         "/components/75/properties/0",
+        "/components/75/properties/5",
         "/components/76/name",
         "/components/76/description",
-        "/components/76/cryptoProperties/algorithmProperties/primitive",
         "/components/76/cryptoProperties/algorithmProperties/cryptoFunctions",
         "/components/76/cryptoProperties/assetType",
         "/components/76/properties/0",
-        "/components/76/properties/6",
         "/components/77/name",
         "/components/77/description",
-        "/components/77/cryptoProperties/protocolProperties/type",
-        "/components/77/cryptoProperties/protocolProperties/version",
+        "/components/77/cryptoProperties/algorithmProperties/primitive",
+        "/components/77/cryptoProperties/algorithmProperties/cryptoFunctions",
         "/components/77/cryptoProperties/assetType",
         "/components/77/properties/0",
-        "/components/77/properties/3",
+        "/components/77/properties/6",
         "/components/78/name",
         "/components/78/description",
         "/components/78/cryptoProperties/protocolProperties/type",
-        "/components/78/cryptoProperties/protocolProperties/relatedCryptographicAssets",
+        "/components/78/cryptoProperties/protocolProperties/version",
         "/components/78/cryptoProperties/assetType",
         "/components/78/properties/0",
+        "/components/78/properties/3",
         "/components/79/name",
         "/components/79/description",
-        "/components/79/cryptoProperties/algorithmProperties/primitive",
-        "/components/79/cryptoProperties/algorithmProperties/cryptoFunctions",
+        "/components/79/cryptoProperties/protocolProperties/type",
+        "/components/79/cryptoProperties/protocolProperties/relatedCryptographicAssets",
         "/components/79/cryptoProperties/assetType",
         "/components/79/properties/0",
         "/components/80/name",
@@ -14978,52 +15170,81 @@
         "/components/80/cryptoProperties/assetType",
         "/components/80/properties/0",
         "/components/81/name",
-        "/components/81/version",
-        "/components/81/purl",
         "/components/81/description",
+        "/components/81/cryptoProperties/algorithmProperties/primitive",
+        "/components/81/cryptoProperties/algorithmProperties/cryptoFunctions",
+        "/components/81/cryptoProperties/assetType",
+        "/components/81/properties/0",
         "/components/82/name",
+        "/components/82/version",
+        "/components/82/purl",
         "/components/82/description",
+        "/components/82/externalReferences",
         "/components/83/name",
         "/components/83/version",
+        "/components/83/purl",
         "/components/83/description",
+        "/components/83/externalReferences",
         "/components/84/name",
         "/components/84/version",
         "/components/84/purl",
         "/components/84/description",
+        "/components/84/externalReferences",
         "/components/85/name",
         "/components/85/version",
         "/components/85/purl",
         "/components/85/description",
+        "/components/85/externalReferences",
         "/components/86/name",
         "/components/86/version",
         "/components/86/purl",
         "/components/86/description",
+        "/components/86/externalReferences",
         "/components/87/name",
         "/components/87/version",
         "/components/87/purl",
         "/components/87/description",
+        "/components/87/externalReferences",
         "/components/88/name",
         "/components/88/version",
         "/components/88/purl",
         "/components/88/description",
+        "/components/88/externalReferences",
         "/components/89/name",
         "/components/89/version",
         "/components/89/purl",
         "/components/89/description",
+        "/components/89/externalReferences",
         "/components/90/name",
         "/components/90/version",
         "/components/90/purl",
         "/components/90/description",
+        "/components/90/externalReferences",
         "/components/91/name",
         "/components/91/version",
         "/components/91/purl",
         "/components/91/description",
+        "/components/91/externalReferences",
+        "/components/92/name",
+        "/components/92/version",
+        "/components/92/purl",
+        "/components/92/description",
+        "/components/92/externalReferences",
+        "/components/93/name",
+        "/components/93/version",
+        "/components/93/purl",
+        "/components/93/description",
+        "/components/93/externalReferences",
+        "/components/94/name",
+        "/components/94/description",
         "/metadata/properties/144",
         "/metadata/properties/145",
         "/metadata/properties/146",
-        "/metadata/properties/147"
+        "/metadata/properties/147",
+        "/dependencies",
+        "/compositions"
       ],
-      "timestamp": "2026-12-14T00:00:00Z",
+      "timestamp": "2026-12-16T00:00:00Z",
       "attributedTo": "data:inventory",
       "note": "Decided in v32.1/inventory.yaml, which the agent drafts and people review in pull requests."
     },
@@ -15187,28 +15408,29 @@
         "/components/57/properties/3",
         "/components/57/properties/4",
         "/components/57/properties/5",
-        "/components/67/cryptoProperties/algorithmProperties/classicalSecurityLevel",
-        "/components/67/cryptoProperties/algorithmProperties/nistQuantumSecurityLevel",
-        "/components/67/properties/3",
-        "/components/67/properties/4",
+        "/components/58/cryptoProperties/algorithmProperties/classicalSecurityLevel",
+        "/components/58/cryptoProperties/algorithmProperties/nistQuantumSecurityLevel",
+        "/components/58/properties/3",
+        "/components/58/properties/4",
+        "/components/58/properties/5",
         "/components/68/cryptoProperties/algorithmProperties/classicalSecurityLevel",
         "/components/68/cryptoProperties/algorithmProperties/nistQuantumSecurityLevel",
         "/components/68/properties/3",
         "/components/68/properties/4",
-        "/components/68/properties/5",
-        "/components/71/cryptoProperties/algorithmProperties/classicalSecurityLevel",
-        "/components/71/cryptoProperties/algorithmProperties/nistQuantumSecurityLevel",
-        "/components/71/properties/3",
-        "/components/71/properties/4",
+        "/components/69/cryptoProperties/algorithmProperties/classicalSecurityLevel",
+        "/components/69/cryptoProperties/algorithmProperties/nistQuantumSecurityLevel",
+        "/components/69/properties/3",
+        "/components/69/properties/4",
+        "/components/69/properties/5",
         "/components/72/cryptoProperties/algorithmProperties/classicalSecurityLevel",
         "/components/72/cryptoProperties/algorithmProperties/nistQuantumSecurityLevel",
         "/components/72/properties/3",
         "/components/72/properties/4",
-        "/components/72/properties/5",
-        "/components/74/cryptoProperties/algorithmProperties/classicalSecurityLevel",
-        "/components/74/cryptoProperties/algorithmProperties/nistQuantumSecurityLevel",
-        "/components/74/properties/3",
-        "/components/74/properties/4",
+        "/components/73/cryptoProperties/algorithmProperties/classicalSecurityLevel",
+        "/components/73/cryptoProperties/algorithmProperties/nistQuantumSecurityLevel",
+        "/components/73/properties/3",
+        "/components/73/properties/4",
+        "/components/73/properties/5",
         "/components/75/cryptoProperties/algorithmProperties/classicalSecurityLevel",
         "/components/75/cryptoProperties/algorithmProperties/nistQuantumSecurityLevel",
         "/components/75/properties/3",
@@ -15217,11 +15439,15 @@
         "/components/76/cryptoProperties/algorithmProperties/nistQuantumSecurityLevel",
         "/components/76/properties/3",
         "/components/76/properties/4",
-        "/components/76/properties/5",
-        "/components/79/properties/3",
-        "/components/80/properties/3"
+        "/components/77/cryptoProperties/algorithmProperties/classicalSecurityLevel",
+        "/components/77/cryptoProperties/algorithmProperties/nistQuantumSecurityLevel",
+        "/components/77/properties/3",
+        "/components/77/properties/4",
+        "/components/77/properties/5",
+        "/components/80/properties/3",
+        "/components/81/properties/3"
       ],
-      "timestamp": "2026-12-14T00:00:00Z",
+      "timestamp": "2026-12-16T00:00:00Z",
       "attributedTo": "data:levels",
       "note": "Rated in v32.1/levels.yaml, each level with its source, which the agent drafts and PQC reviewers approve."
     },
@@ -15318,25 +15544,22 @@
         "/metadata/properties/90",
         "/metadata/properties/91",
         "/metadata/properties/92",
-        "/metadata/properties/93"
+        "/metadata/properties/93",
+        "/metadata/properties/148",
+        "/metadata/timestamp",
+        "/metadata/manufacturer",
+        "/metadata/authors",
+        "/metadata/licenses",
+        "/metadata/component",
+        "/metadata/distributionConstraints"
       ],
-      "timestamp": "2026-12-14T00:00:00Z",
+      "timestamp": "2026-12-16T00:00:00Z",
       "attributedTo": "data:scope",
       "note": "Decided in v32.1/scope.yaml, which people change by pull request."
     },
     {
       "bom-ref": "citation:tool:asn1crypto",
       "pointers": [
-        "/components/63/evidence/occurrences/0",
-        "/components/63/evidence/occurrences/1",
-        "/components/63/evidence/occurrences/2",
-        "/components/63/evidence/occurrences/3",
-        "/components/63/evidence/occurrences/4",
-        "/components/63/evidence/occurrences/5",
-        "/components/63/evidence/occurrences/6",
-        "/components/63/evidence/occurrences/7",
-        "/components/63/evidence/occurrences/8",
-        "/components/63/evidence/occurrences/9",
         "/components/64/evidence/occurrences/0",
         "/components/64/evidence/occurrences/1",
         "/components/64/evidence/occurrences/2",
@@ -15367,16 +15590,6 @@
         "/components/66/evidence/occurrences/7",
         "/components/66/evidence/occurrences/8",
         "/components/66/evidence/occurrences/9",
-        "/components/66/evidence/occurrences/10",
-        "/components/66/evidence/occurrences/11",
-        "/components/66/evidence/occurrences/12",
-        "/components/66/evidence/occurrences/13",
-        "/components/66/evidence/occurrences/14",
-        "/components/66/evidence/occurrences/15",
-        "/components/66/evidence/occurrences/16",
-        "/components/66/evidence/occurrences/17",
-        "/components/66/evidence/occurrences/18",
-        "/components/66/evidence/occurrences/19",
         "/components/67/evidence/occurrences/0",
         "/components/67/evidence/occurrences/1",
         "/components/67/evidence/occurrences/2",
@@ -15397,26 +15610,6 @@
         "/components/67/evidence/occurrences/17",
         "/components/67/evidence/occurrences/18",
         "/components/67/evidence/occurrences/19",
-        "/components/67/evidence/occurrences/20",
-        "/components/67/evidence/occurrences/21",
-        "/components/67/evidence/occurrences/22",
-        "/components/67/evidence/occurrences/23",
-        "/components/67/evidence/occurrences/24",
-        "/components/67/evidence/occurrences/25",
-        "/components/67/evidence/occurrences/26",
-        "/components/67/evidence/occurrences/27",
-        "/components/67/evidence/occurrences/28",
-        "/components/67/evidence/occurrences/29",
-        "/components/67/evidence/occurrences/30",
-        "/components/67/evidence/occurrences/31",
-        "/components/67/evidence/occurrences/32",
-        "/components/67/evidence/occurrences/33",
-        "/components/67/evidence/occurrences/34",
-        "/components/67/evidence/occurrences/35",
-        "/components/67/evidence/occurrences/36",
-        "/components/67/evidence/occurrences/37",
-        "/components/67/evidence/occurrences/38",
-        "/components/67/evidence/occurrences/39",
         "/components/68/evidence/occurrences/0",
         "/components/68/evidence/occurrences/1",
         "/components/68/evidence/occurrences/2",
@@ -15427,6 +15620,36 @@
         "/components/68/evidence/occurrences/7",
         "/components/68/evidence/occurrences/8",
         "/components/68/evidence/occurrences/9",
+        "/components/68/evidence/occurrences/10",
+        "/components/68/evidence/occurrences/11",
+        "/components/68/evidence/occurrences/12",
+        "/components/68/evidence/occurrences/13",
+        "/components/68/evidence/occurrences/14",
+        "/components/68/evidence/occurrences/15",
+        "/components/68/evidence/occurrences/16",
+        "/components/68/evidence/occurrences/17",
+        "/components/68/evidence/occurrences/18",
+        "/components/68/evidence/occurrences/19",
+        "/components/68/evidence/occurrences/20",
+        "/components/68/evidence/occurrences/21",
+        "/components/68/evidence/occurrences/22",
+        "/components/68/evidence/occurrences/23",
+        "/components/68/evidence/occurrences/24",
+        "/components/68/evidence/occurrences/25",
+        "/components/68/evidence/occurrences/26",
+        "/components/68/evidence/occurrences/27",
+        "/components/68/evidence/occurrences/28",
+        "/components/68/evidence/occurrences/29",
+        "/components/68/evidence/occurrences/30",
+        "/components/68/evidence/occurrences/31",
+        "/components/68/evidence/occurrences/32",
+        "/components/68/evidence/occurrences/33",
+        "/components/68/evidence/occurrences/34",
+        "/components/68/evidence/occurrences/35",
+        "/components/68/evidence/occurrences/36",
+        "/components/68/evidence/occurrences/37",
+        "/components/68/evidence/occurrences/38",
+        "/components/68/evidence/occurrences/39",
         "/components/69/evidence/occurrences/0",
         "/components/69/evidence/occurrences/1",
         "/components/69/evidence/occurrences/2",
@@ -15447,60 +15670,294 @@
         "/components/70/evidence/occurrences/7",
         "/components/70/evidence/occurrences/8",
         "/components/70/evidence/occurrences/9",
-        "/components/70/evidence/occurrences/10",
-        "/components/70/evidence/occurrences/11",
-        "/components/70/evidence/occurrences/12",
-        "/components/70/evidence/occurrences/13",
-        "/components/70/evidence/occurrences/14",
-        "/components/70/evidence/occurrences/15",
-        "/components/70/evidence/occurrences/16",
-        "/components/70/evidence/occurrences/17",
-        "/components/70/evidence/occurrences/18",
-        "/components/70/evidence/occurrences/19",
-        "/components/70/evidence/occurrences/20",
-        "/components/70/evidence/occurrences/21",
-        "/components/70/evidence/occurrences/22",
-        "/components/70/evidence/occurrences/23",
-        "/components/70/evidence/occurrences/24",
-        "/components/70/evidence/occurrences/25",
-        "/components/70/evidence/occurrences/26",
-        "/components/70/evidence/occurrences/27",
-        "/components/70/evidence/occurrences/28",
-        "/components/70/evidence/occurrences/29",
-        "/components/70/evidence/occurrences/30",
-        "/components/70/evidence/occurrences/31",
-        "/components/70/evidence/occurrences/32",
-        "/components/70/evidence/occurrences/33",
-        "/components/70/evidence/occurrences/34",
-        "/components/70/evidence/occurrences/35",
-        "/components/70/evidence/occurrences/36",
-        "/components/70/evidence/occurrences/37",
-        "/components/70/evidence/occurrences/38",
-        "/components/70/evidence/occurrences/39",
-        "/components/76/evidence/occurrences/0",
-        "/components/76/evidence/occurrences/2",
-        "/components/76/evidence/occurrences/3",
-        "/components/76/evidence/occurrences/5",
-        "/components/76/evidence/occurrences/10",
-        "/components/76/evidence/occurrences/12",
-        "/components/76/evidence/occurrences/13",
-        "/components/76/evidence/occurrences/15",
-        "/components/76/evidence/occurrences/16",
-        "/components/76/evidence/occurrences/18",
-        "/components/76/evidence/occurrences/19",
-        "/components/76/evidence/occurrences/21",
-        "/components/76/evidence/occurrences/22",
-        "/components/76/evidence/occurrences/24",
-        "/components/76/evidence/occurrences/29",
-        "/components/76/evidence/occurrences/31",
-        "/components/76/evidence/occurrences/32",
-        "/components/76/evidence/occurrences/34",
-        "/components/76/evidence/occurrences/35",
-        "/components/76/evidence/occurrences/37"
+        "/components/71/evidence/occurrences/0",
+        "/components/71/evidence/occurrences/1",
+        "/components/71/evidence/occurrences/2",
+        "/components/71/evidence/occurrences/3",
+        "/components/71/evidence/occurrences/4",
+        "/components/71/evidence/occurrences/5",
+        "/components/71/evidence/occurrences/6",
+        "/components/71/evidence/occurrences/7",
+        "/components/71/evidence/occurrences/8",
+        "/components/71/evidence/occurrences/9",
+        "/components/71/evidence/occurrences/10",
+        "/components/71/evidence/occurrences/11",
+        "/components/71/evidence/occurrences/12",
+        "/components/71/evidence/occurrences/13",
+        "/components/71/evidence/occurrences/14",
+        "/components/71/evidence/occurrences/15",
+        "/components/71/evidence/occurrences/16",
+        "/components/71/evidence/occurrences/17",
+        "/components/71/evidence/occurrences/18",
+        "/components/71/evidence/occurrences/19",
+        "/components/71/evidence/occurrences/20",
+        "/components/71/evidence/occurrences/21",
+        "/components/71/evidence/occurrences/22",
+        "/components/71/evidence/occurrences/23",
+        "/components/71/evidence/occurrences/24",
+        "/components/71/evidence/occurrences/25",
+        "/components/71/evidence/occurrences/26",
+        "/components/71/evidence/occurrences/27",
+        "/components/71/evidence/occurrences/28",
+        "/components/71/evidence/occurrences/29",
+        "/components/71/evidence/occurrences/30",
+        "/components/71/evidence/occurrences/31",
+        "/components/71/evidence/occurrences/32",
+        "/components/71/evidence/occurrences/33",
+        "/components/71/evidence/occurrences/34",
+        "/components/71/evidence/occurrences/35",
+        "/components/71/evidence/occurrences/36",
+        "/components/71/evidence/occurrences/37",
+        "/components/71/evidence/occurrences/38",
+        "/components/71/evidence/occurrences/39",
+        "/components/77/evidence/occurrences/0",
+        "/components/77/evidence/occurrences/2",
+        "/components/77/evidence/occurrences/3",
+        "/components/77/evidence/occurrences/5",
+        "/components/77/evidence/occurrences/10",
+        "/components/77/evidence/occurrences/12",
+        "/components/77/evidence/occurrences/13",
+        "/components/77/evidence/occurrences/15",
+        "/components/77/evidence/occurrences/16",
+        "/components/77/evidence/occurrences/18",
+        "/components/77/evidence/occurrences/19",
+        "/components/77/evidence/occurrences/21",
+        "/components/77/evidence/occurrences/22",
+        "/components/77/evidence/occurrences/24",
+        "/components/77/evidence/occurrences/29",
+        "/components/77/evidence/occurrences/31",
+        "/components/77/evidence/occurrences/32",
+        "/components/77/evidence/occurrences/34",
+        "/components/77/evidence/occurrences/35",
+        "/components/77/evidence/occurrences/37"
       ],
-      "timestamp": "2026-12-14T00:00:00Z",
+      "timestamp": "2026-12-16T00:00:00Z",
       "attributedTo": "tool:asn1crypto",
       "note": "Found by the binaries collector, cbom-tools/collectors/binaries.py."
+    },
+    {
+      "bom-ref": "citation:tool:build",
+      "pointers": [
+        "/components/0/properties/1",
+        "/components/0/properties/2",
+        "/components/1/properties/1",
+        "/components/1/properties/2",
+        "/components/2/properties/1",
+        "/components/2/properties/2",
+        "/components/2/properties/5",
+        "/components/3/properties/1",
+        "/components/3/properties/2",
+        "/components/3/properties/5",
+        "/components/4/properties/1",
+        "/components/4/properties/2",
+        "/components/4/properties/5",
+        "/components/5/properties/1",
+        "/components/5/properties/2",
+        "/components/6/properties/1",
+        "/components/6/properties/2",
+        "/components/6/properties/5",
+        "/components/7/properties/1",
+        "/components/7/properties/2",
+        "/components/7/properties/5",
+        "/components/8/properties/1",
+        "/components/8/properties/2",
+        "/components/9/properties/1",
+        "/components/9/properties/2",
+        "/components/10/properties/1",
+        "/components/10/properties/2",
+        "/components/10/properties/6",
+        "/components/11/properties/1",
+        "/components/11/properties/2",
+        "/components/11/properties/6",
+        "/components/12/properties/1",
+        "/components/12/properties/2",
+        "/components/12/properties/4",
+        "/components/13/properties/1",
+        "/components/13/properties/2",
+        "/components/14/properties/1",
+        "/components/14/properties/2",
+        "/components/15/properties/1",
+        "/components/15/properties/2",
+        "/components/16/properties/1",
+        "/components/16/properties/2",
+        "/components/16/properties/7",
+        "/components/17/properties/1",
+        "/components/17/properties/2",
+        "/components/18/properties/1",
+        "/components/18/properties/2",
+        "/components/18/properties/5",
+        "/components/19/properties/1",
+        "/components/19/properties/2",
+        "/components/19/properties/4",
+        "/components/20/properties/1",
+        "/components/20/properties/2",
+        "/components/20/properties/4",
+        "/components/21/properties/1",
+        "/components/21/properties/2",
+        "/components/21/properties/4",
+        "/components/22/properties/1",
+        "/components/22/properties/2",
+        "/components/22/properties/5",
+        "/components/23/properties/1",
+        "/components/23/properties/2",
+        "/components/23/properties/4",
+        "/components/24/properties/1",
+        "/components/24/properties/2",
+        "/components/25/properties/1",
+        "/components/25/properties/2",
+        "/components/26/properties/1",
+        "/components/26/properties/2",
+        "/components/27/properties/1",
+        "/components/27/properties/2",
+        "/components/27/properties/3",
+        "/components/28/properties/1",
+        "/components/28/properties/2",
+        "/components/28/properties/3",
+        "/components/29/properties/1",
+        "/components/29/properties/2",
+        "/components/29/properties/6",
+        "/components/30/properties/1",
+        "/components/30/properties/2",
+        "/components/30/properties/5",
+        "/components/31/properties/1",
+        "/components/31/properties/2",
+        "/components/31/properties/5",
+        "/components/32/properties/1",
+        "/components/32/properties/2",
+        "/components/32/properties/4",
+        "/components/33/properties/1",
+        "/components/33/properties/2",
+        "/components/34/properties/1",
+        "/components/34/properties/2",
+        "/components/35/properties/1",
+        "/components/35/properties/2",
+        "/components/35/properties/6",
+        "/components/36/properties/1",
+        "/components/36/properties/2",
+        "/components/36/properties/5",
+        "/components/37/properties/1",
+        "/components/37/properties/2",
+        "/components/38/properties/1",
+        "/components/38/properties/2",
+        "/components/38/properties/5",
+        "/components/39/properties/1",
+        "/components/39/properties/2",
+        "/components/40/properties/1",
+        "/components/40/properties/2",
+        "/components/41/properties/1",
+        "/components/41/properties/2",
+        "/components/42/properties/1",
+        "/components/42/properties/2",
+        "/components/42/properties/6",
+        "/components/43/properties/1",
+        "/components/43/properties/2",
+        "/components/43/properties/4",
+        "/components/44/properties/1",
+        "/components/44/properties/2",
+        "/components/45/properties/1",
+        "/components/45/properties/2",
+        "/components/45/properties/6",
+        "/components/46/properties/1",
+        "/components/46/properties/2",
+        "/components/46/properties/5",
+        "/components/47/properties/1",
+        "/components/47/properties/2",
+        "/components/47/properties/5",
+        "/components/48/properties/1",
+        "/components/48/properties/2",
+        "/components/48/properties/5",
+        "/components/49/properties/1",
+        "/components/49/properties/2",
+        "/components/49/properties/3",
+        "/components/50/properties/1",
+        "/components/50/properties/2",
+        "/components/51/properties/1",
+        "/components/51/properties/2",
+        "/components/51/properties/5",
+        "/components/52/properties/1",
+        "/components/52/properties/2",
+        "/components/53/properties/1",
+        "/components/53/properties/2",
+        "/components/53/properties/3",
+        "/components/54/properties/1",
+        "/components/54/properties/2",
+        "/components/55/properties/1",
+        "/components/55/properties/2",
+        "/components/56/properties/1",
+        "/components/56/properties/2",
+        "/components/57/properties/1",
+        "/components/57/properties/2",
+        "/components/58/properties/1",
+        "/components/58/properties/2",
+        "/components/59/properties/1",
+        "/components/59/properties/2",
+        "/components/60/properties/1",
+        "/components/60/properties/2",
+        "/components/61/properties/1",
+        "/components/61/properties/2",
+        "/components/62/properties/1",
+        "/components/62/properties/2",
+        "/components/62/properties/3",
+        "/components/63/properties/1",
+        "/components/63/properties/2",
+        "/components/64/properties/1",
+        "/components/64/properties/2",
+        "/components/65/properties/1",
+        "/components/65/properties/2",
+        "/components/66/properties/1",
+        "/components/66/properties/2",
+        "/components/67/properties/1",
+        "/components/67/properties/2",
+        "/components/68/properties/1",
+        "/components/68/properties/2",
+        "/components/69/properties/1",
+        "/components/69/properties/2",
+        "/components/70/properties/1",
+        "/components/70/properties/2",
+        "/components/71/properties/1",
+        "/components/71/properties/2",
+        "/components/72/properties/1",
+        "/components/72/properties/2",
+        "/components/72/properties/5",
+        "/components/73/properties/1",
+        "/components/73/properties/2",
+        "/components/73/properties/6",
+        "/components/74/properties/1",
+        "/components/74/properties/2",
+        "/components/75/properties/1",
+        "/components/75/properties/2",
+        "/components/76/properties/1",
+        "/components/76/properties/2",
+        "/components/77/properties/1",
+        "/components/77/properties/2",
+        "/components/77/properties/7",
+        "/components/78/properties/1",
+        "/components/78/properties/2",
+        "/components/79/properties/1",
+        "/components/79/properties/2",
+        "/components/79/properties/3",
+        "/components/80/properties/1",
+        "/components/80/properties/2",
+        "/components/81/properties/1",
+        "/components/81/properties/2",
+        "/components/82/properties/0",
+        "/components/83/properties/0",
+        "/components/84/properties/0",
+        "/components/85/properties/0",
+        "/components/86/properties/0",
+        "/components/87/properties/0",
+        "/components/88/properties/0",
+        "/components/89/properties/0",
+        "/components/90/properties/0",
+        "/components/91/properties/0",
+        "/components/92/properties/0",
+        "/components/93/properties/0",
+        "/components/94/properties/0",
+        "/metadata/lifecycles"
+      ],
+      "timestamp": "2026-12-16T00:00:00Z",
+      "attributedTo": "tool:build",
+      "note": "Computed by cbom-tools/build.py from the findings and the decision files: an entry's basis, the builds whose own binaries or runs show it, counts, and the CBOM's lifecycle phases."
     },
     {
       "bom-ref": "citation:tool:lief",
@@ -15689,6 +16146,11 @@
         "/components/53/evidence/occurrences/7",
         "/components/53/evidence/occurrences/8",
         "/components/53/evidence/occurrences/9",
+        "/components/53/evidence/occurrences/10",
+        "/components/53/evidence/occurrences/11",
+        "/components/53/evidence/occurrences/12",
+        "/components/53/evidence/occurrences/13",
+        "/components/53/evidence/occurrences/14",
         "/components/54/evidence/occurrences/0",
         "/components/54/evidence/occurrences/1",
         "/components/54/evidence/occurrences/2",
@@ -15709,71 +16171,46 @@
         "/components/57/evidence/occurrences/2",
         "/components/57/evidence/occurrences/3",
         "/components/57/evidence/occurrences/4",
-        "/components/76/evidence/occurrences/1",
-        "/components/76/evidence/occurrences/4",
-        "/components/76/evidence/occurrences/6",
-        "/components/76/evidence/occurrences/7",
-        "/components/76/evidence/occurrences/8",
-        "/components/76/evidence/occurrences/9",
-        "/components/76/evidence/occurrences/11",
-        "/components/76/evidence/occurrences/14",
-        "/components/76/evidence/occurrences/17",
-        "/components/76/evidence/occurrences/20",
-        "/components/76/evidence/occurrences/23",
-        "/components/76/evidence/occurrences/25",
-        "/components/76/evidence/occurrences/26",
-        "/components/76/evidence/occurrences/27",
-        "/components/76/evidence/occurrences/28",
-        "/components/76/evidence/occurrences/30",
-        "/components/76/evidence/occurrences/33",
-        "/components/76/evidence/occurrences/36",
-        "/components/81/evidence/occurrences/0",
-        "/components/81/evidence/occurrences/1",
-        "/components/81/evidence/occurrences/2",
-        "/components/81/evidence/occurrences/3",
-        "/components/81/evidence/occurrences/4",
-        "/components/81/evidence/occurrences/5",
-        "/components/81/evidence/occurrences/6",
-        "/components/86/evidence/occurrences/0",
-        "/components/86/evidence/occurrences/1"
+        "/components/58/evidence/occurrences/0",
+        "/components/58/evidence/occurrences/1",
+        "/components/58/evidence/occurrences/2",
+        "/components/58/evidence/occurrences/3",
+        "/components/58/evidence/occurrences/4",
+        "/components/77/evidence/occurrences/1",
+        "/components/77/evidence/occurrences/4",
+        "/components/77/evidence/occurrences/6",
+        "/components/77/evidence/occurrences/7",
+        "/components/77/evidence/occurrences/8",
+        "/components/77/evidence/occurrences/9",
+        "/components/77/evidence/occurrences/11",
+        "/components/77/evidence/occurrences/14",
+        "/components/77/evidence/occurrences/17",
+        "/components/77/evidence/occurrences/20",
+        "/components/77/evidence/occurrences/23",
+        "/components/77/evidence/occurrences/25",
+        "/components/77/evidence/occurrences/26",
+        "/components/77/evidence/occurrences/27",
+        "/components/77/evidence/occurrences/28",
+        "/components/77/evidence/occurrences/30",
+        "/components/77/evidence/occurrences/33",
+        "/components/77/evidence/occurrences/36",
+        "/components/82/evidence/occurrences/0",
+        "/components/82/evidence/occurrences/1",
+        "/components/82/evidence/occurrences/2",
+        "/components/82/evidence/occurrences/3",
+        "/components/82/evidence/occurrences/4",
+        "/components/82/evidence/occurrences/5",
+        "/components/82/evidence/occurrences/6",
+        "/components/87/evidence/occurrences/0",
+        "/components/87/evidence/occurrences/1"
       ],
-      "timestamp": "2026-12-14T00:00:00Z",
+      "timestamp": "2026-12-16T00:00:00Z",
       "attributedTo": "tool:lief",
       "note": "Found by the binaries collector, cbom-tools/collectors/binaries.py."
     },
     {
       "bom-ref": "citation:tool:release-signatures",
       "pointers": [
-        "/components/71/evidence/occurrences/0",
-        "/components/71/evidence/occurrences/1",
-        "/components/71/evidence/occurrences/2",
-        "/components/71/evidence/occurrences/3",
-        "/components/71/evidence/occurrences/4",
-        "/components/71/evidence/occurrences/5",
-        "/components/71/evidence/occurrences/6",
-        "/components/71/evidence/occurrences/7",
-        "/components/71/evidence/occurrences/8",
-        "/components/71/evidence/occurrences/9",
-        "/components/71/evidence/occurrences/10",
-        "/components/71/evidence/occurrences/11",
-        "/components/71/evidence/occurrences/12",
-        "/components/71/evidence/occurrences/13",
-        "/components/71/evidence/occurrences/14",
-        "/components/71/evidence/occurrences/15",
-        "/components/71/evidence/occurrences/16",
-        "/components/71/evidence/occurrences/17",
-        "/components/71/evidence/occurrences/18",
-        "/components/71/evidence/occurrences/19",
-        "/components/71/evidence/occurrences/20",
-        "/components/71/evidence/occurrences/21",
-        "/components/71/evidence/occurrences/22",
-        "/components/71/evidence/occurrences/23",
-        "/components/71/evidence/occurrences/24",
-        "/components/71/evidence/occurrences/25",
-        "/components/71/evidence/occurrences/26",
-        "/components/71/evidence/occurrences/27",
-        "/components/71/evidence/occurrences/28",
-        "/components/71/evidence/occurrences/29",
         "/components/72/evidence/occurrences/0",
         "/components/72/evidence/occurrences/1",
         "/components/72/evidence/occurrences/2",
@@ -15783,6 +16220,27 @@
         "/components/72/evidence/occurrences/6",
         "/components/72/evidence/occurrences/7",
         "/components/72/evidence/occurrences/8",
+        "/components/72/evidence/occurrences/9",
+        "/components/72/evidence/occurrences/10",
+        "/components/72/evidence/occurrences/11",
+        "/components/72/evidence/occurrences/12",
+        "/components/72/evidence/occurrences/13",
+        "/components/72/evidence/occurrences/14",
+        "/components/72/evidence/occurrences/15",
+        "/components/72/evidence/occurrences/16",
+        "/components/72/evidence/occurrences/17",
+        "/components/72/evidence/occurrences/18",
+        "/components/72/evidence/occurrences/19",
+        "/components/72/evidence/occurrences/20",
+        "/components/72/evidence/occurrences/21",
+        "/components/72/evidence/occurrences/22",
+        "/components/72/evidence/occurrences/23",
+        "/components/72/evidence/occurrences/24",
+        "/components/72/evidence/occurrences/25",
+        "/components/72/evidence/occurrences/26",
+        "/components/72/evidence/occurrences/27",
+        "/components/72/evidence/occurrences/28",
+        "/components/72/evidence/occurrences/29",
         "/components/73/evidence/occurrences/0",
         "/components/73/evidence/occurrences/1",
         "/components/73/evidence/occurrences/2",
@@ -15791,9 +16249,18 @@
         "/components/73/evidence/occurrences/5",
         "/components/73/evidence/occurrences/6",
         "/components/73/evidence/occurrences/7",
-        "/components/74/evidence/occurrences/5"
+        "/components/73/evidence/occurrences/8",
+        "/components/74/evidence/occurrences/0",
+        "/components/74/evidence/occurrences/1",
+        "/components/74/evidence/occurrences/2",
+        "/components/74/evidence/occurrences/3",
+        "/components/74/evidence/occurrences/4",
+        "/components/74/evidence/occurrences/5",
+        "/components/74/evidence/occurrences/6",
+        "/components/74/evidence/occurrences/7",
+        "/components/75/evidence/occurrences/5"
       ],
-      "timestamp": "2026-12-14T00:00:00Z",
+      "timestamp": "2026-12-16T00:00:00Z",
       "attributedTo": "tool:release-signatures",
       "note": "Found by the release collector, cbom-tools/collectors/release.py."
     },
@@ -15811,7 +16278,6 @@
         "/components/0/evidence/occurrences/8",
         "/components/0/evidence/occurrences/9",
         "/components/0/evidence/occurrences/10",
-        "/components/0/evidence/occurrences/11",
         "/components/1/evidence/occurrences/0",
         "/components/1/evidence/occurrences/1",
         "/components/1/evidence/occurrences/2",
@@ -15883,8 +16349,6 @@
         "/components/2/evidence/occurrences/65",
         "/components/2/evidence/occurrences/66",
         "/components/2/evidence/occurrences/67",
-        "/components/2/evidence/occurrences/68",
-        "/components/2/evidence/occurrences/69",
         "/components/3/evidence/occurrences/0",
         "/components/3/evidence/occurrences/1",
         "/components/3/evidence/occurrences/2",
@@ -15998,7 +16462,6 @@
         "/components/6/evidence/occurrences/94",
         "/components/6/evidence/occurrences/95",
         "/components/6/evidence/occurrences/96",
-        "/components/6/evidence/occurrences/97",
         "/components/7/evidence/occurrences/0",
         "/components/7/evidence/occurrences/1",
         "/components/7/evidence/occurrences/2",
@@ -16088,8 +16551,6 @@
         "/components/10/evidence/occurrences/39",
         "/components/10/evidence/occurrences/40",
         "/components/10/evidence/occurrences/41",
-        "/components/10/evidence/occurrences/42",
-        "/components/10/evidence/occurrences/43",
         "/components/11/evidence/occurrences/7",
         "/components/11/evidence/occurrences/8",
         "/components/11/evidence/occurrences/9",
@@ -16099,8 +16560,6 @@
         "/components/11/evidence/occurrences/13",
         "/components/11/evidence/occurrences/14",
         "/components/11/evidence/occurrences/15",
-        "/components/11/evidence/occurrences/16",
-        "/components/11/evidence/occurrences/17",
         "/components/12/evidence/occurrences/10",
         "/components/12/evidence/occurrences/11",
         "/components/12/evidence/occurrences/12",
@@ -16196,9 +16655,6 @@
         "/components/12/evidence/occurrences/102",
         "/components/12/evidence/occurrences/103",
         "/components/12/evidence/occurrences/104",
-        "/components/12/evidence/occurrences/105",
-        "/components/12/evidence/occurrences/106",
-        "/components/12/evidence/occurrences/107",
         "/components/13/evidence/occurrences/0",
         "/components/13/evidence/occurrences/1",
         "/components/13/evidence/occurrences/2",
@@ -16211,8 +16667,6 @@
         "/components/13/evidence/occurrences/9",
         "/components/13/evidence/occurrences/10",
         "/components/13/evidence/occurrences/11",
-        "/components/13/evidence/occurrences/12",
-        "/components/13/evidence/occurrences/13",
         "/components/14/evidence/occurrences/0",
         "/components/14/evidence/occurrences/1",
         "/components/14/evidence/occurrences/2",
@@ -16289,17 +16743,6 @@
         "/components/16/evidence/occurrences/54",
         "/components/16/evidence/occurrences/55",
         "/components/16/evidence/occurrences/56",
-        "/components/16/evidence/occurrences/57",
-        "/components/16/evidence/occurrences/58",
-        "/components/16/evidence/occurrences/59",
-        "/components/16/evidence/occurrences/60",
-        "/components/16/evidence/occurrences/61",
-        "/components/16/evidence/occurrences/62",
-        "/components/16/evidence/occurrences/63",
-        "/components/16/evidence/occurrences/64",
-        "/components/16/evidence/occurrences/65",
-        "/components/16/evidence/occurrences/66",
-        "/components/16/evidence/occurrences/67",
         "/components/18/evidence/occurrences/0",
         "/components/18/evidence/occurrences/1",
         "/components/18/evidence/occurrences/2",
@@ -16328,8 +16771,6 @@
         "/components/20/evidence/occurrences/14",
         "/components/20/evidence/occurrences/15",
         "/components/20/evidence/occurrences/16",
-        "/components/20/evidence/occurrences/17",
-        "/components/20/evidence/occurrences/18",
         "/components/21/evidence/occurrences/0",
         "/components/21/evidence/occurrences/1",
         "/components/21/evidence/occurrences/2",
@@ -16397,7 +16838,6 @@
         "/components/21/evidence/occurrences/64",
         "/components/21/evidence/occurrences/65",
         "/components/21/evidence/occurrences/66",
-        "/components/21/evidence/occurrences/67",
         "/components/22/evidence/occurrences/0",
         "/components/22/evidence/occurrences/1",
         "/components/22/evidence/occurrences/2",
@@ -16409,8 +16849,6 @@
         "/components/22/evidence/occurrences/8",
         "/components/22/evidence/occurrences/9",
         "/components/22/evidence/occurrences/10",
-        "/components/22/evidence/occurrences/11",
-        "/components/22/evidence/occurrences/12",
         "/components/23/evidence/occurrences/17",
         "/components/23/evidence/occurrences/18",
         "/components/23/evidence/occurrences/19",
@@ -16608,8 +17046,6 @@
         "/components/27/evidence/occurrences/74",
         "/components/27/evidence/occurrences/75",
         "/components/27/evidence/occurrences/76",
-        "/components/27/evidence/occurrences/77",
-        "/components/27/evidence/occurrences/78",
         "/components/28/evidence/occurrences/0",
         "/components/28/evidence/occurrences/1",
         "/components/28/evidence/occurrences/2",
@@ -16782,6 +17218,7 @@
         "/components/33/evidence/occurrences/7",
         "/components/33/evidence/occurrences/8",
         "/components/33/evidence/occurrences/9",
+        "/components/33/evidence/occurrences/10",
         "/components/34/evidence/occurrences/7",
         "/components/34/evidence/occurrences/8",
         "/components/34/evidence/occurrences/9",
@@ -16946,10 +17383,6 @@
         "/components/38/evidence/occurrences/74",
         "/components/38/evidence/occurrences/75",
         "/components/38/evidence/occurrences/76",
-        "/components/38/evidence/occurrences/77",
-        "/components/38/evidence/occurrences/78",
-        "/components/38/evidence/occurrences/79",
-        "/components/38/evidence/occurrences/80",
         "/components/39/evidence/occurrences/0",
         "/components/39/evidence/occurrences/1",
         "/components/39/evidence/occurrences/2",
@@ -17020,7 +17453,6 @@
         "/components/43/evidence/occurrences/41",
         "/components/43/evidence/occurrences/42",
         "/components/43/evidence/occurrences/43",
-        "/components/43/evidence/occurrences/44",
         "/components/45/evidence/occurrences/0",
         "/components/45/evidence/occurrences/1",
         "/components/45/evidence/occurrences/2",
@@ -17072,11 +17504,6 @@
         "/components/47/evidence/occurrences/33",
         "/components/47/evidence/occurrences/34",
         "/components/47/evidence/occurrences/35",
-        "/components/47/evidence/occurrences/36",
-        "/components/47/evidence/occurrences/37",
-        "/components/47/evidence/occurrences/38",
-        "/components/47/evidence/occurrences/39",
-        "/components/47/evidence/occurrences/40",
         "/components/48/evidence/occurrences/6",
         "/components/48/evidence/occurrences/7",
         "/components/48/evidence/occurrences/8",
@@ -17117,12 +17544,6 @@
         "/components/48/evidence/occurrences/43",
         "/components/48/evidence/occurrences/44",
         "/components/48/evidence/occurrences/45",
-        "/components/48/evidence/occurrences/46",
-        "/components/48/evidence/occurrences/47",
-        "/components/48/evidence/occurrences/48",
-        "/components/48/evidence/occurrences/49",
-        "/components/48/evidence/occurrences/50",
-        "/components/48/evidence/occurrences/51",
         "/components/51/evidence/occurrences/6",
         "/components/51/evidence/occurrences/7",
         "/components/51/evidence/occurrences/8",
@@ -17138,28 +17559,14 @@
         "/components/51/evidence/occurrences/18",
         "/components/51/evidence/occurrences/19",
         "/components/51/evidence/occurrences/20",
-        "/components/51/evidence/occurrences/21",
-        "/components/51/evidence/occurrences/22",
-        "/components/51/evidence/occurrences/23",
         "/components/52/evidence/occurrences/20",
         "/components/52/evidence/occurrences/21",
-        "/components/53/evidence/occurrences/10",
-        "/components/53/evidence/occurrences/11",
-        "/components/58/evidence/occurrences/0",
-        "/components/58/evidence/occurrences/1",
-        "/components/58/evidence/occurrences/2",
-        "/components/58/evidence/occurrences/3",
+        "/components/53/evidence/occurrences/15",
+        "/components/53/evidence/occurrences/16",
         "/components/59/evidence/occurrences/0",
         "/components/59/evidence/occurrences/1",
         "/components/59/evidence/occurrences/2",
         "/components/59/evidence/occurrences/3",
-        "/components/59/evidence/occurrences/4",
-        "/components/59/evidence/occurrences/5",
-        "/components/59/evidence/occurrences/6",
-        "/components/59/evidence/occurrences/7",
-        "/components/59/evidence/occurrences/8",
-        "/components/59/evidence/occurrences/9",
-        "/components/59/evidence/occurrences/10",
         "/components/60/evidence/occurrences/0",
         "/components/60/evidence/occurrences/1",
         "/components/60/evidence/occurrences/2",
@@ -17171,223 +17578,234 @@
         "/components/60/evidence/occurrences/8",
         "/components/60/evidence/occurrences/9",
         "/components/60/evidence/occurrences/10",
-        "/components/60/evidence/occurrences/11",
-        "/components/60/evidence/occurrences/12",
-        "/components/60/evidence/occurrences/13",
-        "/components/60/evidence/occurrences/14",
-        "/components/60/evidence/occurrences/15",
-        "/components/60/evidence/occurrences/16",
         "/components/61/evidence/occurrences/0",
+        "/components/61/evidence/occurrences/1",
+        "/components/61/evidence/occurrences/2",
+        "/components/61/evidence/occurrences/3",
+        "/components/61/evidence/occurrences/4",
+        "/components/61/evidence/occurrences/5",
+        "/components/61/evidence/occurrences/6",
+        "/components/61/evidence/occurrences/7",
+        "/components/61/evidence/occurrences/8",
+        "/components/61/evidence/occurrences/9",
+        "/components/61/evidence/occurrences/10",
+        "/components/61/evidence/occurrences/11",
+        "/components/61/evidence/occurrences/12",
+        "/components/61/evidence/occurrences/13",
+        "/components/61/evidence/occurrences/14",
+        "/components/61/evidence/occurrences/15",
+        "/components/61/evidence/occurrences/16",
         "/components/62/evidence/occurrences/0",
-        "/components/62/evidence/occurrences/1",
-        "/components/62/evidence/occurrences/2",
-        "/components/62/evidence/occurrences/3",
-        "/components/62/evidence/occurrences/4",
-        "/components/62/evidence/occurrences/5",
-        "/components/62/evidence/occurrences/6",
-        "/components/62/evidence/occurrences/7",
-        "/components/62/evidence/occurrences/8",
-        "/components/62/evidence/occurrences/9",
-        "/components/62/evidence/occurrences/10",
-        "/components/62/evidence/occurrences/11",
-        "/components/62/evidence/occurrences/12",
-        "/components/62/evidence/occurrences/13",
-        "/components/62/evidence/occurrences/14",
-        "/components/62/evidence/occurrences/15",
-        "/components/62/evidence/occurrences/16",
-        "/components/62/evidence/occurrences/17",
-        "/components/62/evidence/occurrences/18",
-        "/components/62/evidence/occurrences/19",
-        "/components/62/evidence/occurrences/20",
-        "/components/62/evidence/occurrences/21",
-        "/components/62/evidence/occurrences/22",
-        "/components/62/evidence/occurrences/23",
-        "/components/71/evidence/occurrences/30",
-        "/components/71/evidence/occurrences/31",
-        "/components/71/evidence/occurrences/32",
-        "/components/71/evidence/occurrences/33",
-        "/components/71/evidence/occurrences/34",
-        "/components/72/evidence/occurrences/9",
-        "/components/72/evidence/occurrences/10",
-        "/components/72/evidence/occurrences/11",
-        "/components/72/evidence/occurrences/12",
-        "/components/72/evidence/occurrences/13",
-        "/components/74/evidence/occurrences/0",
-        "/components/74/evidence/occurrences/1",
-        "/components/74/evidence/occurrences/2",
-        "/components/74/evidence/occurrences/3",
-        "/components/74/evidence/occurrences/4",
+        "/components/63/evidence/occurrences/0",
+        "/components/63/evidence/occurrences/1",
+        "/components/63/evidence/occurrences/2",
+        "/components/63/evidence/occurrences/3",
+        "/components/63/evidence/occurrences/4",
+        "/components/63/evidence/occurrences/5",
+        "/components/63/evidence/occurrences/6",
+        "/components/63/evidence/occurrences/7",
+        "/components/63/evidence/occurrences/8",
+        "/components/63/evidence/occurrences/9",
+        "/components/63/evidence/occurrences/10",
+        "/components/63/evidence/occurrences/11",
+        "/components/63/evidence/occurrences/12",
+        "/components/63/evidence/occurrences/13",
+        "/components/63/evidence/occurrences/14",
+        "/components/63/evidence/occurrences/15",
+        "/components/63/evidence/occurrences/16",
+        "/components/63/evidence/occurrences/17",
+        "/components/63/evidence/occurrences/18",
+        "/components/63/evidence/occurrences/19",
+        "/components/63/evidence/occurrences/20",
+        "/components/63/evidence/occurrences/21",
+        "/components/63/evidence/occurrences/22",
+        "/components/63/evidence/occurrences/23",
+        "/components/72/evidence/occurrences/30",
+        "/components/72/evidence/occurrences/31",
+        "/components/72/evidence/occurrences/32",
+        "/components/72/evidence/occurrences/33",
+        "/components/72/evidence/occurrences/34",
+        "/components/73/evidence/occurrences/9",
+        "/components/73/evidence/occurrences/10",
+        "/components/73/evidence/occurrences/11",
+        "/components/73/evidence/occurrences/12",
+        "/components/73/evidence/occurrences/13",
         "/components/75/evidence/occurrences/0",
         "/components/75/evidence/occurrences/1",
         "/components/75/evidence/occurrences/2",
         "/components/75/evidence/occurrences/3",
         "/components/75/evidence/occurrences/4",
-        "/components/75/evidence/occurrences/5",
-        "/components/75/evidence/occurrences/6",
-        "/components/75/evidence/occurrences/7",
-        "/components/75/evidence/occurrences/8",
-        "/components/75/evidence/occurrences/9",
-        "/components/75/evidence/occurrences/10",
-        "/components/75/evidence/occurrences/11",
-        "/components/75/evidence/occurrences/12",
-        "/components/75/evidence/occurrences/13",
-        "/components/75/evidence/occurrences/14",
-        "/components/75/evidence/occurrences/15",
-        "/components/75/evidence/occurrences/16",
-        "/components/75/evidence/occurrences/17",
-        "/components/75/evidence/occurrences/18",
-        "/components/75/evidence/occurrences/19",
-        "/components/75/evidence/occurrences/20",
-        "/components/75/evidence/occurrences/21",
-        "/components/75/evidence/occurrences/22",
-        "/components/75/evidence/occurrences/23",
-        "/components/75/evidence/occurrences/24",
-        "/components/75/evidence/occurrences/25",
-        "/components/75/evidence/occurrences/26",
-        "/components/75/evidence/occurrences/27",
-        "/components/75/evidence/occurrences/28",
-        "/components/75/evidence/occurrences/29",
-        "/components/75/evidence/occurrences/30",
-        "/components/75/evidence/occurrences/31",
-        "/components/75/evidence/occurrences/32",
-        "/components/75/evidence/occurrences/33",
-        "/components/75/evidence/occurrences/34",
-        "/components/75/evidence/occurrences/35",
-        "/components/75/evidence/occurrences/36",
-        "/components/75/evidence/occurrences/37",
-        "/components/75/evidence/occurrences/38",
-        "/components/75/evidence/occurrences/39",
-        "/components/75/evidence/occurrences/40",
-        "/components/75/evidence/occurrences/41",
-        "/components/75/evidence/occurrences/42",
-        "/components/75/evidence/occurrences/43",
-        "/components/75/evidence/occurrences/44",
-        "/components/75/evidence/occurrences/45",
-        "/components/75/evidence/occurrences/46",
-        "/components/75/evidence/occurrences/47",
-        "/components/75/evidence/occurrences/48",
-        "/components/75/evidence/occurrences/49",
-        "/components/75/evidence/occurrences/50",
-        "/components/75/evidence/occurrences/51",
-        "/components/75/evidence/occurrences/52",
-        "/components/75/evidence/occurrences/53",
-        "/components/75/evidence/occurrences/54",
+        "/components/76/evidence/occurrences/0",
+        "/components/76/evidence/occurrences/1",
+        "/components/76/evidence/occurrences/2",
+        "/components/76/evidence/occurrences/3",
+        "/components/76/evidence/occurrences/4",
+        "/components/76/evidence/occurrences/5",
+        "/components/76/evidence/occurrences/6",
+        "/components/76/evidence/occurrences/7",
+        "/components/76/evidence/occurrences/8",
+        "/components/76/evidence/occurrences/9",
+        "/components/76/evidence/occurrences/10",
+        "/components/76/evidence/occurrences/11",
+        "/components/76/evidence/occurrences/12",
+        "/components/76/evidence/occurrences/13",
+        "/components/76/evidence/occurrences/14",
+        "/components/76/evidence/occurrences/15",
+        "/components/76/evidence/occurrences/16",
+        "/components/76/evidence/occurrences/17",
+        "/components/76/evidence/occurrences/18",
+        "/components/76/evidence/occurrences/19",
+        "/components/76/evidence/occurrences/20",
+        "/components/76/evidence/occurrences/21",
+        "/components/76/evidence/occurrences/22",
+        "/components/76/evidence/occurrences/23",
+        "/components/76/evidence/occurrences/24",
+        "/components/76/evidence/occurrences/25",
+        "/components/76/evidence/occurrences/26",
+        "/components/76/evidence/occurrences/27",
+        "/components/76/evidence/occurrences/28",
+        "/components/76/evidence/occurrences/29",
+        "/components/76/evidence/occurrences/30",
+        "/components/76/evidence/occurrences/31",
+        "/components/76/evidence/occurrences/32",
+        "/components/76/evidence/occurrences/33",
+        "/components/76/evidence/occurrences/34",
+        "/components/76/evidence/occurrences/35",
+        "/components/76/evidence/occurrences/36",
+        "/components/76/evidence/occurrences/37",
         "/components/76/evidence/occurrences/38",
         "/components/76/evidence/occurrences/39",
         "/components/76/evidence/occurrences/40",
-        "/components/81/evidence/occurrences/7",
-        "/components/81/evidence/occurrences/8",
-        "/components/81/evidence/occurrences/9",
-        "/components/81/evidence/occurrences/10",
-        "/components/81/evidence/occurrences/11",
-        "/components/81/evidence/occurrences/12",
-        "/components/81/evidence/occurrences/13",
-        "/components/81/evidence/occurrences/14",
-        "/components/81/evidence/occurrences/15",
-        "/components/81/evidence/occurrences/16",
-        "/components/81/evidence/occurrences/17",
-        "/components/81/evidence/occurrences/18",
-        "/components/81/evidence/occurrences/19",
-        "/components/81/evidence/occurrences/20",
-        "/components/81/evidence/occurrences/21",
-        "/components/81/evidence/occurrences/22",
-        "/components/81/evidence/occurrences/23",
-        "/components/81/evidence/occurrences/24",
-        "/components/81/evidence/occurrences/25",
-        "/components/81/evidence/occurrences/26",
-        "/components/81/evidence/occurrences/27",
-        "/components/81/evidence/occurrences/28",
-        "/components/81/evidence/occurrences/29",
-        "/components/81/evidence/occurrences/30",
-        "/components/81/evidence/occurrences/31",
-        "/components/81/evidence/occurrences/32",
-        "/components/81/evidence/occurrences/33",
-        "/components/81/evidence/occurrences/34",
-        "/components/81/evidence/occurrences/35",
-        "/components/81/evidence/occurrences/36",
-        "/components/81/evidence/occurrences/37",
-        "/components/81/evidence/occurrences/38",
-        "/components/81/evidence/occurrences/39",
-        "/components/81/evidence/occurrences/40",
-        "/components/81/evidence/occurrences/41",
-        "/components/81/evidence/occurrences/42",
-        "/components/81/evidence/occurrences/43",
-        "/components/81/evidence/occurrences/44",
-        "/components/81/evidence/occurrences/45",
-        "/components/81/evidence/occurrences/46",
-        "/components/81/evidence/occurrences/47",
-        "/components/81/evidence/occurrences/48",
-        "/components/81/evidence/occurrences/49",
-        "/components/81/evidence/occurrences/50",
-        "/components/81/evidence/occurrences/51",
-        "/components/81/evidence/occurrences/52",
-        "/components/81/evidence/occurrences/53",
-        "/components/81/evidence/occurrences/54",
-        "/components/81/evidence/occurrences/55",
-        "/components/81/evidence/occurrences/56",
-        "/components/81/evidence/occurrences/57",
-        "/components/81/evidence/occurrences/58",
-        "/components/81/evidence/occurrences/59",
-        "/components/81/evidence/occurrences/60",
-        "/components/81/evidence/occurrences/61",
-        "/components/81/evidence/occurrences/62",
-        "/components/81/evidence/occurrences/63",
-        "/components/81/evidence/occurrences/64",
-        "/components/81/evidence/occurrences/65",
-        "/components/81/evidence/occurrences/66",
-        "/components/81/evidence/occurrences/67",
-        "/components/81/evidence/occurrences/68",
-        "/components/81/evidence/occurrences/69",
-        "/components/81/evidence/occurrences/70",
-        "/components/81/evidence/occurrences/71",
-        "/components/81/evidence/occurrences/72",
-        "/components/81/evidence/occurrences/73",
-        "/components/81/evidence/occurrences/74",
-        "/components/81/evidence/occurrences/75",
-        "/components/81/evidence/occurrences/76",
-        "/components/81/evidence/occurrences/77",
-        "/components/81/evidence/occurrences/78",
-        "/components/81/evidence/occurrences/79",
-        "/components/81/evidence/occurrences/80",
-        "/components/81/evidence/occurrences/81",
-        "/components/81/evidence/occurrences/82",
-        "/components/81/evidence/occurrences/83",
-        "/components/81/evidence/occurrences/84",
-        "/components/81/evidence/occurrences/85",
-        "/components/81/evidence/occurrences/86",
-        "/components/81/evidence/occurrences/87",
-        "/components/81/evidence/occurrences/88",
-        "/components/82/evidence/occurrences/0",
-        "/components/82/evidence/occurrences/1",
-        "/components/82/evidence/occurrences/2",
-        "/components/82/evidence/occurrences/3",
-        "/components/82/evidence/occurrences/4",
-        "/components/82/evidence/occurrences/5",
-        "/components/82/evidence/occurrences/6",
+        "/components/76/evidence/occurrences/41",
+        "/components/76/evidence/occurrences/42",
+        "/components/76/evidence/occurrences/43",
+        "/components/76/evidence/occurrences/44",
+        "/components/76/evidence/occurrences/45",
+        "/components/76/evidence/occurrences/46",
+        "/components/76/evidence/occurrences/47",
+        "/components/76/evidence/occurrences/48",
+        "/components/76/evidence/occurrences/49",
+        "/components/76/evidence/occurrences/50",
+        "/components/76/evidence/occurrences/51",
+        "/components/76/evidence/occurrences/52",
+        "/components/76/evidence/occurrences/53",
+        "/components/76/evidence/occurrences/54",
+        "/components/77/evidence/occurrences/38",
+        "/components/77/evidence/occurrences/39",
+        "/components/77/evidence/occurrences/40",
         "/components/82/evidence/occurrences/7",
         "/components/82/evidence/occurrences/8",
         "/components/82/evidence/occurrences/9",
         "/components/82/evidence/occurrences/10",
         "/components/82/evidence/occurrences/11",
-        "/components/84/evidence/occurrences/0",
-        "/components/84/evidence/occurrences/1",
+        "/components/82/evidence/occurrences/12",
+        "/components/82/evidence/occurrences/13",
+        "/components/82/evidence/occurrences/14",
+        "/components/82/evidence/occurrences/15",
+        "/components/82/evidence/occurrences/16",
+        "/components/82/evidence/occurrences/17",
+        "/components/82/evidence/occurrences/18",
+        "/components/82/evidence/occurrences/19",
+        "/components/82/evidence/occurrences/20",
+        "/components/82/evidence/occurrences/21",
+        "/components/82/evidence/occurrences/22",
+        "/components/82/evidence/occurrences/23",
+        "/components/82/evidence/occurrences/24",
+        "/components/82/evidence/occurrences/25",
+        "/components/82/evidence/occurrences/26",
+        "/components/82/evidence/occurrences/27",
+        "/components/82/evidence/occurrences/28",
+        "/components/82/evidence/occurrences/29",
+        "/components/82/evidence/occurrences/30",
+        "/components/82/evidence/occurrences/31",
+        "/components/82/evidence/occurrences/32",
+        "/components/82/evidence/occurrences/33",
+        "/components/82/evidence/occurrences/34",
+        "/components/82/evidence/occurrences/35",
+        "/components/82/evidence/occurrences/36",
+        "/components/82/evidence/occurrences/37",
+        "/components/82/evidence/occurrences/38",
+        "/components/82/evidence/occurrences/39",
+        "/components/82/evidence/occurrences/40",
+        "/components/82/evidence/occurrences/41",
+        "/components/82/evidence/occurrences/42",
+        "/components/82/evidence/occurrences/43",
+        "/components/82/evidence/occurrences/44",
+        "/components/82/evidence/occurrences/45",
+        "/components/82/evidence/occurrences/46",
+        "/components/82/evidence/occurrences/47",
+        "/components/82/evidence/occurrences/48",
+        "/components/82/evidence/occurrences/49",
+        "/components/82/evidence/occurrences/50",
+        "/components/82/evidence/occurrences/51",
+        "/components/82/evidence/occurrences/52",
+        "/components/82/evidence/occurrences/53",
+        "/components/82/evidence/occurrences/54",
+        "/components/82/evidence/occurrences/55",
+        "/components/82/evidence/occurrences/56",
+        "/components/82/evidence/occurrences/57",
+        "/components/82/evidence/occurrences/58",
+        "/components/82/evidence/occurrences/59",
+        "/components/82/evidence/occurrences/60",
+        "/components/82/evidence/occurrences/61",
+        "/components/82/evidence/occurrences/62",
+        "/components/82/evidence/occurrences/63",
+        "/components/82/evidence/occurrences/64",
+        "/components/82/evidence/occurrences/65",
+        "/components/82/evidence/occurrences/66",
+        "/components/82/evidence/occurrences/67",
+        "/components/82/evidence/occurrences/68",
+        "/components/82/evidence/occurrences/69",
+        "/components/82/evidence/occurrences/70",
+        "/components/82/evidence/occurrences/71",
+        "/components/82/evidence/occurrences/72",
+        "/components/82/evidence/occurrences/73",
+        "/components/82/evidence/occurrences/74",
+        "/components/82/evidence/occurrences/75",
+        "/components/82/evidence/occurrences/76",
+        "/components/82/evidence/occurrences/77",
+        "/components/82/evidence/occurrences/78",
+        "/components/82/evidence/occurrences/79",
+        "/components/82/evidence/occurrences/80",
+        "/components/82/evidence/occurrences/81",
+        "/components/82/evidence/occurrences/82",
+        "/components/82/evidence/occurrences/83",
+        "/components/82/evidence/occurrences/84",
+        "/components/82/evidence/occurrences/85",
+        "/components/82/evidence/occurrences/86",
+        "/components/82/evidence/occurrences/87",
+        "/components/82/evidence/occurrences/88",
+        "/components/83/evidence/occurrences/0",
+        "/components/83/evidence/occurrences/1",
+        "/components/83/evidence/occurrences/2",
+        "/components/83/evidence/occurrences/3",
+        "/components/83/evidence/occurrences/4",
+        "/components/83/evidence/occurrences/5",
+        "/components/83/evidence/occurrences/6",
+        "/components/83/evidence/occurrences/7",
+        "/components/83/evidence/occurrences/8",
+        "/components/83/evidence/occurrences/9",
+        "/components/83/evidence/occurrences/10",
+        "/components/83/evidence/occurrences/11",
         "/components/85/evidence/occurrences/0",
         "/components/85/evidence/occurrences/1",
-        "/components/86/evidence/occurrences/2",
-        "/components/86/evidence/occurrences/3",
-        "/components/86/evidence/occurrences/4",
-        "/components/86/evidence/occurrences/5",
-        "/components/86/evidence/occurrences/6",
-        "/components/86/evidence/occurrences/7",
-        "/components/86/evidence/occurrences/8",
-        "/components/86/evidence/occurrences/9",
-        "/components/86/evidence/occurrences/10",
-        "/components/87/evidence/occurrences/0",
-        "/components/87/evidence/occurrences/1",
+        "/components/86/evidence/occurrences/0",
+        "/components/86/evidence/occurrences/1",
+        "/components/87/evidence/occurrences/2",
+        "/components/87/evidence/occurrences/3",
+        "/components/87/evidence/occurrences/4",
+        "/components/87/evidence/occurrences/5",
+        "/components/87/evidence/occurrences/6",
+        "/components/87/evidence/occurrences/7",
+        "/components/87/evidence/occurrences/8",
+        "/components/87/evidence/occurrences/9",
+        "/components/87/evidence/occurrences/10",
         "/components/88/evidence/occurrences/0",
-        "/components/88/evidence/occurrences/1"
+        "/components/88/evidence/occurrences/1",
+        "/components/89/evidence/occurrences/0",
+        "/components/89/evidence/occurrences/1"
       ],
-      "timestamp": "2026-12-14T00:00:00Z",
+      "timestamp": "2026-12-16T00:00:00Z",
       "attributedTo": "tool:semgrep",
       "note": "Found by the code collector, cbom-tools/collectors/code.py."
     }
