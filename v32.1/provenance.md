@@ -100,7 +100,8 @@ Notes:
 
 ### 2.5 Release binaries
 
-Verified 2026-12-13. macOS binaries are out of scope.
+Verified 2026-12-13. The macOS builds are in scope: their files were analysed like the others, but
+they could not be run, as there was no macOS host, so they have no runtime analysis.
 
 **Hashes.** All 22 non-debug artifacts listed in `SHA256SUMS` were downloaded from
 `https://bitcoincore.org/bin/bitcoin-core-32.1/` and match (`sha256sum --check`: OK for all), so
